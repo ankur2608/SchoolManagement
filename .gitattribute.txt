@@ -1,0 +1,36 @@
+# Auto detect text files and normalize to LF in the repo, checkout as CRLF on Windows
+* text=auto
+
+# Ensure common web/text files are treated as text
+*.cs    text
+*.cshtml text
+*.config text
+*.xml   text
+*.json  text
+*.css   text
+*.scss  text
+*.less  text
+*.html  text
+*.htm   text
+*.js    text
+*.ts    text
+*.md    text
+*.txt   text
+
+# Treat binary files as binary (no newline conversion)
+*.png  -text
+*.jpg  -text
+*.jpeg -text
+*.gif  -text
+*.ico  -text
+*.eot  -text
+*.ttf  -text
+*.woff -text
+*.woff2 -text
+*.zip  -text
+*.7z   -text
+*.gz   -text
+*.dll  -text
+*.exe  -text
+*.so   -text
+*.pdf  -text
