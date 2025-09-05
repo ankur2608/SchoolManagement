@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="83e1f9d1e5bb489b9ebca384c30236c1" Name="Diagram1" ZoomLevel="52">
+        <EntityTypeShape EntityType="SchoolManagementModel.AcademicYear" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.AcademicYearSetting" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.AddClass" Width="1.5" PointX="7.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.AddSection" Width="1.5" PointX="7.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.AddTotalFee" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.AddWing" Width="1.5" PointX="2.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Alert" Width="1.5" PointX="4.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Allocation" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.AmountDeside" Width="1.5" PointX="9.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Assignment" Width="1.5" PointX="9.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.BarcodeSetting" Width="1.5" PointX="11.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.BookIssue" Width="1.5" PointX="11.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Caste" Width="1.5" PointX="2.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Category" Width="1.5" PointX="11.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Circular" Width="1.5" PointX="11.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Club" Width="1.5" PointX="8.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Committee" Width="1.5" PointX="13.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefAllocationMaster" Width="1.5" PointX="2.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefBrandName" Width="1.5" PointX="13.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefCategory" Width="1.5" PointX="13.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefineResource" Width="1.5" PointX="13.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefItem" Width="1.5" PointX="13.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefItemStatusMaster" Width="1.5" PointX="15.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefStockCostCenter" Width="1.5" PointX="15.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefStockSection" Width="1.5" PointX="15.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefStream" Width="1.5" PointX="8.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefUnit" Width="1.5" PointX="15.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefVerificationMaster" Width="1.5" PointX="10.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DiscountFee" Width="1.5" PointX="15.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Enquiry" Width="1.5" PointX="0.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.EnquiryFollowUp" Width="1.5" PointX="2.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.ExamType" Width="1.5" PointX="4.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FDefTrnsprtGrp" Width="1.5" PointX="17.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FDefTrnsprtMedium" Width="1.5" PointX="17.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FDefVehicleDetail" Width="1.5" PointX="17.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FDefVehicleRoute" Width="1.5" PointX="17.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeCollection" Width="1.5" PointX="17.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeType" Width="1.5" PointX="6.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FinancialYear" Width="1.5" PointX="8.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.House" Width="1.5" PointX="10.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Language" Width="1.5" PointX="12.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.LeaveRequest" Width="1.5" PointX="14.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Library" Width="1.5" PointX="19.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.LibraryBook" Width="1.5" PointX="19.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.LibraryMaster" Width="1.5" PointX="19.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.MeetingDetail" Width="1.5" PointX="21.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.NewsEvent" Width="1.5" PointX="21.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Notice" Width="1.5" PointX="4.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.OfflineFeeCollection" Width="1.5" PointX="21.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.OpenTchrAttendance" Width="1.5" PointX="10.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.OptionalSubject" Width="1.5" PointX="21.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.ParentsStatu" Width="1.5" PointX="23.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.PayHead" Width="1.5" PointX="0.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.PeriodTimeSetting" Width="1.5" PointX="23.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Principal" Width="1.5" PointX="23.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Profession" Width="1.5" PointX="23.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.ProspectusRegistrationSetting" Width="1.5" PointX="23.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Reason" Width="1.5" PointX="12.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Religion" Width="1.5" PointX="14.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Remark" Width="1.5" PointX="23.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Roll" Width="1.5" PointX="16.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StateDist" Width="1.5" PointX="23.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StationaryDetail" Width="1.5" PointX="20.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StockMasterSetting" Width="1.5" PointX="22.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StockNotification" Width="1.5" PointX="8.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StuAssignment" Width="1.5" PointX="25.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StuAttendance" Width="1.5" PointX="25.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StudentClassification" Width="1.5" PointX="25.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StudentEnquiry" Width="1.5" PointX="25.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StudentMark" Width="1.5" PointX="25.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StuDocument" Width="1.5" PointX="0.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StuLeave" Width="1.5" PointX="2.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.SubCaste" Width="1.5" PointX="5" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.subjectmaster" Width="1.5" PointX="4.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_aboutschool_Messages" Width="1.5" PointX="12.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_academic_docs" Width="1.5" PointX="14.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_Appointment" Width="1.5" PointX="16.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_curriculum" Width="1.5" PointX="26.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_faculty" Width="1.5" PointX="26.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_faculty_vacancy" Width="1.5" PointX="27.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_gallery" Width="1.5" PointX="27.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_infra" Width="1.5" PointX="27.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_infra_category" Width="1.5" PointX="27.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_press_release" Width="1.5" PointX="27.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_slider" Width="1.5" PointX="18.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_stuBday" Width="1.5" PointX="6.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_testimonial" Width="1.5" PointX="28.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_toppers" Width="1.5" PointX="20.75" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.TCCaste" Width="1.5" PointX="28.75" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.TchngStfDetail" Width="1.5" PointX="28.75" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.TchrAttendanceMaster" Width="1.5" PointX="29.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.TchrDoc" Width="1.5" PointX="29.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.TeacherAssignment" Width="1.5" PointX="29.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.TeacherAttendance" Width="1.5" PointX="29.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.TimeTable" Width="1.5" PointX="12.75" PointY="30.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Transport" Width="1.5" PointX="29.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.TravelAgency" Width="1.5" PointX="14.75" PointY="30.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.UIDSetting" Width="1.5" PointX="30.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.UserMenuAssignment" Width="1.5" PointX="30.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.UserNotification" Width="1.5" PointX="30.75" PointY="26.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.VehicleType" Width="1.5" PointX="30.75" PointY="30.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Wing" Width="1.5" PointX="31.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefSubCategory" Width="1.5" PointX="31.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.MenuAssign" Width="1.5" PointX="31.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StateAndDistrict" Width="1.5" PointX="8.75" PointY="31.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_student" Width="1.5" PointX="31.75" PointY="10.75" IsExpanded="true" />
+        <AssociationConnector Association="SchoolManagementModel.FK__SubCaste__CasteI__093F5D4E" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Class" Width="1.5" PointX="17.75" PointY="31.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.ClassSectionRelation" Width="1.5" PointX="0.75" PointY="32.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Section" Width="1.5" PointX="5.75" PointY="13.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StuAdmission" Width="1.5" PointX="23.375" PointY="28.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Syllabu" Width="1.5" PointX="25.375" PointY="30.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_academic_calendar" Width="1.5" PointX="5.375" PointY="32.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_faculty_group_photo" Width="1.5" PointX="9.375" PointY="28.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_fee_structure" Width="1.5" PointX="20.375" PointY="32.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.tbl_userGiven_reviews" Width="1.5" PointX="33.375" PointY="20.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.Login" Width="1.5" PointX="20.375" PointY="18.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.OthrStfdetail" Width="1.5" PointX="33.375" PointY="25.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.AssignPage" Width="1.5" PointX="34" PointY="34.25" />
+        <EntityTypeShape EntityType="SchoolManagementModel.PageMenu" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.SMSPage" Width="1.5" PointX="31.75" PointY="34" />
+        <AssociationConnector Association="SchoolManagementModel.FK_AssignPages_AssignPages" />
+        <AssociationConnector Association="SchoolManagementModel.FK_SMSPages_SMSPages1" />
+        <EntityTypeShape EntityType="SchoolManagementModel.LoginLog" Width="1.5" PointX="20.375" PointY="15.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeEntry" Width="1.5" PointX="34.375" PointY="5.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.BankDetail" Width="1.5" PointX="34.375" PointY="0.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.DefFeeType" Width="1.5" PointX="7.375" PointY="34.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeAccount" Width="1.5" PointX="34.375" PointY="9.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeGroupFeeHeadMapping" Width="1.5" PointX="34.375" PointY="12.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeGroup" Width="1.5" PointX="34.375" PointY="16.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeHead" Width="1.5" PointX="11.375" PointY="35.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeInstallment" Width="1.5" PointX="13.375" PointY="35.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeePostAccount" Width="1.5" PointX="15.375" PointY="35.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeGroupAmountMapping" Width="1.5" PointX="17.375" PointY="35.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeConcession" Width="3.25" PointX="35.375" PointY="19.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.ConcessionFeeHeadMapping" Width="2.75" PointX="37.625" PointY="28.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeHeadConcession" Width="2.625" PointX="41.875" PointY="28.25" />
+        <AssociationConnector Association="SchoolManagementModel.FK__Concessio__Conce__320C68B7" />
+        <AssociationConnector Association="SchoolManagementModel.FK__Concessio__FeeHe__33008CF0" />
+        <AssociationConnector Association="SchoolManagementModel.FK__FeeHeadCo__Conce__2E3BD7D3" />
+        <AssociationConnector Association="SchoolManagementModel.FK__FeeHeadCo__FeeHe__2F2FFC0C" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeConcessionType" Width="1.5" PointX="35.375" PointY="23.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeMaster" Width="1.5" PointX="39.625" PointY="14.625" />
+        <AssociationConnector Association="SchoolManagementModel.FK__FeeMaster__Class__51851410" />
+        <AssociationConnector Association="SchoolManagementModel.FK__FeeMaster__Secti__52793849" />
+        <AssociationConnector Association="SchoolManagementModel.FK__FeeMaster__BankI__536D5C82" />
+        <AssociationConnector Association="SchoolManagementModel.FK__FeeMaster__Insta__546180BB" />
+        <EntityTypeShape EntityType="SchoolManagementModel.StudentFeeMapping" Width="1.5" PointX="15.625" PointY="39.375" />
+        <AssociationConnector Association="SchoolManagementModel.FK_StudentFeeMapping_FeeHead" />
+        <AssociationConnector Association="SchoolManagementModel.FK_StudentFeeMapping_Installment" />
+        <EntityTypeShape EntityType="SchoolManagementModel.defineCategory" Width="1.5" PointX="25.375" PointY="35.75" />
+        <EntityTypeShape EntityType="SchoolManagementModel.FeeTypeHeadMap" Width="1.5" PointX="18.625" PointY="39.25" />
+        <AssociationConnector Association="SchoolManagementModel.FK__FeeTypeHe__FeeTy__0BB1B5A5" />
+        <AssociationConnector Association="SchoolManagementModel.FK__FeeTypeHe__FeeHe__0CA5D9DE" />
+        </Diagram>
+      <Diagram DiagramId="6f020ebdfb1c4a7fb0f3897269d07c58" Name="Diagram2" >
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

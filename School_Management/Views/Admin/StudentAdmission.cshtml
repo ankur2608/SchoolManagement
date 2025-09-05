@@ -1,0 +1,730 @@
+﻿@model School_Management.Models.StuAdmission
+@{
+    ViewBag.Title = "Student Admission Form";
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Student Admission Form</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Students","Student")">Students</a></li>
+                <li class="breadcrumb-item active">Add Student</li>
+            </ul>
+        </div>
+        <!-- Add EnquireNow Button -->
+        <div class="col-auto ml-auto">
+            <button id="enquireNowBtn" class="btn btn-primary">Enquire Now</button>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+
+                <div id="preliminaryForm" class="mb-3">
+                    <div class="row g-4">
+                        <!-- Enquiry ID Input and Submit Button grouped -->
+                        <div class="col-md-6">
+                            <label for="EnquiryID" class="form-label">Enquiry ID <span class="text-danger">*</span></label>
+                            @using (Html.BeginForm("ValidatePreliminaryDetails", "Admin", FormMethod.Post))
+                            {
+                                <div class="input-group">
+                                    <input type="text" class="form-control shadow-sm" id="EnquiryID" name="enquiryId" placeholder="Enter Enquiry ID" required />
+                                    <button type="submit" class="btn btn-primary" id="submitPrelim">Submit</button>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Search by Name or Mobile No Input and Go Button grouped -->
+                        <div class="col-md-6">
+                            <label for="SearchEnquiryButton" class="form-label">Search Enquiry ID by Name or Mobile No</label>
+                            @using (Html.BeginForm("SearchEnquiry", "Admin", FormMethod.Post))
+                            {
+                                <div class="input-group">
+                                    <input type="text" class="form-control shadow-sm" id="SearchEnquiryButton" name="searchText" placeholder="Enter Name or Mobile No" />
+                                    <button type="submit" class="btn btn-secondary">Go</button>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="container-fluid py-5" style="background-color: #f4faff;">
+                    <div class="container" style="max-width: 1200px; background-color: #ffffff; padding: 30px; border-radius: 15px; box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);">
+                        <!-- Main Form -->
+
+                        <div class="d-flex justify-content-around mb-5">
+                            <button type="button" class="btn btn-primary btn-lg shadow-lg rectangular-box hover-effect" onclick="showPage('personalDetails')">Personal Details</button>
+                            <button type="button" class="btn btn-warning btn-lg shadow-lg rectangular-box hover-effect" onclick="showPage('addressDetails')">Address Details</button>
+                            <button type="button" class="btn btn-success btn-lg shadow-lg rectangular-box hover-effect" onclick="showPage('educationalDetails')">Educational Details</button>
+                            <button type="button" class="btn btn-info btn-lg shadow-lg rectangular-box hover-effect" onclick="showPage('documentSection')">Upload Document</button>
+                        </div>
+
+                        <!-- Sections -->
+                        <div id="formSections">
+                            @using (Html.BeginForm("StudentAdmission", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                            {
+                                <!-- Personal Details Section -->
+                                <div id="personalDetails" class="form-section">
+                                    <h4 class="text-primary mb-4">Personal Details</h4>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="FullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                            <input asp-for="FullName" class="form-control shadow-sm" id="Name" name="name" placeholder="Enter Full Name" required value="@TempData["Name"]" />
+                                            <span asp-validation-for="FullName" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="FathersName" class="form-label">Father's Name <span class="text-danger">*</span></label>
+                                            <input asp-for="FathersName" class="form-control shadow-sm" id="FName" name="father_name" placeholder="Enter Father's Name" required value="@TempData["FName"]" />
+                                            <span asp-validation-for="FathersName" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="MothersName" class="form-label">Mother's Name <span class="text-danger">*</span></label>
+                                            <input asp-for="MothersName" class="form-control shadow-sm" id="MName" name="mother_name" placeholder="Enter Mother's Name" required value="@TempData["MName"]" />
+                                            <span asp-validation-for="MothersName" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="DateOfBirth" class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                                            <input asp-for="DateOfBirth" class="form-control shadow-sm" id="DOB" name="DOB" type="date" , required />
+                                            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="PhoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
+
+                                            @Html.TextBoxFor(m => m.PhoneNo, new { @class = "form-control", id = "PhoneNo", Placeholder = "Enter Phone Number", name = "PhoneNo", required = "required", @type = "tel", @maxlength = "10", @oninput = "this.value = this.value.replace(/[^0-9]/g, '')" })
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="MobileNumber" class="form-label">Mobile Number <span class="text-danger">*</span></label>
+                                            <input asp-for="MobileNumber" class="form-control shadow-sm" id="MobileNo" name="mobileno" maxlength="10" placeholder="Enter Mobile Number" required value="@TempData["Mobileno"]" />
+                                            <span asp-validation-for="MobileNumber" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="Email" class="form-label">Email <span class="text-danger">*</span></label>
+                                            <input asp-for="Email" class="form-control shadow-sm" id="Email" type="email" name="email" placeholder="Enter Email Address" required value="@TempData["Email"]" />
+                                            <span asp-validation-for="Email" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="ClassId" class="form-label">Class:<span class="text-danger">*</span></label>
+                                            @Html.DropDownList("ClassId", (SelectList)ViewBag.ClassList, "Select Class", new { @class = "form-select", required = "required", onchange = "getSections(this.value)" })
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="Section" class="form-label">Section </label>
+                                            <select asp-for="Section" class="form-select shadow-sm" id="section" name="section">
+                                                <option value="">Select Section</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="Gender" class="form-label">Gender <span class="text-danger">*</span></label>
+                                            <select asp-for="Gender" class="form-select shadow-sm" id="Gender" name="gender" required>
+                                                <option value="">Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            <span asp-validation-for="Gender" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="BloodGroup" class="form-label">Blood Group <span class="text-danger">*</span></label>
+                                            <select asp-for="BloodGroup" class="form-select shadow-sm" id="BloodGroup" name="blood_group" required>
+                                                <option value="">Select Blood Group</option>
+                                                <option value="A+">A+</option>
+                                                <option value="A-">A-</option>
+                                                <option value="B+">B+</option>
+                                                <option value="B-">B-</option>
+                                                <option value="O+">O+</option>
+                                                <option value="O-">O-</option>
+                                                <option value="AB+">AB+</option>
+                                                <option value="AB-">AB-</option>
+                                            </select>
+                                            <span asp-validation-for="BloodGroup" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="Nationality" class="form-label">Nationality <span class="text-danger">*</span></label>
+                                            <select asp-for="Nationality" class="form-select shadow-sm" id="Nationality" name="nationality" required>
+                                                <option value="">Select Nationality</option>
+                                                <option value="Indian">INDIAN</option>
+                                                <option value="American">NON-INDIAN</option>
+                                                      @*<option value="British">British</option>
+                                                    <option value="Australian">Australian</option>*@
+                                            </select>
+                                            <span asp-validation-for="Nationality" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="Religion" class="form-label">Religion <span class="text-danger">*</span></label>
+                                            <select asp-for="Religion" class="form-control shadow-sm" id="Religion" name="religion" placeholder="Enter Religion" required>
+                                                <option value="">Select Religion</option>
+                                                <option value="Hinduism">Hinduism</option>
+                                                <option value="Islam"> Muslim</option>
+                                                <option value="Sikhism"> Sikhism</option>
+                                                <option value="Christianity"> Christianity</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="Category" class="form-label">Category <span class="text-danger">*</span></label>
+                                            <select asp-for="Category" class="form-control shadow-sm" id="Category" name="category" placeholder="Enter Category" required>
+                                                <option value="">Select Category</option>
+                                                <option value="General">General</option>
+                                                <option value="OBC"> OBC</option>
+                                                <option value="SC/ST"> SC/ST</option>
+                                                <option value="Christianity"> Others</option>
+                                            </select>
+                                            <span asp-validation-for="Caste" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="FatherOccupation" class="form-label">Father's Occupation <span class="text-danger">*</span></label>
+                                            <input asp-for="FatherOccupation" class="form-control shadow-sm" id="FatherOccupation" name="father_occupation" placeholder="Father's Occupation" required />
+                                            <span asp-validation-for="FatherOccupation" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="MotherOccupation" class="form-label">Mother Occupation <span class="text-danger">*</span></label>
+                                            <input asp-for="MotherOccupation" class="form-control shadow-sm" id="mother_occupation" name="mother_occupation" placeholder="Mother's Occupation" required />
+                                            <span asp-validation-for="MotherOccupation" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button type="button" class="btn btn-info" onclick="nextSection('personalDetails' , 'addressDetails')">Next</button>
+                                    </div>
+                                </div>
+
+                                <div id="addressDetails" class="form-section" style="display: none;">
+                                    <h4 class="text-primary mb-4">Address Details</h4>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="CurrentAddress" class="form-label">Current Address <span class="text-danger">*</span></label>
+                                            <input asp-for="CurrentAddress" class="form-control shadow-sm" id="CAdd" name="CAdd" placeholder="Enter Address" required="required" />
+                                            <span asp-validation-for="CurrentAddress" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="CState" class="form-label">State <span class="text-danger">*</span></label>
+                                            <select id="CState" name="CState" class="form-select" required onchange="getDistricts(this.value) ">
+                                                <option value="">Select State</option>
+                                                <!-- States will be dynamically loaded here -->
+                                                @foreach (var state in (List<SelectListItem>)ViewBag.StateList)
+                                                {
+                                                    <option value="@state.Value">@state.Text</option>
+                                                }
+                                            </select>
+                                            <span asp-validation-for="CState" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="CurrentDistrict" class="form-label">Current District <span class="text-danger">*</span></label>
+                                            <select id="CurrentDistrict" name="CDist" class="form-select" required>
+                                                <option value="">Select District</option>
+                                                <!-- Districts will be dynamically loaded here -->
+                                            </select>
+                                            <span asp-validation-for="CDist" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="CurrentCity" class="form-label">City <span class="text-danger">*</span></label>
+                                            <input asp-for="CurrentCity" class="form-control shadow-sm" id="CCity" name="CCity" placeholder="Enter City" required />
+                                            <span asp-validation-for="CurrentCity" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="CurrentPincode" class="form-label">Pincode <span class="text-danger">*</span></label>
+                                            <input asp-for="CurrentPincode" class="form-control shadow-sm" id="CPin" name="CPin" type="tel" maxlength="6" required placeholder="Enter Pincode" />
+                                            <span asp-validation-for="CurrentPincode" class="text-danger"></span>
+                                        </div>
+                                    </div>
+
+                                    <h5 class="mt-4">Permanent Address</h5>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="sameAsCurrent" onclick="copyCurrentAddress()">
+                                        <label class="form-check-label" for="sameAsCurrent">Same as Current Address</label>
+                                    </div>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="PermanentAddress" class="form-label">Address <span class="text-danger">*</span></label>
+                                            <input asp-for="PermanentAddress" class="form-control shadow-sm" id="PAdd" name="PAdd" required placeholder="Enter Address" />
+                                            <span asp-validation-for="PermanentAddress" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="PState" class="form-label">State <span class="text-danger">*</span></label>
+                                            <select id="PState" name="PState" class="form-select" required onchange="getDistricts(this.value, true)">
+                                                <option value="">Select State</option>
+                                                <!-- States will be dynamically loaded here -->
+                                                @foreach (var state in (List<SelectListItem>)ViewBag.StateList)
+                                                {
+                                                    <option value="@state.Value">@state.Text</option>
+                                                }
+                                            </select>
+                                            <span asp-validation-for="PState" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="PermanentDistrict" class="form-label required">Permanent District <span class="text-danger">*</span></label>
+                                            <select id="PermanentDistrict" name="PDist" class="form-select" required>
+                                                <option value="">Select District</option>
+                                                <!-- Districts will be dynamically loaded here -->
+                                            </select>
+                                            <span asp-validation-for="PDist" class="text-danger"></span>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="PermanentCity" class="form-label">City <span class="text-danger">*</span></label>
+                                            <input asp-for="PermanentCity" class="form-control shadow-sm" id="PCity" name="PCity" required placeholder="Enter City" />
+                                            <span asp-validation-for="PermanentCity" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="PermanentPincode" class="form-label">Pincode <span class="text-danger">*</span></label>
+                                            <input asp-for="PermanentPincode" class="form-control shadow-sm" id="PPin" name="PPin" type="tel" maxlength="6" required placeholder="Enter Pincode" />
+                                            <span asp-validation-for="PermanentPincode" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button type="button" class="btn btn-secondary" onclick="prevSection('addressDetails', 'personalDetails')">Previous</button>
+                                        <button type="button" class="btn btn-info" onclick="nextSection('addressDetails', 'educationalDetails')">Save & Next</button>
+                                    </div>
+                                </div>
+
+                                <div id="educationalDetails" class="form-section" style="display: none;">
+                                    <h4 class="text-primary mb-4">Educational Details </h4>
+                                    <div class="row g-3">
+                                        <h5>High School</h5>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="PreviousSchoolRollNumber" class="form-label">Roll Number</label>
+                                                <input asp-for="PreviousSchoolRollNumber" class="form-control shadow-sm" id="HRollNo" name="HRollNo" placeholder="Enter Roll Number" />
+                                                <span asp-validation-for="PreviousSchoolRollNumber" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="previousSchoolBoard" class="form-label">Board</label>
+                                                <input asp-for="previousSchoolBoard" class="form-control shadow-sm" id="HBoard" name="HBoard" placeholder="Enter Board" />
+                                                <span asp-validation-for="previousSchoolBoard" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="PreviousSchoolPassingYear" class="form-label">Passing Year</label>
+                                                <input asp-for="PreviousSchoolPassingYear" class="form-control shadow-sm" id="HPassYear" name="HPassYear" placeholder="Enter Passing Year" />
+                                                <span asp-validation-for="PreviousSchoolPassingYear" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="previousSchoolPercentage" class="form-label">Percentage</label>
+                                                <input asp-for="Percentage" class="form-control shadow-sm" id="HPrcnt" name="HPrcnt" placeholder="Enter Your Percentage" />
+                                                <span asp-validation-for="previousSchoolPercentage" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="PreviousSchoolName" class="form-label">School Name</label>
+                                                <input asp-for="PreviousSchoolName" class="form-control shadow-sm" id="HschlName" name="HschlName" placeholder="Enter Your School" />
+                                                <span asp-validation-for="PreviousSchoolName" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button type="button" class="btn btn-secondary" onclick="prevSection('educationalDetails', 'addressDetails')">Previous</button>
+                                        <button type="button" class="btn btn-info" onclick="nextSection('educationalDetails', 'documentSection')">Save & Next</button>
+                                    </div>
+                                </div>
+
+                                <div id="documentSection" class="form-section" style="display: none;">
+                                    <h4 class="text-primary mb-4">Document Section</h4>
+                                    <p class="text-danger">* Maximum file size allowed: 1MB</p>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="PhotoUpload" class="form-label">Upload Photo <span class="text-danger">*</span></label>
+                                            <input type="file" asp-for="Photo" class="form-control shadow-sm" id="DocType" name="Photo" accept="image/*" required onchange="validateFileSize(this)" />
+                                            <span asp-validation-for="Photo" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="SignatureUpload" class="form-label">Upload Signature</label>
+                                            <input type="file" asp-for="Signature" class="form-control shadow-sm" id="DocType" name="Signature" accept="image/*" onchange="validateFileSize(this)" />
+                                            <span asp-validation-for="Signature" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="GuardianPhotoUpload" class="form-label">Upload Guardian's Photo<span class="text-danger">*</span></label>
+                                            <input type="file" asp-for="GuardianPhoto" class="form-control shadow-sm" id="DocType" name="GuardianPhoto" accept="image/*" required onchange="validateFileSize(this)" />
+                                            <span asp-validation-for="GuardianPhoto" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="MarksheetUpload" class="form-label">Upload Marksheet</label>
+                                            <input type="file" asp-for="Marksheet" class="form-control shadow-sm" id="DocType" name="Marksheet" accept="image/application/pdf" onchange="validateFileSize(this)" />
+                                            <span asp-validation-for="Marksheet" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="BirthCertificate" class="form-label">Upload Birth Certificate <span class="text-danger">*</span></label>
+                                            <input type="file" asp-for="BirthCertificate" class="form-control shadow-sm" id="DocType" name="BirthCertificate" required accept="image/application/pdf" onchange="validateFileSize(this)" />
+                                            <span asp-validation-for="BirthCertificate" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="Domicile" class="form-label">Upload Domicile </label>
+                                            <input type="file" asp-for="Domicile" class="form-control shadow-sm" id="DocType" name="Domicile" accept="image/application/pdf" onchange="validateFileSize(this)" />
+                                            <span asp-validation-for="Domicile" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="TransferCertificate" class="form-label">Upload Transfer Certificate</label>
+                                            <input type="file" asp-for="TransferCertificate" class="form-control shadow-sm" id="DocType" name="TransferCertificate" accept="image/application/pdf" onchange="validateFileSize(this)" />
+                                            <span asp-validation-for="TransferCertificate" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button type="button" class="btn btn-secondary" onclick="prevSection('documentSection', 'educationalDetails')">Previous</button>
+                                        <button type="submit" class="btn btn-primary">Submit</button>
+                                    </div>
+                                </div>
+
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Modal -->
+                <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="successModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header bg-success text-white">
+                                <h5 class="modal-title" id="successModalLabel">Success</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                @TempData["SuccessMessage"]
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Modal -->
+                <div class="modal fade" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="errorModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header bg-danger text-white">
+                                <h5 class="modal-title" id="errorModalLabel">Error</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                @TempData["ErrorMessage"]
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="enquiryModal" tabindex="-1" role="dialog" aria-labelledby="enquiryModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="enquiryModalLabel">Student Enquiry Form</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="enquiryForm" method="post" action="@Url.Action("SubmitEnquiry", "Admin")" class="form">
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-group">
+                        <label for="Name">Student Name</label><span class="text-danger">*</span>
+                        <input type="text" class="form-control" id="Name" name="Name" placeholder="Enter student name" required />
+                        <span class="validation-error" id="NameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Email">Email ID</label><span class="text-danger">*</span>
+                        <input type="email" class="form-control" id="Email" name="Email" placeholder="Enter your email" required />
+                        <span class="validation-error" id="EmailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Phone">Contact No. </label><span class="text-danger">*</span>
+                        <input type="tel"
+                               class="form-control"
+                               id="Phone"
+                               name="Phone"
+                               placeholder="Enter phone number"
+                               pattern="\d{10}"
+                               maxlength="10"
+                               required
+                               oninput="validatePhone(this)" />
+                        <span class="validation-error text-danger" id="PhoneError"></span>
+                    </div>
+
+                    <script>
+                        function validatePhone(input) {
+                            let value = input.value;
+
+                            value = value.replace(/\D/g, '');
+
+                            if (value.length > 10) {
+                                value = value.substring(0, 10);
+                            }
+
+                            input.value = value;
+                            const errorSpan = document.getElementById("PhoneError");
+                            if (value.length < 10) {
+                                errorSpan.textContent = "Phone number must be exactly 10 digits.";
+                            } else {
+                                errorSpan.textContent = "";
+                            }
+                        }
+                    </script>
+
+
+                    <div class="form-group">
+                        <label for="ClassId">Interested Class</label><span class="text-danger">*</span>
+                        @Html.DropDownList("ClassId", (SelectList)ViewBag.ClassList, "Select Class",
+                            new { @class = "form-control", required = "required" })
+                        <span class="validation-error" id="ClassIdError"></span>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="Message">Your Message</label>
+                        <textarea class="form-control" id="Message" name="Message" placeholder="Enter any message" rows="4"></textarea>
+                        <span class="validation-error" id="MessageError"></span>
+                    </div>
+
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-dark">Submit</button>
+                    </div>
+                </form>
+                <div class="thank-you-message" style="display:none;">
+                    <h3>Enquiry has been successfully registered!</h3>
+                    <p> Enquiry ID is: <span id="enquiry-id"></span></p>
+                    <p>Use This Enquiry ID in Admission Form.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+    .square-box {
+        width: 200px;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-effect:hover {
+        transform: scale(1.1);
+        box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+<script>
+    $(document).ready(function () {
+    $('#enquireNowBtn').click(function () {
+        $('#enquiryModal').modal('show');
+    });
+        $(document).on("click", '[data-dismiss="modal"]', function () {
+            $('#enquiryModal').modal('hide');
+        });
+
+    $("#enquiryForm").submit(function (e) {
+        e.preventDefault();
+        var form = $(this);
+        var actionUrl = form.attr('action');
+
+        $.ajax({
+            url: actionUrl,
+            type: "POST",
+            data: form.serialize(),
+            success: function (response) {
+                if (response.EnquiryID) {
+                    $(".form-group").hide();
+                    $(".thank-you-message").show();
+                    $("#enquiry-id").text(response.EnquiryID);
+                    var currentPageUrl = window.location.href;
+                    $(".thank-you-message").append(`
+                        <div class="mt-3">
+                            <a href="${currentPageUrl}" class="btn btn-primary">Go back to the page</a>
+                        </div>
+                    `);
+                }
+            },
+            error: function () {
+                alert("There was an error submitting the form.");
+            }
+        });
+        return false;
+    });
+
+    $("#submitPrelim").click(function () {
+        var enquiryId = $("#EnquiryID").val();
+        if (enquiryId.trim() !== "") {
+            $("#SearchEnquiryID").prop("disabled", true);
+            $("#searchEnquiryBtn").prop("disabled", true);
+        }
+    });
+
+    $("#EnquiryID").on("input", function () {
+        if ($(this).val().trim() === "") {
+            $("#SearchEnquiryID").prop("disabled", false);
+            $("#searchEnquiryBtn").prop("disabled", false);
+        }
+    });
+
+
+    // Success/Error modal handling
+    if ('@TempData["SuccessMessage"]' !== '') {
+        $('#successModal').modal('show');
+    }
+
+    if ('@TempData["ErrorMessage"]' !== '') {
+        $('#errorModal').modal('show');
+    }
+});
+
+function showPage(pageId) {
+    document.querySelectorAll('.form-section').forEach(section => {
+        section.style.display = 'none';
+    });
+    document.getElementById(pageId).style.display = 'block';
+}
+
+document.getElementById('personalDetails').style.display = 'block';
+
+function validateFileSize(input) {
+    let maxSize = 1024 * 1024;
+    if (input.files[0].size > maxSize) {
+        alert("File size must be less than 1MB");
+        input.value = "";
+    }
+}
+
+function showSuccessModal() {
+    alert("Documents uploaded successfully!");
+}
+
+function copyCurrentAddress() {
+    let checkbox = document.getElementById("sameAsCurrent");
+    if (checkbox.checked) {
+        document.getElementById("PAdd").value = document.getElementById("CAdd").value;
+        document.getElementById("PCity").value = document.getElementById("CCity").value;
+        document.getElementById("PPin").value = document.getElementById("CPin").value;
+        let currentState = document.getElementById("CState").value;
+        document.getElementById("PState").value = currentState;
+        getDistricts(currentState, true);
+        setTimeout(() => {
+            let currentDistrict = document.getElementById("CurrentDistrict").value;
+            document.getElementById("PermanentDistrict").value = currentDistrict;
+        }, 500);
+    } else {
+        document.getElementById("PAdd").value = "";
+        document.getElementById("PCity").value = "";
+        document.getElementById("PPin").value = "";
+        document.getElementById("PState").selectedIndex = 0;
+        document.getElementById("PermanentDistrict").selectedIndex = 0;
+    }
+}
+
+function nextSection(currentSectionId, nextSectionId) {
+    const currentSection = document.getElementById(currentSectionId);
+    const nextSection = document.getElementById(nextSectionId);
+    const inputs = currentSection.querySelectorAll('input, select, textarea');
+    let isValid = true;
+    inputs.forEach(input => {
+        if (!input.checkValidity()) {
+            input.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            input.classList.remove('is-invalid');
+        }
+    });
+    if (isValid) {
+        currentSection.style.display = 'none';
+        nextSection.style.display = 'block';
+    }
+}
+
+function prevSection(currentSectionId, prevSectionId) {
+    document.getElementById(currentSectionId).style.display = 'none';
+    document.getElementById(prevSectionId).style.display = 'block';
+}
+
+document.getElementById('personalDetails').style.display = 'block';
+
+function getSections(classId) {
+    $.ajax({
+        url: '@Url.Action("GetSectionsByClassId", "Admin")',
+        type: 'POST',
+        data: { classId: classId },
+        success: function (data) {
+            var sectionDropdown = $('#section');
+            sectionDropdown.empty();
+            sectionDropdown.append('<option value="">Select Section</option>');
+            $.each(data, function (index, section) {
+                sectionDropdown.append('<option value="' + section.SectionId + '">' + section.SectionName + '</option>');
+            });
+        }
+    });
+}
+
+function getDistricts(StateCode, isPermanent = false) {
+    $.ajax({
+        url: '@Url.Action("GetDistrictsByState", "Admin")',
+        type: 'POST',
+        data: { StateCode: StateCode },
+        success: function (data) {
+            var districtDropdown = isPermanent ? $('#PermanentDistrict') : $('#CurrentDistrict');
+            districtDropdown.empty();
+            districtDropdown.append('<option value="">Select District</option>');
+            $.each(data, function (index, district) {
+                districtDropdown.append('<option value="' + district.DistCode + '">' + district.DistName + '</option>');
+            });
+        },
+        error: function () {
+            alert("Error loading districts.");
+        }
+    });
+}
+
+function validateMobileNumber(input) {
+    input.value = input.value.replace(/[^0-9]/g, '');
+    if (input.value.length > 10) {
+        input.value = input.value.substring(0, 10);
+    }
+}
+
+
+    function validatePhone(input) {
+        let value = input.value;
+
+        value = value.replace(/\D/g, '');
+
+        if (value.length > 10) {
+            value = value.substring(0, 10);
+        }
+
+        input.value = value;
+
+        const errorSpan = document.getElementById("PhoneError");
+        if (value.length < 10) {
+            errorSpan.textContent = "Phone number must be exactly 10 digits.";
+        } else {
+            errorSpan.textContent = "";
+        }
+    }
+
+</script>

@@ -1,0 +1,73 @@
+﻿@model IEnumerable<School_Management.Models.ProspectusRegistrationSetting>
+
+<div class="container py-4">
+    <h3 class="text-danger mb-4">Prospectus & Registration No Settings List</h3>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <table class="table table-bordered table-striped shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>School</th>
+                <th>Registration No Type</th>
+                <th>Rec No Start</th>
+                <th>Prefix</th>
+                <th>Start From</th>
+                <th>Lead Zero</th>
+                <th>Suffix</th>
+                <th>Created Date</th>
+                <th>Modified Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int index = 1;
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@index</td>
+                        <td>@item.SchoolID</td>
+                        <td>@item.RegistrationNoType</td>
+                        <td>@item.RecNoStart</td>
+                        <td>@item.Prefix</td>
+                        <td>@item.StartFrom</td>
+                        <td>@item.LeadZero</td>
+                        <td>@item.Suffix</td>
+                        @*<td>@item.Createdate.ToString("dd-MMM-yyyy")</td>*@
+                        @*<td>@(item.Moddate.HasValue ? item.Moddate.Value.ToString("dd-MMM-yyyy") : "-")</td>*@
+                        <td>
+                            <a href="@Url.Action("EditProspectusSetting", "AdmissionManager", new { id = item.ID })" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
+                            <a href="@Url.Action("DeleteProspectusSetting", "AdmissionManager", new { id = item.ID })" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                    index++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="11" class="text-center text-muted">No records found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="text-end">
+        <a href="@Url.Action("ProspectusRegistrationNoSetting", "MasterSettings")" class="btn btn-success"><i class="fas fa-plus"></i> Add New</a>
+    </div>
+</div>
+
+<!-- Bootstrap & FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+

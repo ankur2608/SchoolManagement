@@ -1,0 +1,179 @@
+﻿@model School_Management.Models.Notice
+@{
+    ViewBag.Title = "Edit Notice";
+    Layout = "~/Views/Shared/AdminDashboard.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .form-container {
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-header {
+        margin-bottom: 20px;
+    }
+
+        .form-header h2 {
+            font-weight: bold;
+            color: #343a40;
+        }
+
+    .form-group label {
+        font-weight: bold;
+    }
+</style>
+
+<div class="container mt-2">
+    <div class="form-container">
+        <div class="form-header text-center">
+            <h2>Edit Notice</h2>
+        </div>
+
+        @using (Html.BeginForm("EditNotices", "Admin", FormMethod.Post, new { @class = "form-horizontal" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- Category Dropdown -->
+            <div class="form-group row">
+                <label for="Category" class="col-md-2 col-form-label text-right">
+                    <i class="fas fa-list-alt"></i> Category
+                </label>
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.Category,
+                                                 new SelectList(new List<SelectListItem>
+                                                 {
+                        new SelectListItem { Value = "General Notices", Text = "General Notices" },
+                        new SelectListItem { Value = "Exam Notices", Text = "Exam Notices" },
+                        new SelectListItem { Value = "Event Notices", Text = "Event Notices" },
+                        new SelectListItem { Value = "Holiday Notices", Text = "Holiday Notices" },
+                        new SelectListItem { Value = "Admission Notices", Text = "Admission Notices" },
+                        new SelectListItem { Value = "Fee Notices", Text = "Fee Notices" },
+                        new SelectListItem { Value = "Others", Text = "Others" }
+                                             }, "Value", "Text"),
+                                                 "Select a Category",
+                                                 new { @class = "form-control", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Category, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <!-- Title -->
+            <div class="form-group row">
+                <label for="Title" class="col-md-2 col-form-label text-right">
+                    <i class="fas fa-text-height"></i> Title
+                </label>
+                <div class="col-md-10">
+                    @Html.TextBoxFor(model => model.Title,
+                                           new { @class = "form-control", placeholder = "Enter notice title", @required = "required" })
+                    @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group row">
+                <label for="Description" class="col-md-2 col-form-label text-right">
+                    <i class="fas fa-pen"></i> Description
+                </label>
+                <div class="col-md-10">
+                    @Html.TextAreaFor(model => model.Description,
+                                           new { @class = "form-control", rows = 5, placeholder = "Enter notice description" })
+                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <!-- Start Date and End Date -->
+            <div class="form-group row">
+                <label for="StartDate" class="col-md-2 col-form-label text-right">
+                    <i class="fas fa-calendar-alt"></i> Start Date
+                </label>
+                <div class="col-md-5">
+                    @Html.TextBoxFor(model => model.StartDate,
+                                          new
+                                          {
+                                              @class = "form-control",
+                                              @type = "date",
+                                              @required = "required",
+                                              value = Model.StartDate.ToString("yyyy-MM-dd")
+                                          })
+                    @Html.ValidationMessageFor(model => model.StartDate, "", new { @class = "text-danger" })
+                </div>
+
+
+                <label for="EndDate" class="col-md-2 col-form-label text-right">
+                    <i class="fas fa-calendar-times"></i> End Date
+                </label>
+                <div class="col-md-3">
+                    @Html.TextBoxFor(model => model.EndDate,
+                                          new
+                                          {
+                                              @class = "form-control",
+                                              @type = "date",
+                                              @readonly = "readonly"
+                                          })
+                    @Html.ValidationMessageFor(model => model.EndDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <!-- Is Active -->
+            <div class="form-group row">
+                <label class="col-md-2 col-form-label text-right">
+                    <i class="fas fa-toggle-on"></i> Is Active
+                </label>
+                <div class="col-md-10">
+                    <div class="form-check form-check-inline">
+                        @Html.RadioButtonFor(model => model.Visible, true, new { @class = "form-check-input", @required = "required" })
+                        <label class="form-check-label">Yes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        @Html.RadioButtonFor(model => model.Visible, false, new { @class = "form-check-input", @required = "required" })
+                        <label class="form-check-label">No</label>
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Visible, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            @Html.HiddenFor(model => model.NoticeId)
+
+            <!-- Submit Button -->
+            <div class="form-group row">
+                <div class="col-md-10 offset-md-1 d-flex justify-content-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+
+        }
+    </div>
+</div>
+
+
+
+<script>$(document).ready(function () {
+        var currentDate = new Date();
+        var formattedDate = currentDate.toISOString().split('T')[0];
+        $('#StartDate').val(formattedDate);
+
+        var endDate = new Date(currentDate);
+        endDate.setDate(endDate.getDate() + 7);
+        var formattedEndDate = endDate.toISOString().split('T')[0];
+        $('#EndDate').val(formattedEndDate);
+
+        $('#StartDate').on('change', function () {
+            var startDate = new Date($(this).val());
+            startDate.setDate(startDate.getDate() + 7);
+
+            var formattedEndDate = startDate.toISOString().split('T')[0];
+            $('#EndDate').val(formattedEndDate);
+        });
+
+        $('#EndDate').prop('readonly', true);
+    });</script>

@@ -1,0 +1,202 @@
+﻿@using School_Management.Models
+@model List<TimetableViewModel>
+
+@{
+    ViewBag.Title = "TimeTable";
+    Layout = "~/Views/Shared/StudentDashboard.cshtml";
+}
+
+<div class="container-fluid mt-3">
+    <div class="card shadow-sm rounded-3 p-3">
+        <h4 class="mb-4 bg-primary text-white text-center py-2 rounded">Time Table</h4>
+
+        <!-- TABLE for md and above -->
+        <div class="d-none d-md-block">
+            <div class="table-responsive">
+                <table class="table table-bordered text-center table-striped table-hover">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                            <th>Saturday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var timeSlot in Model.Select(t => t.StartTime + " - " + t.EndTime).Distinct())
+                        {
+                            <tr>
+                                <td><strong>@timeSlot</strong></td>
+                                @for (int i = 0; i < 6; i++)
+                                {
+                                    var entry = Model.FirstOrDefault(t =>
+                                        t.Day == Enum.GetName(typeof(DayOfWeek), i + 1) &&
+                                        (t.StartTime + " - " + t.EndTime) == timeSlot);
+                                    <td>
+                                        @if (entry != null)
+                                        {
+                                            <div><strong>@entry.Subject</strong></div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">--</span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- TAB NAVIGATION for Days -->
+        @*<div class="d-block d-md-none">
+            <ul class="nav nav-tabs mb-3" id="dayTab" role="tablist">
+                @for (int i = 0; i < 6; i++)
+                {
+                    var dayName = Enum.GetName(typeof(DayOfWeek), i + 1);
+                    var activeClass = i == 0 ? "active" : "";
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link @activeClass" id="@dayName-tab" data-bs-toggle="tab" data-bs-target="#@dayName"
+                                type="button" role="tab" aria-controls="@dayName" aria-selected="@(i == 0 ? "true" : "false")">
+                            <i class="fas fa-calendar-day me-1"></i> @dayName
+                        </button>
+                    </li>
+                }
+            </ul>
+
+            <div class="tab-content" id="dayTabContent">
+                @for (int i = 0; i < 6; i++)
+                {
+                    var dayName = Enum.GetName(typeof(DayOfWeek), i + 1);
+                    var activeClass = i == 0 ? "show active" : "";
+                    var dayEntries = Model
+                        .Where(t => t.Day == dayName)
+                        .OrderBy(t => DateTime.Parse(t.StartTime))
+                        .ToList();
+
+                    <div class="tab-pane fade @activeClass" id="@dayName" role="tabpanel" aria-labelledby="@dayName-tab">
+                        @if (dayEntries.Any())
+                        {
+                            foreach (var entry in dayEntries)
+                            {
+                                var start = DateTime.Parse(entry.StartTime);
+                                var end = DateTime.Parse(entry.EndTime);
+                                bool isCurrentSlot = DateTime.Now.TimeOfDay >= start.TimeOfDay &&
+                                                     DateTime.Now.TimeOfDay <= end.TimeOfDay;
+
+                                <div class="mb-3 p-3 border rounded @(isCurrentSlot ? "bg-warning-subtle" : "bg-light")">
+                                    <div class="d-flex justify-content-between">
+                                        <strong>🕒 @entry.StartTime - @entry.EndTime</strong>
+                                        @if (isCurrentSlot)
+                                        {
+                                            <span class="badge bg-danger">Now</span>
+                                        }
+                                    </div>
+                                    <div class="mt-2">
+                                        <span class="badge bg-info text-dark">@entry.Subject</span>
+                                        @if (!string.IsNullOrEmpty(entry.Teacher))
+                                        {
+                                            <div class="small text-muted mt-1">👨‍🏫 @entry.Teacher</div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="text-muted">No entries for this day.</div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>*@
+
+
+        <!-- CARDS for mobile (below md) -->
+        <div class="d-block d-md-none">
+            @foreach (var timeSlot in Model.Select(t => t.StartTime + " - " + t.EndTime).Distinct())
+            {
+                var parts = timeSlot.Split('-'); // Split by char, not string
+                var start = DateTime.Parse(parts[0].Trim());
+                var end = DateTime.Parse(parts[1].Trim());
+                bool isCurrentSlot = DateTime.Now.TimeOfDay >= start.TimeOfDay && DateTime.Now.TimeOfDay <= end.TimeOfDay;
+
+                <div class="mb-3 border rounded shadow-sm p-3 @(isCurrentSlot ? "bg-warning-subtle" : "bg-light")">
+                    <h5 class="text-primary mb-3">
+                        🕒 @timeSlot
+                    </h5>
+                    @if (isCurrentSlot)
+                    {
+                        <span class="badge bg-danger ms-2">Now</span>
+                    }
+
+
+                    @for (int i = 0; i < 6; i++)
+                    {
+                        var dayName = Enum.GetName(typeof(DayOfWeek), i + 1);
+                        var entry = Model.FirstOrDefault(t =>
+                            t.Day == dayName &&
+                            (t.StartTime + " - " + t.EndTime) == timeSlot);
+
+                        <div class="mb-2">
+                            <i class="fas fa-calendar-day text-secondary me-1"></i>
+                            <strong>@dayName:</strong>
+
+                            @if (entry != null)
+                            {
+                                <span class="badge bg-info text-dark ms-1">@entry.Subject</span>
+                                if (!string.IsNullOrEmpty(entry.Teacher))
+                                {
+                                    <div class="small text-muted ms-4">👨‍🏫 @entry.Teacher</div>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted ms-1">--</span>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+
+
+        <!-- CARDS for mobile (below md) -->
+        @*<div class="d-block d-md-none">
+            @foreach (var timeSlot in Model.Select(t => t.StartTime + " - " + t.EndTime).Distinct())
+            {
+                <div class="mb-3 border rounded shadow-sm p-2 bg-light">
+                    <h5 class="text-primary mb-2">@timeSlot</h5>
+                    @for (int i = 0; i < 6; i++)
+                    {
+                        var dayName = Enum.GetName(typeof(DayOfWeek), i + 1);
+                        var entry = Model.FirstOrDefault(t =>
+                            t.Day == dayName &&
+                            (t.StartTime + " - " + t.EndTime) == timeSlot);
+
+                        <div class="mb-1">
+                            <strong>@dayName:</strong>
+                            @if (entry != null)
+                            {
+                                <span>@entry.Subject</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">--</span>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>*@
+    </div>
+</div>
+
+

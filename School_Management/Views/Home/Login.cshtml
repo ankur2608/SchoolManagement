@@ -1,0 +1,98 @@
+﻿@{
+    ViewBag.Title = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <title>LIPS - Login</title>
+    <link rel="shortcut icon" href="../Content/assets/img/LIPS.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../Content/assets/plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../Content/assets/css/style.css">
+</head>
+<body>
+    <div class="main-wrapper login-body">
+        <div class="login-wrapper">
+            <div class="container">
+                <div class="loginbox">
+                    <div class="login-left">
+                        <!-- Logo or image can go here -->
+                    </div>
+                    <div class="login-right">
+                        <div class="login-right-wrap">
+                            @if (!ViewData.ModelState.IsValid)
+                            {
+                                <div class="alert text-danger m-0 p-0">
+                                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                    {
+                                        <p>@error.ErrorMessage</p>
+                                    }
+                                </div>
+                            }
+                            <h1>Login</h1>
+                            <p class="account-subtitle">Access to our dashboard</p>
+                            <form method="post" action="Login">
+                                <div class="form-group">
+                                    <select class="form-control" name="role" required>
+                                        <option value="" disabled selected>Select Role</option>
+                                        <option value="Admin">Admin</option>
+                                        <option value="Management">Management</option>
+                                        <option value="Teacher">Teacher</option>
+                                        <option value="Student">Student</option>
+                                        <option value="Librarian">Librarian</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <input class="form-control" type="email" name="emailId" placeholder="Enter your email" required>
+                                </div>
+                                <div class="form-group position-relative">
+                                    <div class="input-group">
+                                        <input class="form-control" type="password" id="password" name="password" placeholder="Password (Mobile No)" required>
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">
+                                                <i class="fa fa-eye-slash password-toggle-icon" onclick="togglePassword()"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <button class="btn btn-primary btn-block" type="submit">Login</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        function togglePassword() {
+            var passwordInput = document.getElementById("password");
+            var icon = document.querySelector(".password-toggle-icon");
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            } else {
+                passwordInput.type = "password";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            }
+        }
+    </script>
+
+    <script src="../Content/assets/js/popper.min.js"></script>
+    <script src="../Content/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="../Content/assets/js/script.js"></script>
+</body>
+</html>

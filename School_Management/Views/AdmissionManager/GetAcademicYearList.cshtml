@@ -1,0 +1,32 @@
+﻿@model List<School_Management.Models.AcademicYear>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">No academic years available.</div>
+}
+else
+{
+    <table class="table table-bordered mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Academic Year Name</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Is Active</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@item.AcademicYearName</td>
+                    <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                    <td>@(item.IsActive ? "Yes" : "No")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

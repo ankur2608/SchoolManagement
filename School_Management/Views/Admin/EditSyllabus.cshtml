@@ -1,0 +1,120 @@
+﻿@model School_Management.Models.Syllabu
+
+@{
+    ViewBag.Title = "Edit Syllabus";
+    var selectedSubjectId = ViewBag.SelectedSubjectID ?? 0;
+}
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-info text-white text-center py-4">
+            <h3 class="mb-0" style="font-weight: bold;">Edit Syllabus</h3>
+            <p class="mb-0" style="font-size: 14px;">Update the syllabus details below</p>
+        </div>
+        <div class="card-body p-4">
+            @using (Html.BeginForm("EditSyllabus", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.SyllabusID)
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label fw-bold">Class</label>
+                            @Html.DropDownListFor(m => m.Class, (IEnumerable<SelectListItem>)ViewBag.ClassList,
+    "-- Select Class --", new { @class = "form-control shadow-sm", required = "required", id = "ddlClass" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label fw-bold">Subject</label>
+                            <select id="ddlSubject" name="SubjectID" class="form-control shadow-sm" required>
+                                <option value="">Select Subject</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label fw-bold">Book Name</label>
+                            @Html.TextBoxFor(m => m.BookName, new { @class = "form-control shadow-sm", placeholder = "Enter book name" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label fw-bold">Author Name</label>
+                            @Html.TextBoxFor(m => m.AuthorName, new { @class = "form-control shadow-sm", placeholder = "Enter author name" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label fw-bold">Academic Year</label>
+                            @Html.TextBoxFor(m => m.AcademicYear, new { @class = "form-control shadow-sm", placeholder = "Enter Academic Year" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label fw-bold">Upload Syllabus File</label>
+                            <input type="file" name="UploadedFile" class="form-control shadow-sm" />
+                            @if (!string.IsNullOrEmpty(Model.UploadedFile))
+                            {
+                                <p class="mt-2">
+                                    Existing File:
+                                    <a href="@Url.Content("~/UploadedSyllabus/" + Model.UploadedFile)" target="_blank">
+                                        @Model.UploadedFile
+                                    </a>
+                                </p>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-success px-5 py-2 rounded-pill fw-bold">Update</button>
+                        <a href="@Url.Action("SyllabusList")" class="btn btn-secondary px-4 py-2 rounded-pill">Cancel</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    var selectedSubjectId = '@selectedSubjectId';
+
+    function loadSubjects(className, preselectId = null) {
+        $.ajax({
+            url: '@Url.Action("GetSubjectsByClass1", "Admin")',
+            type: 'GET',
+            data: { className: className },
+            success: function (data) {
+                var subjectDropdown = $("#ddlSubject");
+                subjectDropdown.empty();
+                subjectDropdown.append('<option value="">Select Subject</option>');
+                $.each(data, function (index, item) {
+                    var selected = (item.SubjectID == preselectId) ? 'selected' : '';
+                    subjectDropdown.append('<option value="' + item.SubjectID + '" ' + selected + '>' +
+                        item.subjectname + ' (' + item.ptype + ')</option>');
+                });
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        var selectedClass = $("#ddlClass").val();
+        if (selectedClass) {
+            loadSubjects(selectedClass, selectedSubjectId);
+        }
+
+        $("#ddlClass").change(function () {
+            var className = $(this).val();
+            if (className) {
+                loadSubjects(className);
+            }
+        });
+    });
+</script>

@@ -1,0 +1,272 @@
+﻿@model School_Management.Models.DefFeeType
+@{
+    ViewBag.Title = "DefineFeeType";
+}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+@if (TempData["Message"] != null)
+{
+    string toastClass = TempData["MessageType"]?.ToString() == "success" ? "bg-success" : "bg-danger";
+    <div class="toast show text-white @toastClass position-fixed top-0 end-0 m-3" role="alert" data-bs-delay="5000">
+        <div class="toast-header text-white @toastClass">
+            <strong class="me-auto">@TempData["MessageType"]?.ToString().ToUpper()</strong>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            @TempData["Message"]
+            <div class="toast-progress mt-2">
+                <div class="toast-progress-bar"></div>
+            </div>
+
+        </div>
+    </div>
+}
+
+<h3 class="mb-4">Define Fee Type</h3>
+
+@using (Html.BeginForm("DefineFeeType", "FeeModule", FormMethod.Post, new { id = "feeTypeForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.FeeTypeName)
+            @Html.TextBoxFor(m => m.FeeTypeName, new { @class = "form-control", placeholder = "Enter Fee Type Name" })
+            @Html.ValidationMessageFor(m => m.FeeTypeName, "", new { @class = "text-danger" })
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.PreferenceNo)
+            @Html.TextBoxFor(m => m.PreferenceNo, new { @class = "form-control", type = "number", @readonly = "readonly" })
+            @Html.ValidationMessageFor(m => m.PreferenceNo, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <h5 class="mt-4">Select Fee Heads</h5>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                @*<th>#</th>*@
+                <th>Head Name</th>
+                <th>Select</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                var feeHeads = ViewBag.FeeHeads as List<School_Management.Models.FeeHead>;
+                if (feeHeads != null && feeHeads.Any())
+                {
+                    //int i = 1;
+                    foreach (var head in feeHeads)
+                    {
+                        <tr>
+                            @*<td>@i++</td>*@
+                            <td>@head.HeadName</td>
+                            <td><input type="checkbox" name="selectedHeads" value="@head.FeeHeadId" /></td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">No fee heads available.</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    <div class="text-end mb-3">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#feeTypeModal">
+            View Existing Fee Types
+        </button>
+        <button type="reset" class="btn btn-warning">Reset</button>
+    </div>
+}
+
+<div class="modal fade" id="feeTypeModal" tabindex="-1" aria-labelledby="feeTypeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content shadow-lg rounded-4">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="feeTypeModalLabel">Fee Types & Mappings</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive mb-4">
+                    <table class="table table-striped table-bordered" id="feeTypeTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Fee Type Name</th>
+                                <th>Preference</th>
+                                <th>Created On</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feeTypeBody">
+                            <!-- Populated via AJAX -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="mappingSection" class="border p-3 rounded bg-light d-none">
+                    <h5 class="text-primary">Edit Assigned Heads for: <span id="selectedFeeTypeName"></span></h5>
+                    <input type="hidden" id="selectedFeeTypeId" />
+                    <div id="headCheckboxList" class="row">
+                    </div>
+                    <div class="text-end mt-3">
+                        <button type="button" class="btn btn-success" id="saveMappingBtn">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" id="cancelMappingBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+.toast-progress {
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    border-radius: 2px;
+}
+.toast-progress-bar {
+    height: 100%;
+    width: 0;
+    background-color: #fff;
+    animation: progressBar 5s linear forwards;
+}
+
+@@keyframes progressBar {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function () {
+    $('#feeTypeModal').on('show.bs.modal', function () {
+        $('#feeTypeBody').html('<tr><td colspan="5" class="text-center">Loading...</td></tr>');
+
+        $.get('@Url.Action("GetFeeTypeList", "FeeModule")', function (data) {
+            let html = '';
+            if (data.length > 0) {
+                data.forEach((item, index) => {
+                    const createdDate = item.CreatedDate
+                        ? new Date(item.CreatedDate).toLocaleDateString()
+                        : '-';
+
+                    html += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${item.FeeTypeName}</td>
+                            <td>${item.PreferenceNo ?? '-'}</td>
+                            <td>${createdDate}</td>
+                            <td><button type="button" class="btn btn-sm btn-outline-primary view-heads-btn" data-id="${item.FeeTypeId}" data-name="${item.FeeTypeName}">View Heads</button></td>
+                        </tr>`;
+                });
+            } else {
+                html = '<tr><td colspan="5" class="text-center">No data found.</td></tr>';
+            }
+
+            $('#feeTypeBody').html(html);
+        });
+    });
+
+    $(document).on('click', '.view-heads-btn', function () {
+        const feeTypeId = $(this).data('id');
+        const feeTypeName = $(this).data('name');
+
+        $('#selectedFeeTypeId').val(feeTypeId);
+        $('#selectedFeeTypeName').text(feeTypeName);
+        $('#headCheckboxList').html('<div class="col-12 text-center">Loading heads...</div>');
+        $('#mappingSection').removeClass('d-none');
+
+        $.get('@Url.Action("GetFeeHeadMappings", "FeeModule")', { feeTypeId }, function (data) {
+            let checkboxHtml = '';
+
+            if (data && data.AllHeads) {
+                data.AllHeads.forEach(head => {
+                    const checked = data.SelectedHeadIds.includes(head.FeeHeadId) ? 'checked' : '';
+                    checkboxHtml += `
+                        <div class="col-md-4 mb-2">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="${head.FeeHeadId}" id="head_${head.FeeHeadId}" ${checked}>
+                                <label class="form-check-label" for="head_${head.FeeHeadId}">
+                                    ${head.HeadName}
+                                </label>
+                            </div>
+                        </div>`;
+                });
+            }
+
+            $('#headCheckboxList').html(checkboxHtml);
+        });
+    });
+
+    $('#cancelMappingBtn').click(function () {
+        $('#mappingSection').addClass('d-none');
+        $('#headCheckboxList').empty();
+    });
+
+    $('#saveMappingBtn').click(function () {
+        const selectedHeads = [];
+        $('#headCheckboxList input:checked').each(function () {
+            selectedHeads.push($(this).val());
+        });
+
+        const feeTypeId = $('#selectedFeeTypeId').val();
+
+        $.post('@Url.Action("UpdateFeeHeadMappings", "FeeModule")', {
+            feeTypeId: feeTypeId,
+            selectedHeads: selectedHeads
+        }, function (response) {
+            alert(response.message || 'Mappings updated.');
+            $('#mappingSection').addClass('d-none');
+        }).fail(function () {
+            alert('Failed to update mappings.');
+        });
+    });
+    $('#feeTypeForm').on('submit', function (e) {
+        let isValid = true;
+        let feeTypeName = $('#FeeTypeName').val().trim();
+        let checkedHeads = $('input[name="selectedHeads"]:checked').length;
+
+        $('.validation-summary-errors').remove();
+
+        if (feeTypeName === '') {
+            isValid = false;
+            $('#FeeTypeName').addClass('is-invalid');
+            $('<div class="text-danger validation-summary-errors">Fee Type Name is required.</div>')
+                .insertAfter($('#FeeTypeName'));
+        } else {
+            $('#FeeTypeName').removeClass('is-invalid');
+        }
+
+        if (checkedHeads === 0) {
+            isValid = false;
+            $('<div class="text-danger validation-summary-errors">Please select at least one fee head.</div>')
+                .insertAfter('table.table');
+        }
+
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+});
+
+    $('.toast').each(function () {
+        let toastElement = new bootstrap.Toast(this, {
+            autohide: true,
+            delay: 5000 // 5 seconds
+        });
+        toastElement.show();
+    });
+
+</script>
+
+

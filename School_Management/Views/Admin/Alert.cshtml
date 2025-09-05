@@ -1,0 +1,118 @@
+﻿@model School_Management.Models.Alert
+
+@{
+    ViewBag.Title = "Alert";
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Schedule Alerts</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="Library.html">Alerts</a></li>
+                <li class="breadcrumb-item active">Schedule Alerts</li>
+            </ul>
+        </div>
+    </div>
+</div>
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+
+                @using (Html.BeginForm("Alert", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>ALERTS</span></h5>
+                        </div>
+
+                        <!-- Category Dropdown -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="category" class="form-label">Category:</label>
+                                <select id="category" name="category" class="form-select">
+                                    <option value="holiday">Holiday</option>
+                                    <option value="fee">Fee Reminder</option>
+                                    <option value="exam">Exam Schedule</option>
+                                    <option value="event">Event Announcement</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Recipients Dropdown -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="recipients" class="form-label">Recipients:</label>
+                                <select id="recipients" name="recipients" class="form-select">
+                                    <option value="all">Entire School</option>
+                                    <option value="class">Specific Class</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Class Dropdown -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group ">
+                                <label for="ClassId" class="form-label">Class:</label>
+                                @Html.DropDownList("ClassId", (SelectList)ViewBag.ClassList, "Select Class", new { @class = "form-select" })
+                            </div>
+                        </div>
+
+                        <!-- Message Title -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="messageTitle" class="form-label">Message Title:</label>
+                                <input type="text" id="messageTitle" name="messageTitle" class="form-control" placeholder="Enter message title" required>
+                            </div>
+                        </div>
+
+                        <!-- Attachment -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Attachment:</label>
+                                <input type="file" name="attachment" class="form-control" />
+                            </div>
+                        </div>
+
+                        <!-- Schedule Alert -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="schedule" class="form-label">Schedule Alert:</label>
+                                <input type="datetime-local" id="schedule" name="schedule" class="form-control">
+                            </div>
+                        </div>
+
+                        <!-- Message Body -->
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label for="messageBody" class="form-label">Message Body:</label>
+                                <textarea id="messageBody" name="messageBody" class="form-control" rows="4" placeholder="Enter your message"></textarea>
+                            </div>
+                        </div>
+
+
+
+                        <!-- Send Button -->
+                        <div class="col-12 text-right">
+                            <div class="form-group">
+                                <button class="btn btn-primary">Send Alert</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,74 @@
+﻿@model School_Management.Models.subjectmaster
+@{
+    ViewBag.Title = "EditSubject";
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Edit Subject</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="subjects.html">Subject</a></li>
+                <li class="breadcrumb-item active">Edit Subject</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                @using (Html.BeginForm("EditSubject", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Subject Information</span></h5>
+                        </div>
+                        <input type="hidden" value="@Model.SubjectID" name="subjectID" />
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Subject ID</label>
+                                @Html.TextBoxFor(m => m.SubjectID, new { @class = "form-control", @readonly = "readonly" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Subject Name</label>
+                                @Html.TextBoxFor(m => m.subjectname, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Class</label>
+                                @Html.DropDownListFor(m => m.Class, ViewBag.Classes as List<SelectListItem>, "Select Class", new { @class = "form-control", @id = "ClassDropdown" })
+                            </div>
+                        </div>
+
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>PType</label>
+                                <select id="SubjectDrpdown" name="ptype" class="form-control">
+                                    <option value="" disabled>Select Subject</option>
+                                    <option value="Computer Theory" @(ViewBag.SelectedPType == "Computer Theory" || Model.ptype == "Computer Theory" ? "selected" : "")>Computer Theory</option>
+                                    <option value="Computer Lab" @(ViewBag.SelectedPType == "Computer Lab" || Model.ptype == "Computer Lab" ? "selected" : "")>Computer Lab</option>
+                                    <option value="Physics Theory" @(ViewBag.SelectedPType == "Physics Theory" || Model.ptype == "Physics Theory" ? "selected" : "")>Physics Theory</option>
+                                    <option value="Physics Lab" @(ViewBag.SelectedPType == "Physics Lab" || Model.ptype == "Physics Lab" ? "selected" : "")>Physics Lab</option>
+                                    <option value="Chemistry Theory" @(ViewBag.SelectedPType == "Chemistry Theory" || Model.ptype == "Chemistry Theory" ? "selected" : "")>Chemistry Theory</option>
+                                    <option value="Chemistry Lab" @(ViewBag.SelectedPType == "Chemistry Lab" || Model.ptype == "Chemistry Lab" ? "selected" : "")>Chemistry Lab</option>
+                                    <option value="Biology Theory" @(ViewBag.SelectedPType == "Biology Theory" || Model.ptype == "Biology Theory" ? "selected" : "")>Biology Theory</option>
+                                    <option value="Biology Lab" @(ViewBag.SelectedPType == "Biology Lab" || Model.ptype == "Biology Lab" ? "selected" : "")>Biology Lab</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

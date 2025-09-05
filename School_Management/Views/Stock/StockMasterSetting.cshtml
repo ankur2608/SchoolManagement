@@ -1,0 +1,119 @@
+﻿@model School_Management.Models.StockMasterSetting
+
+<div id="contentSection" class="partial-container" data-url="../StockManager/StockMasterSetting">
+
+    <div class="container mt-2">
+        <div class="card shadow-lg border-0">
+            <div class="card-header text-white text-center" style="background: teal;">
+                <h5 class="mb-0" style="font-weight: bold;"> <i class="fas fa-boxes"></i>&nbsp; Stock Master Setting</h5>
+            </div>
+
+            <div class="card-body p-4">
+
+                @using (Html.BeginForm("StockMasterSetting", "Stock", FormMethod.Post))
+                {
+                    if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @Html.AntiForgeryToken()
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="form-group form-check">
+                        @Html.CheckBoxFor(m => m.HideOption, new { @class = "form-check-input", value = "true" })
+                        <label class="form-check-label" for="HideOption">Hide With/Without Stock In Option</label>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group form-check">
+                        @Html.CheckBoxFor(m => m.VATTotal, new { @class = "form-check-input", value = "true" })
+                        <label class="form-check-label" for="VATTotal">VAT Calculation On Total</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group form-check">
+                        @Html.CheckBoxFor(m => m.ShowRemark, new { @class = "form-check-input", value = "true" })
+                        <label class="form-check-label" for="ShowRemark">Show Remark</label>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group form-check">
+                        @Html.CheckBoxFor(m => m.SendItemSortage, new { @class = "form-check-input", value = "true" })
+                        <label class="form-check-label" for="SendItemSortage">Send SMS on Item Sortage</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group form-check">
+                        @Html.CheckBoxFor(m => m.SendApprochingSortage, new { @class = "form-check-input", value = "true" })
+                        <label class="form-check-label" for="SendApprochingSortage">Send SMS on Approching Item Sortage</label>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group form-check">
+                        @Html.CheckBoxFor(m => m.SendMaxLimit, new { @class = "form-check-input", value = "true" })
+                        <label class="form-check-label" for="SendMaxLimit">Send SMS on Item Max Limit</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group form-check">
+                        @Html.CheckBoxFor(m => m.EnableIssue, new { @class = "form-check-input", value = "true" })
+                        <label class="form-check-label" for="EnableIssue">Enable Direct Print On Stock Issue</label>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group form-check">
+                        @Html.CheckBoxFor(m => m.EnableBillReport, new { @class = "form-check-input", value = "true" })
+                        <label class="form-check-label" for="EnableBillReport">Enable Without GST On Bill Report</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="MobileNo" class="form-label" style="font-weight: 600;">Mobile No.</label>
+                        @Html.TextBoxFor(m => m.MobileNo, new { @class = "form-control", @type = "tel", @maxlength = "10", @required = "required", @oninput = "this.value = this.value.replace(/[^0-9]/g, '')" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="NotificationTime" class="form-label" style="font-weight: 600;">Notification Time<span style="color: red;">[HH:MM] 24 Hours</span></label>
+                        @Html.TextBox("NotificationTime", null, new { @class = "form-control shadow-sm", type = "time", required = "required" })
+                    </div>
+                </div>
+
+                <div class="col-12 text-center">
+                    <br />
+                    <button type="submit" class="btn btn-outline-info px-2 py-1 btn-sm " style="font-weight: bold; ">
+                        <i class="fas fa-sync"></i> Update
+                    </button>
+
+                    
+                </div>
+
+                <script>
+                    function viewItems() {
+                        window.location.href = '@Url.Action("ViewItem", "Stock")';
+                    }
+                </script>
+
+
+            </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,157 @@
+﻿@{
+    ViewBag.Title = "Transfer TimeTable";
+    Layout = "~/Views/Shared/TimeTableDashboard.cshtml";
+}
+
+<div class="card shadow-lg p-4">
+    <h4 class="text-center mb-4 fw-bold text-info">Transfer Timetable</h4>
+
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <label>Current Session:</label>
+            <select id="currentSession" name="currentSession" class="form-control" onchange="updateNextSession(); loadCurrentTimetable();">
+                <option value="">-- Select Session --</option>
+                @foreach (var session in ViewBag.Sessions)
+                {
+                    <option value="@session">@session</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label>Next Session:</label>
+            <input type="text" id="nextSession" name="nextSession" class="form-control" value="@ViewBag.NextSession" readonly />
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <button class="btn btn-info px-4 py-2 fw-bold" onclick="transferTimetable()">
+            <i class="fas fa-random"></i> Transfer Timetable to Next Session
+        </button>
+    </div>
+
+    <div id="statusMessage" class="text-center mt-3 fw-bold"></div>
+</div>
+
+<div class="card shadow-lg p-4 mt-4" id="timetableSection" style="display: none;">
+    <h4 class="text-center mb-4 fw-bold text-info">Current Timetable</h4>
+    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark" style="position: sticky; top: 0; z-index: 1000;">
+                <tr>
+                    <th>Class</th>
+                    <th>Section</th>
+                    <th>Subject</th>
+                    <th>Teacher</th>
+                    <th>Day</th>
+                    <th>Period</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody id="timetableBody">
+                <tr>
+                    <td colspan="7" class="text-center text-muted">Please select a session to view the timetable.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<!-- JavaScript -->
+<script>
+    function updateNextSession() {
+        let currentSession = document.getElementById("currentSession").value;
+        let nextSession = generateNextSession(currentSession);
+        document.getElementById("nextSession").value = nextSession;
+    }
+
+    function generateNextSession(currentSession) {
+        let parts = currentSession.split('-');
+        if (parts.length === 2) {
+            let startYear = parseInt(parts[0]);
+            let endYear = parseInt(parts[1]);
+            return (startYear + 1) + "-" + (endYear + 1);
+        }
+        return "";
+    }
+
+    function transferTimetable() {
+        let currentSession = document.getElementById("currentSession").value;
+        let nextSession = document.getElementById("nextSession").value;
+
+        if (!currentSession || !nextSession) {
+            alert("Please select a valid session.");
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("ProcessTransferTimeTable", "TimeTable")',
+            type: 'POST',
+            data: JSON.stringify({ currentSession: currentSession, nextSession: nextSession }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                if (response.success) {
+                    document.getElementById("statusMessage").innerHTML = `<span class='text-success'>${response.message}</span>`;
+                    loadCurrentTimetable();
+                } else {
+                    document.getElementById("statusMessage").innerHTML = `<span class='text-danger'>${response.message}</span>`;
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error: ", xhr.responseText);
+                document.getElementById("statusMessage").innerHTML = `<span class='text-danger'>Failed to transfer timetable! ${xhr.responseText}</span>`;
+            }
+        });
+    }
+
+     function loadCurrentTimetable() {
+        let currentSession = document.getElementById("currentSession").value;
+
+        if (!currentSession) {
+            document.getElementById("timetableSection").style.display = "none";
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("GetCurrentTimeTable", "TimeTable")',
+            type: 'GET',
+            data: { session: currentSession },
+            success: function (data) {
+                let tableBody = $("#timetableBody");
+                tableBody.empty();
+
+                if (data.length === 0) {
+                    tableBody.append(`<tr><td colspan='7' class='text-center text-muted'>No timetable found for this session.</td></tr>`);
+                } else {
+                    data.forEach(item => {
+                        tableBody.append(`
+                           <tr>
+                    <td>${item.ClassId}</td>
+                    <td>${item.Section}</td>
+                    <td>${item.SubjectName}</td>
+                    <td>${item.TeacherName}</td>
+                    <td>${item.Day}</td>
+                    <td>${item.Period}</td>
+                    <td>${item.StartTime} - ${item.EndTime}</td>
+                </tr>
+                        `);
+                    });
+                }
+
+                document.getElementById("timetableSection").style.display = "block";
+            },
+            error: function () {
+                console.error("Failed to load updated timetable!");
+            }
+        });
+    }
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("nextSession").value = ""; 
+    });
+
+</script>

@@ -1,0 +1,134 @@
+﻿@{
+    ViewBag.Title = "TimeTableDetail";
+    Layout = "~/Views/Shared/TimeTableDashboard.cshtml";
+}
+
+<div class="card shadow-lg border-0">
+    <div class="card-header text-white text-center" style="background: teal;">
+        <h5 class="mb-0" style="font-weight: bold;">Time Table Detail</h5>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-4 mt-4">
+            <div class="card-body" style="background-color:gainsboro;">
+
+                <label>Select Class(es)</label>
+                @Html.DropDownList("ClassId", ViewBag.ClassList as SelectList, "-- Select Class --", new { @class = "form-control", id = "ddlClass" })
+
+                <br />
+                <label>Day(s)</label>
+                <select class="form-control" id="ddlDay">
+                    <option value="">All Days</option>
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                </select>
+
+                <br />
+                <label>Select Format</label>
+                <select class="form-control" id="ddlFormat">
+                    <option value="1">Format 1</option>
+                    <option value="2">Format 2</option>
+                </select>
+                <br />
+                <div class="form-group text-center">
+                    <button class="btn btn-outline-info" id="btnShow">
+                        <i class="fas fa-eye"></i> Show
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-sm-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-body">
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto; position: relative;">
+                        <table class="table table-striped table-hover table-bordered">
+                            <thead class="bg-dark text-white text-center thead-fixed">
+                                <tr>
+                                    <th>Class</th>
+                                    <th>Section</th>
+                                    <th>Subject</th>
+                                    <th>Teacher</th>
+                                    <th>Period</th>
+                                    <th>Day</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tblTimeTable" class="text-center">
+                                <tr>
+                                    <td colspan="7" class="text-muted font-italic">No data available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+<style>
+    .table-responsive {
+        max-height: 400px; /* Table body ke liye scrolling */
+        overflow-y: auto;
+        position: relative;
+    }
+
+    thead.thead-fixed {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #343a40; /* Dark theme header */
+    }
+
+</style>
+<!-- AJAX Script -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function () {
+    $("#btnShow").click(function () {
+        var classId = $("#ddlClass option:selected").text();
+        var day = $("#ddlDay").val();
+
+        $.ajax({
+            url: '@Url.Action("GetTimeTableData", "TimeTable")',
+            type: "GET",
+            data: { classId: classId, day: day },
+            success: function (response) {
+                var tbody = $("#tblTimeTable");
+                tbody.empty();
+
+                if (response.length > 0) {
+                    $.each(response, function (i, item) {
+                        tbody.append(`
+                      <tr>
+                    <td>${item.ClassName}</td>
+                    <td>${item.Section}</td>
+                    <td>${item.SubjectName} (${item.PType})</td>
+                    <td>${item.TeacherName}</td> <!-- Teacher Name -->
+                    <td>${item.Period}</td>
+                    <td>${item.Day}</td>
+                    <td>${item.StartTime}</td>
+                    <td>${item.EndTime}</td>
+                </tr>
+                        `);
+                    });
+                } else {
+                    tbody.append('<tr><td colspan="8" class="text-center">No data available</td></tr>');
+                }
+            }
+        });
+    });
+});
+
+
+</script>

@@ -1,0 +1,128 @@
+﻿@model List<School_Management.Models.FeeInstallment>
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<!-- Toast container -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1060;"></div>
+
+<table class="table table-bordered table-hover table-striped" id="installmentDataTable">
+    <thead class="table-light">
+        <tr>
+            <th>Installment</th>
+            <th>Print Name</th>
+            <th>Preference</th>
+            <th>Due On Date</th>
+            <th>Due Date</th>
+            <th style="width: 140px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr data-id="@item.InstallmentId">
+                <td contenteditable="true" class="editable" data-field="InstallmentName">@item.InstallmentName</td>
+                <td contenteditable="true" class="editable" data-field="InstallmentPrintName">@item.InstallmentPrintName</td>
+                <td contenteditable="true" class="editable" data-field="PreferenceNo">@item.PreferenceNo</td>
+                <td>@(item.DueOnDate.HasValue ? item.DueOnDate.Value.ToString("yyyy-MM-dd") : "--")</td>
+                <td>@(item.DueDate.HasValue ? item.DueDate.Value.ToString("yyyy-MM-dd") : "--")</td>
+                <td>
+                    <button class="btn btn-sm btn-primary me-1 ">💾</button>
+                    <button class="btn btn-sm btn-danger deleteBtn" data-id="@item.InstallmentId">🗑️</button>
+                    @*saveBtn*@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script>
+    function showToast(message, type = 'success') {
+        const bg = type === 'error' ? 'bg-danger' : 'bg-success';
+        const icon = type === 'error' ? '❌' : '✅';
+        const toastHTML = `
+            <div class="toast align-items-center text-white ${bg} border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">${icon} ${message}</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>`;
+
+        let $container = $('.toast-container');
+        if (!$container.length) {
+            $container = $('<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;"></div>');
+            $('body').append($container);
+        }
+
+        const $toast = $(toastHTML);
+        $container.append($toast);
+        const bsToast = new bootstrap.Toast($toast[0]);
+        bsToast.show();
+    }
+
+    $(document).ready(function () {
+        $('#installmentDataTable').DataTable();
+
+        // SAVE INSTALLMENT
+        $(document).on('click', '.saveBtn', function () {
+            if (!confirm("Are you sure you want to save changes?")) return;
+
+            const row = $(this).closest('tr');
+            const id = row.data('id');
+
+            if (!id) {
+                showToast("Missing Installment ID.", 'error');
+                return;
+            }
+
+            const data = { InstallmentId: id };
+            row.find('.editable').each(function () {
+                const field = $(this).data('field');
+                data[field] = $(this).text().trim();
+            });
+
+            $.ajax({
+                url: '@Url.Action("UpdateInstallment", "FeeModule")',
+                type: 'POST',
+                data: data,
+                success: function (res) {
+                    showToast(res.message || "Saved successfully.");
+                },
+                error: function () {
+                    showToast("Failed to save changes.", 'error');
+                }
+            });
+        });
+
+        
+        $(document).on('click', '.deleteBtn', function () {
+            if (!confirm("Do you really want to delete this installment?")) return;
+
+            const row = $(this).closest('tr');
+            const id = row.data('id');
+
+            if (!id) {
+                showToast("Missing Installment ID.", 'error');
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("DeleteInstallment", "FeeModule")',
+                type: 'POST',
+                data: { id: id },
+                success: function (res) {
+                    if (res.success) {
+                        showToast(res.message);
+                        row.remove();
+                    } else {
+                        showToast("Could not delete installment.", 'error');
+                    }
+                },
+                error: function () {
+                    showToast("Failed to delete installment.", 'error');
+                }
+            });
+        });
+    });
+</script>
+

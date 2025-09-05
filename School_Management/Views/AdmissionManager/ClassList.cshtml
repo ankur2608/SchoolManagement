@@ -1,0 +1,33 @@
+﻿
+@model List<School_Management.Models.Class>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">No classes available.</div>
+}
+else
+{
+    <table class="table table-bordered mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Class Name</th>
+                <th>Wing Name</th>
+                <th>School Name</th>
+                <th>Order</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+             {
+                  <tr>
+                    <td>@item.ID</td>
+                    <td>@item.ClassName</td>
+                    <td>@item.WingName</td>
+                    <td>@item.SchoolName</td>
+                    <td>@item.OrderNumber</td>
+                  </tr>
+             }
+        </tbody>
+    </table>
+}

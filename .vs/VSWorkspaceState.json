@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "\\School_Management",
+    "\\School_Management\\Controllers",
+    "\\School_Management\\Views",
+    "\\School_Management\\Views\\Admin",
+    "\\School_Management\\Views\\Home",
+    "\\School_Management\\Views\\Shared",
+    "\\School_Management\\Views\\Student",
+    "\\School_Management\\Views\\TimeTable"
+  ],
+  "PreviewInSolutionExplorer": false
+}

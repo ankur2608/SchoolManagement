@@ -1,0 +1,27 @@
+﻿@model List<School_Management.Models.Religion>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">No religions available.</div>
+}
+else
+{
+    <table class="table table-bordered mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Religion Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@item.ReligionName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

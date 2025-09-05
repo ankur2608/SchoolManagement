@@ -1,0 +1,106 @@
+﻿
+@{
+    ViewBag.Title = "Resource Relate to Subject";
+    Layout = "~/Views/Shared/TimeTableDashboard.cshtml";
+}
+
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white text-center" style="background: teal;">
+            <h5 class="mb-0" style="font-weight: bold;"> <i class="fa-solid fas fa-sync-alt"></i> @ViewBag.Title</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <label>Select Class</label>
+                    @Html.DropDownList("ClassId", ViewBag.ClassList as SelectList, "-- Select Class --", new { @class = "form-control" })
+                </div>
+
+                <!-- Resource Dropdown -->
+                <div class="col-md-4">
+                    <label>Select Resource</label>
+                    @Html.DropDownList("ResourceId", ViewBag.ResourceList as SelectList, "-- Select Resource --", new { @class = "form-control" })
+                </div>
+
+                <div class="col-md-4 text-center">
+                    <button class="btn btn btn-outline-danger mt-lg-4" id="btnReplace">   <i class="fa-solid fas fa-eye"></i> Show Subject</button>
+                </div>
+            </div>
+        </div>
+        <br />
+
+        <hr />
+
+        <div class="card-header" style="text-align:center;background-color:teal;color:white;">
+            <h5> Subject List</h5>
+        </div>
+        <div class="card-body">
+            <div style="max-height: 300px; overflow-y: auto;">
+                <table class="table table-bordered table-striped">
+                    <thead class="thead-dark" style="position: sticky; top: 0; background: white; z-index: 1;">
+                        <tr>
+                            <th>Select</th>
+                            <th>Class Name</th>
+                            <th>Subjects</th>
+                            <th>Periods</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherSubjects">
+                        <tr>
+                            <td colspan="4" class="text-center">No data available in table</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<script>
+
+   $(document).ready(function () {
+    $("#btnReplace").click(function () {
+        var classId = $("#ClassId").val();
+        var resourceId = $("#ResourceId").val();
+
+        if (classId === "" || resourceId === "") {
+            alert("Please select both Class and Resource.");
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("GetSubjectsByClassAndResource", "TimeTable")',
+            type: "GET",  
+            data: { classId: classId, resourceId: resourceId },
+            success: function (data) {
+                var tbody = $("#teacherSubjects");
+                tbody.empty();
+
+                if (data.length === 0) {
+                    tbody.append('<tr><td colspan="4" class="text-center">No data available</td></tr>');
+                } else {
+                    $.each(data, function (index, subject) {
+                        tbody.append('<tr>' +
+                            '<td><input type="checkbox" name="selectedSubjects" value="' + subject.SubjectName + '"></td>' +
+                            '<td>' + subject.ClassName + '</td>' +
+                            '<td>' + subject.SubjectName + ' (' + subject.Ptype + ')</td>' + 
+                            '<td>' + subject.Period + '</td>' +
+                            '</tr>');
+                    });
+                }
+            },
+            error: function () {
+                alert("Error fetching subjects.");
+            }
+        });
+    });
+});
+
+
+
+</script>

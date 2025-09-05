@@ -1,0 +1,86 @@
+﻿@model School_Management.Models.Class
+
+<div class="container py-4">
+    @*<h3 class="text-danger mb-4">Define Class</h3>*@
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+<form id="classForm" method="post" action="@Url.Action("SaveClass", "AdmissionManager")" class="shadow-lg p-4 bg-white rounded">
+    <!-- Class Name Input -->
+
+
+    <div class="row justify-content-center  mb-3">
+        <div class="col-md-4">
+            <label for="ClassName" class="form-label fw-bold">Class Name</label>
+            <input type="text" class="form-control" id="ClassName" name="ClassName" placeholder="Enter Class Name" required>
+        </div>
+
+        <!-- Wing Selection Dropdown -->
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Wing Name</label>
+            <select class="form-select" name="WingName">
+                <option value="">Select Wing</option>
+                @foreach (var wing in ViewBag.Wings)
+                {
+                    <option value="@wing.Value"> @wing.Text </option>
+                }
+            </select>
+        </div>
+    </div>
+        <!-- School Name Input -->
+    <div class="row justify-content-center  mb-3">
+        <div class="col-md-8">
+            <label class="form-label fw-bold">School</label>
+            <input type="text" class="form-control" name="SchoolName" value="LUCKNOW INTERNATIONAL PUBLIC" readonly>
+        </div>
+     </div>   
+        <!-- Order Input -->
+    <div class="row justify-content-center  mb-3">
+        <div class="col-md-8">
+            <label class="form-label fw-bold">Order</label>
+            <input type="number" class="form-control" name="OrderNumber" value="1" required>
+        </div>
+        </div>
+        <!-- Buttons -->
+        <div class="text-center">
+            <button type="submit" class="btn btn-success px-4 mx-2"><i class="fas fa-save"></i> Save</button>
+            <button type="button" class="btn btn-info px-4 mx-2" id="btnView"><i class="fas fa-eye"></i> View</button>
+            <button type="button" class="btn btn-primary px-4 mx-2"><i class="fas fa-print"></i> Print</button>
+            <button type="reset" class="btn btn-warning px-4 mx-2"><i class="fas fa-redo"></i> Reset</button>
+        </div>
+</form>
+
+    <!-- Display the list of classes -->
+    <div id="classList"></div>
+</div>
+
+<!-- Bootstrap & FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<!-- jQuery AJAX for Loading List -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#btnView").click(function () {
+            $.ajax({
+                url: '@Url.Action("ClassList", "Class")',
+                type: 'GET',
+                success: function (data) {
+                    $("#classList").html(data);
+                },
+                error: function () {
+                    alert("Failed to load class list.");
+                }
+            });
+        });
+    });
+</script>
+

@@ -1,0 +1,403 @@
+﻿@model IEnumerable<School_Management.Models.StuAdmission>
+
+@{
+    ViewBag.Title = "Students";
+    Layout = "~/Views/Shared/AdminDashboard.cshtml";
+}
+
+<div class="container">
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <h3 class="page-title text-primary">📘 Students</h3>
+        <div>
+            <a href="@Url.Action("StuAdmissionExport","Admin")" class="btn btn-outline-primary btn-rounded mr-2">
+                <i class="fas fa-download"></i> Export
+            </a>
+            <a href="@Url.Action("StudentAdmission","Admin")" class="btn btn-primary btn-rounded">
+                <i class="fas fa-plus"></i> Add Student
+            </a>
+        </div>
+    </div>
+
+    <div id="notificationContainer" class="alert alert-dismissible fade show text-center" style="display: none;">
+        <span id="notificationMessage"></span>
+        <button type="button" class="close" onclick="hideNotification()">&times;</button>
+    </div>
+
+    <!-- Search & Filter Section -->
+    <div class="row filter-container">
+        <div class="col-md-3 col-sm-6 col-12">
+            <select id="classFilter" class="custom-select" onchange="filterStudents()">
+                <option value="">Select Class</option>
+                @foreach (var cls in ViewBag.Classes)
+                {
+                    <option value="@cls.Text">@cls.Text</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 col-sm-6 col-12">
+            <select id="sectionFilter" class="custom-select" onchange="filterStudents()">
+                <option value="">Select Section</option>
+                @foreach (var sec in ViewBag.Sections)
+                {
+                    <option value="@sec">@sec</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 col-sm-6 col-12">
+            <select id="sessionFilter" class="custom-select" onchange="filterStudents()">
+                <option value="">Select Session</option>
+                @foreach (var session in ViewBag.Sessions)
+                {
+                    <option value="@session">@session</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 col-sm-6 col-12">
+            <select id="entriesPerPage" class="custom-select" onchange="updateTablePagination()">
+                <option value="10">Show 10</option>
+                <option value="20">Show 20</option>
+                <option value="50">Show 50</option>
+                <option value="100">Show 100</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="row mt-3">
+        <div class="col-md-6 col-sm-12 mx-auto">
+            <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search by Name, Roll No, Mobile..." onkeyup="searchStudents()">
+        </div>
+        <div class="col-md-3 col-sm-12 mx-auto">
+            <button id="resetFilters" class="btn btn-light-blue w-100" onclick="resetFilters()">
+                <i class="fas fa-sync-alt"></i> Reset
+            </button>
+        </div>
+    </div>
+
+
+
+    <!-- Student List Table -->
+    <div class="table-responsive mt-3">
+        <table class="table table-hover">
+            <thead class="table-header">
+                <tr>
+                    <th>#</th>
+                    <th>Student Name</th>
+                    <th>Gender</th>
+                    @*<th>Class</th>*@
+                    @*<th>Section</th>*@
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Date of Birth</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="studentList">
+                @foreach (var student in Model.Select((s, index) => new { s, index }))
+                {
+                    <tr class="student-row @(student.index % 2 == 0 ? "row-light" : "row-dark")"
+                        data-class="@student.s.Class"
+                        data-section="@student.s.section"
+                        data-session="@student.s.session"
+                        data-name="@student.s.Name.ToLower()"
+                        data-roll="@student.s.roll_no.ToString()"
+                        data-mobile="@student.s.mobileno"
+                        data-email="@student.s.Email.ToLower()">
+                        <td>@student.s.roll_no</td>
+                        <td>@student.s.Name</td>
+                        <td>@student.s.Gender</td>
+                        @*<td>@student.s.Class</td>*@
+                        @*<td>@student.s.section</td>*@
+                        <td>@student.s.mobileno</td>
+                        <td>@student.s.Email</td>
+                        <td>@(student.s.DOB?.ToString("dd-MMM-yyyy") ?? "Not Available")</td>
+                        <td>
+                            <a href="@Url.Action("StudentDetail", "Student", new { roll_no = student.s.roll_no })"
+                               class="btn btn-sm btn-outline-info"><i class="fas fa-eye"></i></a>
+                            <a href="@Url.Action("EditStudent", "Student", new { roll_no = student.s.roll_no })"
+                               class="btn btn-sm btn-outline-warning"><i class="fas fa-pen"></i></a>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteStudent('@student.s.roll_no')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-end mt-3">
+        <nav>
+            <ul class="pagination" id="paginationContainer"></ul>
+        </nav>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+    let currentPage = 1;
+    let rowsPerPage = 10;
+
+    function searchStudents() {
+        var input = document.getElementById("searchInput").value.toLowerCase();
+        var classFilter = document.getElementById("classFilter").value.trim().toLowerCase();
+        var sectionFilter = document.getElementById("sectionFilter").value.trim().toLowerCase();
+        var sessionFilter = document.getElementById("sessionFilter").value.trim().toLowerCase();
+        var students = document.querySelectorAll(".student-row");
+
+        let filteredStudents = [];
+
+        students.forEach(student => {
+            var name = (student.getAttribute("data-name") || "").toLowerCase();
+            var mobile = (student.getAttribute("data-mobile") || "").toLowerCase();
+            var email = (student.getAttribute("data-email") || "").toLowerCase();
+            var studentClass = (student.getAttribute("data-class") || "").trim().toLowerCase();
+            var studentSection = (student.getAttribute("data-section") || "").trim().toLowerCase();
+            var studentSession = (student.getAttribute("data-session") || "").trim().toLowerCase();
+
+            let matchesSearch = input === "" || name.includes(input) || mobile.includes(input) || email.includes(input);
+            let matchesClass = classFilter === "" || studentClass === classFilter;
+            let matchesSection = sectionFilter === "" || studentSection === sectionFilter;
+            let matchesSession = sessionFilter === "" || studentSession === sessionFilter;
+
+            if (matchesSearch && matchesClass && matchesSection && matchesSession) {
+                filteredStudents.push(student);
+            }
+        });
+
+        displayPagination(filteredStudents);
+    }
+
+    function displayPagination(students) {
+        let start = (currentPage - 1) * rowsPerPage;
+        let end = start + rowsPerPage;
+        let paginatedItems = students.slice(start, end);
+
+        document.querySelectorAll(".student-row").forEach(student => {
+            student.style.display = "none";
+        });
+
+        paginatedItems.forEach(student => {
+            student.style.display = "table-row";
+        });
+
+        updatePaginationControls(students.length);
+    }
+
+    function updatePaginationControls(totalItems) {
+        let totalPages = Math.ceil(totalItems / rowsPerPage);
+        let paginationContainer = document.getElementById("paginationContainer");
+
+        paginationContainer.innerHTML = "";
+
+        if (totalPages > 1) {
+            let prevButton = `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                                <a class="page-link" href="#" onclick="changePage(-1)">Previous</a>
+                              </li>`;
+
+            let nextButton = `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                                <a class="page-link" href="#" onclick="changePage(1)">Next</a>
+                              </li>`;
+
+            paginationContainer.innerHTML = prevButton;
+            for (let i = 1; i <= totalPages; i++) {
+                paginationContainer.innerHTML += `<li class="page-item ${currentPage === i ? 'active' : ''}">
+                                                    <a class="page-link" href="#" onclick="goToPage(${i})">${i}</a>
+                                                  </li>`;
+            }
+            paginationContainer.innerHTML += nextButton;
+        }
+    }
+
+    function changePage(direction) {
+        currentPage += direction;
+        searchStudents();
+    }
+
+    function goToPage(page) {
+        currentPage = page;
+        searchStudents();
+    }
+
+    document.getElementById("classFilter").addEventListener("change", searchStudents);
+    document.getElementById("sectionFilter").addEventListener("change", searchStudents);
+    document.getElementById("sessionFilter").addEventListener("change", searchStudents);
+    document.getElementById("searchInput").addEventListener("keyup", searchStudents);
+
+    document.getElementById("entriesPerPage").addEventListener("change", function () {
+        rowsPerPage = parseInt(this.value);
+        currentPage = 1;
+        searchStudents();
+    });
+
+function deleteStudent(rollNo) {
+    if (confirm("Are you sure you want to delete this student?")) {
+        $.ajax({
+            url: '@Url.Action("DeleteStudent", "Student")', // Adjust controller & action accordingly
+            type: 'POST',
+            data: { roll_no: rollNo },
+            dataType: "json",
+
+            headers: {
+                "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val()
+            },
+            success: function (response) {
+                if (response.success) {
+                    showNotification("success", "✅ " + response.message);
+
+                    setTimeout(function () {
+                        location.reload();
+                    }, 300);
+                } else {
+                    showNotification("error", "❌ " + response.message);
+                }
+            },
+            error: function () {
+                showNotification("error", "❌ Error deleting student. Please try again.");
+            }
+        });
+    }
+}
+
+
+
+
+
+    function showNotification(type, message) {
+        var notificationContainer = document.getElementById("notificationContainer");
+        var notificationMessage = document.getElementById("notificationMessage");
+
+        if (type === "success") {
+            notificationContainer.className = "alert alert-success alert-dismissible fade show text-center";
+        } else {
+            notificationContainer.className = "alert alert-danger alert-dismissible fade show text-center";
+        }
+
+        notificationMessage.innerHTML = message;
+
+        notificationContainer.style.display = "block";
+
+        setTimeout(hideNotification, 3000);
+    }
+
+    function hideNotification() {
+        document.getElementById("notificationContainer").style.display = "none";
+    }
+
+
+    function resetFilters() {
+        document.getElementById("classFilter").value = "";
+        document.getElementById("sectionFilter").value = "";
+        document.getElementById("sessionFilter").value = "";
+        document.getElementById("searchInput").value = "";
+
+        currentPage = 1;
+        entriesPerPage = 10;
+
+        searchStudents();
+    }
+</script>
+
+
+
+<!-- CSS for Styling -->
+<style>
+    /* General Styling */
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Arial', sans-serif;
+    }
+
+    .container {
+        padding: 20px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+
+    /* Table Styling */
+    .table {
+        width: 100%;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .table-header {
+        background: linear-gradient(90deg, #007bff, #00c6ff);
+        color: white;
+        text-align: center;
+    }
+
+    .table th {
+        padding: 12px;
+        font-weight: bold;
+    }
+
+    /* Alternating Row Colors */
+    .row-light {
+        background-color: #f8f9fa;
+    }
+
+    .row-dark {
+        background-color: #e9ecef;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #d6e4ff;
+        transition: 0.3s;
+    }
+
+    /* Search Bar */
+    #searchInput {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #aaa;
+        font-size: 16px;
+        background: #fff;
+        transition: all 0.3s ease;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    #searchInput:hover, #searchInput:focus {
+        background: #f0f8ff;
+        transform: scale(1.02);
+    }
+
+        @@media (max-width: 768px) {
+        .table-responsive {
+            overflow-x: auto;
+        }
+    }
+
+
+
+/*     reset filter*/
+
+    #resetFilters {
+        height: 38px;
+        font-weight: 500;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-light-blue {
+        background: #e3f2fd; /* Light blue background */
+        color: #007bff; /* Text color */
+        border: 1px solid #007bff;
+        font-weight: 500;
+        padding: 8px 12px;
+        border-radius: 8px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-light-blue:hover {
+            background: #007bff; /* Darker blue on hover */
+            color: white;
+            transform: scale(1.05);
+        }
+
+</style>

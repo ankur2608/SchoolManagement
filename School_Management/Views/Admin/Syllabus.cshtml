@@ -1,0 +1,137 @@
+﻿@model School_Management.Models.Syllabu
+
+@{
+    ViewBag.Title = "Add Syllabus";
+}
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-info text-white text-center py-4">
+            <h3 class="mb-0" style="font-weight: bold;">@ViewBag.Title</h3>
+            <p class="mb-0" style="font-size: 14px;">Fill out the form below to @ViewBag.Title</p>
+        </div>
+        <div class="card-body p-4">
+            @using (Html.BeginForm("Syllabus", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="ClassName" id="ClassName" />
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="ClassDropdown" class="form-label" style="font-weight: 600;">Class</label>
+                            @Html.DropDownListFor(m => m.Class, (IEnumerable<SelectListItem>)ViewBag.ClassList,
+"-- Select Class --", new { @class = "form-control shadow-sm", required = "required", id = "ClassDropdown" })
+
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="hidden" name="SubjectID" id="SubjectID" />
+                        <label>Subject</label>
+
+                        <select id="SubjectDropdown" name="Subject" class="form-control shadow-sm" required>
+                            <option value="">-- Select Subject --</option>
+                        </select>
+                    </div>
+                    <!-- Academic Year -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="AcademicYear" class="form-label" style="font-weight: 600;">Academic Year</label>
+                            @Html.TextBoxFor(m => m.AcademicYear, new { @class = "form-control shadow-sm", placeholder = "Enter Academic Year" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="UploadedFile" class="form-label" style="font-weight: 600;">Upload Syllabus File</label>
+                            <input type="file" name="UploadedFile" class="form-control shadow-sm" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="Title" class="form-label" style="font-weight: 600;">Book Name</label>
+                            @Html.TextBoxFor(m => m.BookName, new { @class = "form-control shadow-sm", placeholder = "Enter book name" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="Title" class="form-label" style="font-weight: 600;">Author Name</label>
+                            @Html.TextBoxFor(m => m.AuthorName, new { @class = "form-control shadow-sm", placeholder = "Enter author name" })
+                        </div>
+                    </div>
+                    <!-- Start Date -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="StartDate" class="form-label" style="font-weight: 600;">Start Date</label>
+                            @Html.TextBoxFor(m => m.StartDate, new { @class = "form-control shadow-sm", type = "date" })
+                        </div>
+                    </div>
+
+                    <!-- End Date -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="EndDate" class="form-label" style="font-weight: 600;">End Date</label>
+                            @Html.TextBoxFor(m => m.EndDate, new { @class = "form-control shadow-sm", type = "date" })
+                        </div>
+                    </div>
+
+                    <!-- Upload Document -->
+                    <div class="col-12">
+
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-primary px-5 py-2" style="border-radius: 25px; font-weight: bold;">Submit</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function () {
+    $("#ClassDropdown").change(function () {
+        var classId = $(this).val(); // Selected Class ID
+        var className = $("#ClassDropdown option:selected").text(); // Selected Class Name
+
+        $("#ClassName").val(className); // Hidden field to set ClassName
+
+        if (className) {
+            $.ajax({
+                url: '@Url.Action("GetSubjectsByClass", "Admin")',
+                type: "GET",
+                data: { className: className }, // Send class name instead of class ID
+                success: function (data) {
+                    console.log("Subjects Data: ", data);
+
+                    $("#SubjectDropdown").empty();
+                    $("#SubjectDropdown").append('<option value="">-- Select Subject --</option>');
+
+                    if (data.message) {
+                        console.warn(data.message);
+                    } else {
+                        $.each(data, function (index, item) {
+                            var subjectText = item.subjectname + " (" + item.ptype + ")";
+                            $("#SubjectDropdown").append('<option value="' + item.SubjectID + '">' + subjectText + '</option>');
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching subjects: ", error);
+                }
+            });
+        } else {
+            $("#SubjectDropdown").empty();
+            $("#SubjectDropdown").append('<option value="">-- Select Subject --</option>');
+        }
+    });
+
+    $("#SubjectDropdown").change(function () {
+        var selectedSubjectID = $(this).val();
+        $("#SubjectID").val(selectedSubjectID);
+    });
+});
+
+
+</script>

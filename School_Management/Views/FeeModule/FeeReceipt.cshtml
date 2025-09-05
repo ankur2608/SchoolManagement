@@ -1,0 +1,44 @@
+﻿@model School_Management.Models.FeeMaster
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Receipt</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        .receipt-box {
+            border: 1px solid #ccc;
+            padding: 25px;
+            max-width: 800px;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt-box">
+        <h3 class="text-center">🎓 School Fee Receipt</h3>
+        <hr />
+        <p><strong>Receipt No:</strong> @Model.ReceiptNo</p>
+        <p><strong>Receipt Date:</strong> @Model.ReceiptDate.ToShortDateString()</p>
+        @*<p><strong>Student:</strong> @Model.StudentName</p>*@
+        <p><strong>Class:</strong> @Model.AddClass?.ClassName</p>
+        <p><strong>Section:</strong> @Model.AddSection?.SectionName</p>
+        <p><strong>Fee Type:</strong> @Model.FeeType</p>
+        <p><strong>Pay Mode:</strong> @Model.PayMode</p>
+        <p><strong>Bank:</strong> @Model.BankDetail?.BankName</p>
+        <p><strong>Installment:</strong> @Model.FeeInstallment?.InstallmentName</p>
+        <p><strong>Discount:</strong> ₹@Model.Discount</p>
+        <p><strong>Manual Late Fine:</strong> ₹@Model.ManualLateFine</p>
+        <p><strong>Remarks:</strong> @Model.Remarks</p>
+        <hr />
+        <h5>Total Paid: ₹@(Model.Discount + Model.ManualLateFine)</h5>
+
+        <div class="text-right mt-4">
+            <button class="btn btn-secondary" onclick="window.print()">🖨️ Print Receipt</button>
+            <a href="@Url.Action("DownloadReceiptPdf", "Fee", new { id = Model.FeeId })" class="btn btn-primary">📄 Download PDF</a>
+        </div>
+    </div>
+</body>
+</html>
+

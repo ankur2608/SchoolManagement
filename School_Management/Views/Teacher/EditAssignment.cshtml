@@ -1,0 +1,145 @@
+﻿@model School_Management.Models.Assignment
+
+@{
+    ViewBag.Title = "Edit Assignment";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-center" style="background: linear-gradient(45deg, #4e73df, #1cc88a); color: white; border-radius: 8px 8px 0 0; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);">
+            <h2 class="mb-0 font-weight-bold" style="text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);">Edit Assignment</h2>
+        </div>
+        <div class="card-body p-4">
+            <!-- Error Message -->
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <!-- Success Message -->
+            @if (TempData["Msg"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Msg"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @using (Html.BeginForm("EditAssignment", "Teacher", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.AssignmentId)
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="form-floating">
+                            @Html.TextBoxFor(m => m.Class, new { @class = "form-control", @readonly = "readonly" })
+                            @Html.LabelFor(m => m.Class, "Class")
+                            @Html.ValidationMessageFor(m => m.Class, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-floating">
+                            @Html.TextBoxFor(m => m.Section, new { @class = "form-control", @readonly = "readonly" })
+                            @Html.LabelFor(m => m.Section, "Section")
+                            @Html.ValidationMessageFor(m => m.Section, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-floating">
+                            @Html.TextBoxFor(m => m.SubjectName, new { @class = "form-control", @readonly = "readonly" })
+                            @Html.LabelFor(m => m.SubjectName, "Subject")
+                            @Html.ValidationMessageFor(m => m.SubjectName, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    @Html.DropDownListFor(m => m.Type, new SelectList(new[] { "Assignment", "Homework" }), "Select Type", new { @class = "form-select", required = "required" })
+                                    @Html.LabelFor(m => m.Type, "Type")
+                                    @Html.ValidationMessageFor(m => m.Type, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-check mt-2">
+                            <input type="checkbox" id="uploadDateCheckbox" name="uploadDateCheckbox" class="form-check-input" @(Model.UploadDate.HasValue ? "checked" : "") />
+                            <label class="form-check-label" for="uploadDateCheckbox">Add Upload Date</label>
+                        </div>
+
+                        <div id="uploadDateContainer" class="mt-2" style="display:@(Model.UploadDate.HasValue ? "block" : "none")">
+                            <div class="form-floating">
+                                @Html.TextBoxFor(m => m.UploadDate, new { @class = "form-control", type = "date", Value = Model.UploadDate.HasValue ? Model.UploadDate.Value.ToString("yyyy-MM-dd") : "" })
+                                @Html.LabelFor(m => m.UploadDate, "Upload Date")
+                                @Html.ValidationMessageFor(m => m.UploadDate, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-check mt-2">
+                            <input type="checkbox" id="multiSubmitCheckbox" name="MultiSubmit" class="form-check-input" value="true" @(Model.MultiSubmit.HasValue && Model.MultiSubmit.Value ? "checked" : "") />
+                            <label class="form-check-label" for="multiSubmitCheckbox">Allow Multi Submit</label>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mt-4">
+                        @Html.TextAreaFor(m => m.Tittle, new { @class = "form-control", placeholder = "Enter Homework Details", style = "height: 150px;", required = "required" })
+                        @Html.LabelFor(m => m.Tittle, "Homework Details")
+                        @Html.ValidationMessageFor(m => m.Tittle, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="form-group mt-4">
+                        <label for="Document" class="form-label fw-bold">
+                            <i class="fas fa-upload"></i> Upload Document
+                            <span id="fileTypeMessage" class="text-danger d-block mb-2">Please select only Word, PDF, or PNG files.</span>
+                        </label>
+                        <input type="file" name="Document" class="form-control" />
+                        @Html.ValidationMessageFor(m => m.Document, "", new { @class = "text-danger" })
+                        @if (!string.IsNullOrEmpty(Model.Document))
+                        {
+                            <div class="mt-2">Current Document: @Model.Document</div>
+                        }
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm">
+                            <i class="fas fa-save"></i> Save Assignment
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+    document.getElementById('uploadDateCheckbox').addEventListener('change', function () {
+        document.getElementById('uploadDateContainer').style.display = this.checked ? 'block' : 'none';
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const uploadDateCheckbox = document.getElementById('uploadDateCheckbox');
+        const uploadDateContainer = document.getElementById('uploadDateContainer');
+
+        if (uploadDateCheckbox.checked) {
+            uploadDateContainer.style.display = 'block';
+        } else {
+            uploadDateContainer.style.display = 'none';
+        }
+
+        // Fade out messages after 6 seconds
+        setTimeout(function () {
+            $(".alert-success, .alert-danger").fadeOut("slow");
+        }, 6000);
+    });
+</script>

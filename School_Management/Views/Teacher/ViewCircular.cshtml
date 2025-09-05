@@ -1,0 +1,132 @@
+﻿@model List<School_Management.Models.Circular>
+
+@{
+    ViewBag.Title = "ViewCircular";
+}
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f6f9;
+        color: #444;
+    }
+
+    .card-header {
+        background: linear-gradient(45deg, #4e73df, #1cc88a);
+        color: white;
+        border-radius: 10px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        padding: 15px 0;
+        min-height: 60px;
+    }
+
+        .card-header h2 {
+            font-size: 28px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+    .row.mt-4 {
+        margin-top: 30px;
+    }
+
+    .circular-card {
+        border-radius: 12px;
+        background-color: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative; 
+    }
+
+        .circular-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .font-weight-bold {
+        font-weight: 600;
+    }
+
+    .pin-icon {
+        color: #1cc88a;
+        font-size: 20px;
+        position: absolute;
+        top: 10px;
+        right: 10px; 
+        z-index: 10;
+    }
+
+    .attachment-link {
+        color: #007bff;
+        font-size: 14px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        margin-top: 15px;
+    }
+
+        .attachment-link i {
+            margin-right: 5px;
+        }
+
+    .card-body p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .card-body h6 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .card-body .text-muted {
+        font-size: 13px;
+    }
+
+    .col-lg-4, .col-md-6, .col-sm-12 {
+        padding: 15px;
+    }
+</style>
+
+<div class="card-header text-center">
+    <h2 class="mb-0 font-weight-bold">
+        <i class="fas fa-exclamation-circle"></i> Circulars
+    </h2>
+</div>
+
+<div class="row mt-4">
+    @foreach (var circular in Model)
+    {
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+            <div class="card circular-card shadow-sm border-0 position-relative">
+                <div class="card-body">
+                    <!-- Pin Icon if Attachment Exists -->
+                    @if (!string.IsNullOrEmpty(circular.Attachment))
+                    {
+                        <i class="fas fa-thumbtack pin-icon" title="This circular contains an attachment"></i>
+                    }
+
+                    <!-- Circular Information -->
+                    <h6 class="font-weight-bold text-dark"><strong>Title :</strong> @circular.Title</h6>
+                    <p class="mb-1"><strong>Class:</strong> @circular.Class</p>
+                    <p class="mb-1 text-muted">
+                        <strong>Date:</strong> @(circular.date.HasValue ? circular.date.Value.ToString("dd MMM yyyy") : "No Date Available")
+                    </p>
+
+                    <!-- Attachment Link (Only Visible if Attachment Exists) -->
+                    @if (!string.IsNullOrEmpty(circular.Attachment))
+                    {
+                        <a href="@Url.Action("ViewCircular", "Admin", new { id = circular.CircularId })"
+                           target="_blank"
+                           class="attachment-link">
+                            <i class="fas fa-file-alt"></i> View Document
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

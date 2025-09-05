@@ -1,0 +1,206 @@
+﻿@model School_Management.Models.StudentsListViewModel
+@{
+    ViewBag.Title = "StudentsList";
+}
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-center" style="background: linear-gradient(45deg, #4e73df, #1cc88a); color: white; border-radius: 8px 8px 0 0; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);">
+            <h2 class="mb-0 font-weight-bold" style="text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);">Student List</h2>
+        </div>
+        <div class="card-body p-4">
+            <!-- Error Message -->
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @ViewBag.ErrorMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <!-- Filter Section -->
+            <div class="filter-container mt-4">
+                <div class="col-md-3">
+                    <label for="classFilter">Class</label>
+                    <select id="classFilter" onchange="updateSectionFilter(); filterStudents();" class="form-control">
+                        <option value="">All Classes</option>
+                        @foreach (var classItem in Model.Classes)
+                        {
+                            <option value="@classItem.Value" @(Model.SelectedClass == classItem.Value ? "selected" : "")>@classItem.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="sectionFilter">Section</label>
+                    <select id="sectionFilter" onchange="filterStudents()" class="form-control">
+                        <option value="">All Sections</option>
+                        @foreach (var sectionItem in Model.Sections)
+                        {
+                            <option value="@sectionItem.Value" @(Model.SelectedSection == sectionItem.Value ? "selected" : "")>@sectionItem.Text</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <!-- Student Cards -->
+            <div class="row mt-4" id="studentList">
+                @if (Model.Students != null && Model.Students.Any())
+                {
+                    foreach (var student in Model.Students)
+                    {
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-4 student-card-container"
+                             data-class="@student.Class" data-sec="@student.section">
+                            <div class="card student-card shadow-sm border-0">
+                                <div class="card-body">
+                                    <!-- Profile Image -->
+                                    <div class="image-container">
+                                        <img src="@(!string.IsNullOrEmpty(student.StudentPhoto) ? Url.Content(student.StudentPhoto) : Url.Content("~/Content/assets/img/default-user.png"))"
+                                             class="student-img" alt="Student Image">
+                                    </div>
+
+                                    <!-- Student Information -->
+                                    <h6 class="mt-3 font-weight-bold">@student.Name</h6>
+                                    <p class="mb-1">Gender: @student.Gender</p>
+                                    <p class="mb-1">Class: @student.Class</p>
+                                    <p class="mb-1">Section: @student.section</p>
+                                    <p class="mb-1">Mobile: @student.mobileno</p>
+                                    <p class="mb-1">Email: @student.Email</p>
+                                    <p class="mb-1">Date of Birth: @(student.DOB?.ToString("dd-MMM-yyyy") ?? "Not Available")</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center mt-4">
+                        <p>No students found for the selected criteria.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSS -->
+<style>
+    .container {
+        padding: 15px;
+    }
+
+    .filter-container {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+        .filter-container select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+            font-size: 16px;
+            background: #fff;
+            transition: all 0.3s ease;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+            .filter-container select:hover {
+                background: #f0f8ff;
+                transform: scale(1.02);
+            }
+
+            .filter-container select:disabled {
+                background: #e9ecef;
+                cursor: not-allowed;
+            }
+
+    .student-card {
+        border-radius: 10px;
+        padding: 15px;
+        position: relative;
+        border: 1px solid #ddd;
+        color: #333;
+        box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+    }
+
+        .student-card:nth-child(odd) {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+        }
+
+        .student-card:nth-child(even) {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.15);
+            filter: brightness(1.05);
+        }
+
+    .image-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .student-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #007bff;
+    }
+
+    .alert-danger {
+        border-radius: 8px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<script>
+    function updateSectionFilter() {
+        var classFilter = document.getElementById("classFilter").value;
+        var sectionFilter = document.getElementById("sectionFilter");
+
+        if (classFilter === "") {
+            sectionFilter.disabled = true;
+            sectionFilter.value = "";
+        } else {
+            sectionFilter.disabled = false;
+        }
+    }
+
+    function filterStudents() {
+        var classFilter = document.getElementById("classFilter").value;
+        var sectionFilter = document.getElementById("sectionFilter").value;
+
+        var students = document.querySelectorAll(".student-card-container");
+
+        students.forEach(student => {
+            var studentClass = student.getAttribute("data-class");
+            var studentSection = student.getAttribute("data-sec");
+
+            if ((classFilter === "" || studentClass === classFilter) &&
+                (sectionFilter === "" || studentSection === sectionFilter)) {
+                student.style.display = "block";
+            } else {
+                student.style.display = "none";
+            }
+        });
+    }
+
+    window.onload = function () {
+        updateSectionFilter();
+        filterStudents();
+
+        // Fade out error message after 6 seconds
+        setTimeout(function () {
+            $(".alert-danger").fadeOut("slow");
+        }, 6000);
+    };
+</script>

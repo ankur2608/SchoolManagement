@@ -1,0 +1,156 @@
+﻿@model List<School_Management.Models.StudentMark>
+@{
+    ViewBag.Title = "UploadMarks";
+}
+
+<div class="container mt-2">
+    <div class="card shadow-lg">
+        <div class="card-header text-center" style="background: linear-gradient(45deg, #4e73df, #1cc88a); color: white; border-radius: 8px 8px 0 0; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);">
+            <h2 class="mb-0 font-weight-bold" style="text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);">Upload Marks</h2>
+        </div>
+        <div class="card-body">
+            @if (TempData["SMesg"] != null)
+            {
+                <div class="alert alert-success text-center">
+                    @TempData["SMesg"]
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger text-center">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            @using (Html.BeginForm("UploadMarks", "Teacher", FormMethod.Get))
+            {
+                @Html.AntiForgeryToken()
+                <div class="form-row mb-4">
+                    <div class="form-group col-md-3">
+                        @Html.Label("Class", new { @class = "font-weight-bold" })
+                        @Html.DropDownList("className", (SelectList)ViewBag.Classes, "Select Class", new { @class = "form-control", id = "ClassDropdown" })
+                    </div>
+                    <div class="form-group col-md-3">
+                        @Html.Label("Section", new { @class = "font-weight-bold" })
+                        @Html.DropDownList("sectionName", (SelectList)ViewBag.Sections, "Select Section", new { @class = "form-control", id = "SectionDropdown" })
+                    </div>
+                    <div class="form-group col-md-3">
+                        @Html.Label("Subject", new { @class = "font-weight-bold" })
+                        @Html.DropDownList("subjectName", (SelectList)ViewBag.Subjects, "Select Subject", new { @class = "form-control", id = "SubjectDropdown" })
+                    </div>
+
+                    <div class="form-group col-md-3">
+                        @Html.Label("Exam Type", new { @class = "font-weight-bold" })
+                        @Html.DropDownList("examType", (SelectList)ViewBag.ExamTypes, "Select Exam Type", new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary px-5 py-2 mt-3" style="font-size: 16px; font-weight: bold;">Search Students</button>
+                </div>
+            }
+
+            @if (ViewBag.CriteriaSelected != null && ViewBag.CriteriaSelected)
+            {
+                <hr />
+                <h4 class="text-center mb-3">Student List</h4>
+                <p class="text-danger text-center font-weight-bold">
+                    Please ensure marks are ≤ @ViewBag.MaxMarks or enter "A" for absent students.
+                </p>
+                using (Html.BeginForm("UploadMarks", "Teacher", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <!-- Hidden fields to pass TeacherId, SubjectName, and ExamType -->
+                    <input type="hidden" name="className" value="@ViewBag.ClassName" />
+                    <input type="hidden" name="sectionName" value="@ViewBag.SectionName" />
+                    <input type="hidden" name="examType" value="@ViewBag.ExamType" />
+                    <input type="hidden" name="SubjectID" value="@ViewBag.SubjectID" />
+                    <input type="hidden" name="TeacherId" value="@Session["UserId"]" />
+
+                    <table class="table table-hover table-striped table-bordered">
+                        <thead class="bg-info text-white">
+                            <tr>
+                                <th>SlNo.</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Section</th>
+                                <th>Enter Marks</th>
+                                <th>Max Marks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < ((List<School_Management.Models.StuAdmission>)ViewBag.Students).Count; i++)
+                            {
+                                var student = ((List<School_Management.Models.StuAdmission>)ViewBag.Students)[i];
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>@student.Name</td>
+                                    <td>@student.Class</td>
+                                    <td>@student.section</td>
+                                    <td>
+                                        <input type="text" name="marks[@i].MarksObtained" class="form-control marks-input"
+                                               placeholder="Enter Marks or A" data-max="@ViewBag.MaxMarks" required />
+
+                                        <input type="hidden" name="marks[@i].Name" value="@student.Name" />
+                                        <input type="hidden" name="marks[@i].Class" value="@student.Class" />
+                                        <input type="hidden" name="marks[@i].Section" value="@student.section" />
+                                        <input type="hidden" name="marks[@i].RollNumber" value="@student.roll_no" /> <!-- Roll Number -->
+                                    </td>
+                                    <td>@ViewBag.MaxMarks</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-success px-5 py-2" style="font-size: 16px; font-weight: bold;">Upload Marks</button>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const inputs = document.querySelectorAll('.marks-input');
+        const form = document.querySelector('form');
+
+        inputs.forEach(input => {
+            input.addEventListener('input', function () {
+                const maxMarks = parseInt(this.dataset.max);
+                // Check if the input is not a valid number or "A"
+                if (isNaN(this.value) && this.value.toUpperCase() !== 'A') {
+                    alert("Please enter a valid number or 'A' for absent.");
+                    this.value = '';
+                } else if (!isNaN(this.value) && parseInt(this.value) > maxMarks) {
+                    alert(`Marks cannot exceed ${maxMarks}.`);
+                    this.value = '';
+                }
+            });
+        });
+
+        form.addEventListener('submit', function (e) {
+            let isValid = true;
+            inputs.forEach(input => {
+                if (input.value.trim() === '') {
+                    if (input.value.toUpperCase() !== 'A') {
+                        alert("Please fill all marks before submitting.");
+                        input.focus();
+                        isValid = false;
+                        e.preventDefault();
+                    }
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+    });
+
+
+</script>

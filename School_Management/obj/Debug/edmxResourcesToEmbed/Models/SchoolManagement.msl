@@ -1,0 +1,2182 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="SchoolManagementModelStoreContainer" CdmEntityContainer="SchoolManagementEntities">
+    <EntitySetMapping Name="AcademicYears">
+      <EntityTypeMapping TypeName="SchoolManagementModel.AcademicYear">
+        <MappingFragment StoreEntitySet="AcademicYear">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="AcademicYearName" ColumnName="AcademicYearName" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AcademicYearSettings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.AcademicYearSetting">
+        <MappingFragment StoreEntitySet="AcademicYearSettings">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="AcademicYear" ColumnName="AcademicYear" />
+          <ScalarProperty Name="FinancialYear" ColumnName="FinancialYear" />
+          <ScalarProperty Name="SchoolName" ColumnName="SchoolName" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AddClasses">
+      <EntityTypeMapping TypeName="SchoolManagementModel.AddClass">
+        <MappingFragment StoreEntitySet="AddClasses">
+          <ScalarProperty Name="ClassId" ColumnName="ClassId" />
+          <ScalarProperty Name="ClassName" ColumnName="ClassName" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AddSections">
+      <EntityTypeMapping TypeName="SchoolManagementModel.AddSection">
+        <MappingFragment StoreEntitySet="AddSections">
+          <ScalarProperty Name="SectionId" ColumnName="SectionId" />
+          <ScalarProperty Name="SectionName" ColumnName="SectionName" />
+          <ScalarProperty Name="ClassId" ColumnName="ClassId" />
+          <ScalarProperty Name="ClassName" ColumnName="ClassName" />
+          <ScalarProperty Name="WorkingDays_PW" ColumnName="WorkingDays_PW" />
+          <ScalarProperty Name="Periods_PD" ColumnName="Periods_PD" />
+          <ScalarProperty Name="Recess1_PW" ColumnName="Recess1_PW" />
+          <ScalarProperty Name="Recess2_PW" ColumnName="Recess2_PW" />
+          <ScalarProperty Name="WingName" ColumnName="WingName" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AddTotalFees">
+      <EntityTypeMapping TypeName="SchoolManagementModel.AddTotalFee">
+        <MappingFragment StoreEntitySet="AddTotalFees">
+          <ScalarProperty Name="TotalFeeId" ColumnName="TotalFeeId" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="FeeType" ColumnName="FeeType" />
+          <ScalarProperty Name="MonthlyFee" ColumnName="MonthlyFee" />
+          <ScalarProperty Name="YearlyFee" ColumnName="YearlyFee" />
+          <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AddWings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.AddWing">
+        <MappingFragment StoreEntitySet="AddWing">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="WingName" ColumnName="WingName" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Alerts">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Alert">
+        <MappingFragment StoreEntitySet="Alert">
+          <ScalarProperty Name="AlertId" ColumnName="AlertId" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="Recipients" ColumnName="Recipients" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="Body" ColumnName="Body" />
+          <ScalarProperty Name="AlertTime" ColumnName="AlertTime" />
+          <ScalarProperty Name="Upload" ColumnName="Upload" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Allocations">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Allocation">
+        <MappingFragment StoreEntitySet="Allocations">
+          <ScalarProperty Name="AllocationId" ColumnName="AllocationId" />
+          <ScalarProperty Name="roll_no" ColumnName="roll_no" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="AllocationType" ColumnName="AllocationType" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Delete" ColumnName="Delete" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AmountDesides">
+      <EntityTypeMapping TypeName="SchoolManagementModel.AmountDeside">
+        <MappingFragment StoreEntitySet="AmountDesides">
+          <ScalarProperty Name="amountid" ColumnName="amountid" />
+          <ScalarProperty Name="paytype" ColumnName="paytype" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Assignments">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Assignment">
+        <MappingFragment StoreEntitySet="Assignments">
+          <ScalarProperty Name="AssignmentId" ColumnName="AssignmentId" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+          <ScalarProperty Name="Session" ColumnName="Session" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Subject" ColumnName="Subject" />
+          <ScalarProperty Name="SubjectName" ColumnName="SubjectName" />
+          <ScalarProperty Name="Tittle" ColumnName="Tittle" />
+          <ScalarProperty Name="MultiSubmit" ColumnName="MultiSubmit" />
+          <ScalarProperty Name="Document" ColumnName="Document" />
+          <ScalarProperty Name="UploadDate" ColumnName="UploadDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BarcodeSettings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.BarcodeSetting">
+        <MappingFragment StoreEntitySet="BarcodeSetting">
+          <ScalarProperty Name="BarcodeId" ColumnName="BarcodeId" />
+          <ScalarProperty Name="Automatic" ColumnName="Automatic" />
+          <ScalarProperty Name="Manual" ColumnName="Manual" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BookIssues">
+      <EntityTypeMapping TypeName="SchoolManagementModel.BookIssue">
+        <MappingFragment StoreEntitySet="BookIssue">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="RollNo" ColumnName="RollNo" />
+          <ScalarProperty Name="Book_Id" ColumnName="Book_Id" />
+          <ScalarProperty Name="Issue_Date" ColumnName="Issue_Date" />
+          <ScalarProperty Name="Due_Date" ColumnName="Due_Date" />
+          <ScalarProperty Name="Return_Date" ColumnName="Return_Date" />
+          <ScalarProperty Name="is_Reissued" ColumnName="is_Reissued" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Is_Returned" ColumnName="Is_Returned" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Castes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Caste">
+        <MappingFragment StoreEntitySet="Caste">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CasteName" ColumnName="CasteName" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Categories">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Category">
+        <MappingFragment StoreEntitySet="Category">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+          <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Circulars">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Circular">
+        <MappingFragment StoreEntitySet="Circulars">
+          <ScalarProperty Name="CircularId" ColumnName="CircularId" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="date" ColumnName="date" />
+          <ScalarProperty Name="Attachment" ColumnName="Attachment" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="session" ColumnName="session" />
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="IsExpired" ColumnName="IsExpired" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Clubs">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Club">
+        <MappingFragment StoreEntitySet="Club">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ClubName" ColumnName="ClubName" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Committees">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Committee">
+        <MappingFragment StoreEntitySet="Committee">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CommitteeType" ColumnName="CommitteeType" />
+          <ScalarProperty Name="Designation" ColumnName="Designation" />
+          <ScalarProperty Name="MemberType" ColumnName="MemberType" />
+          <ScalarProperty Name="ActiveStatus" ColumnName="ActiveStatus" />
+          <ScalarProperty Name="StaffName" ColumnName="StaffName" />
+          <ScalarProperty Name="FromDate" ColumnName="FromDate" />
+          <ScalarProperty Name="ToDate" ColumnName="ToDate" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefAllocationMasters">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefAllocationMaster">
+        <MappingFragment StoreEntitySet="DefAllocationMaster">
+          <ScalarProperty Name="AllocationMasterId" ColumnName="AllocationMasterId" />
+          <ScalarProperty Name="AllocationMaster" ColumnName="AllocationMaster" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefBrandNames">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefBrandName">
+        <MappingFragment StoreEntitySet="DefBrandName">
+          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+          <ScalarProperty Name="BrandName" ColumnName="BrandName" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefCategories">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefCategory">
+        <MappingFragment StoreEntitySet="DefCategory">
+          <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefineResources">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefineResource">
+        <MappingFragment StoreEntitySet="DefineResource">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Resource" ColumnName="Resource" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefItems">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefItem">
+        <MappingFragment StoreEntitySet="DefItem">
+          <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+          <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+          <ScalarProperty Name="SubCategoryId" ColumnName="SubCategoryId" />
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="MinQty" ColumnName="MinQty" />
+          <ScalarProperty Name="MaxQty" ColumnName="MaxQty" />
+          <ScalarProperty Name="ReorderQty" ColumnName="ReorderQty" />
+          <ScalarProperty Name="IsFixedAsset" ColumnName="IsFixedAsset" />
+          <ScalarProperty Name="ToVerified" ColumnName="ToVerified" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefItemStatusMasters">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefItemStatusMaster">
+        <MappingFragment StoreEntitySet="DefItemStatusMaster">
+          <ScalarProperty Name="ItemStatusMasterId" ColumnName="ItemStatusMasterId" />
+          <ScalarProperty Name="ItemStatusMaster" ColumnName="ItemStatusMaster" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefStockCostCenters">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefStockCostCenter">
+        <MappingFragment StoreEntitySet="DefStockCostCenter">
+          <ScalarProperty Name="StockCostCenterId" ColumnName="StockCostCenterId" />
+          <ScalarProperty Name="CostCenterName" ColumnName="CostCenterName" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefStockSections">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefStockSection">
+        <MappingFragment StoreEntitySet="DefStockSection">
+          <ScalarProperty Name="StockSectionId" ColumnName="StockSectionId" />
+          <ScalarProperty Name="SectionName" ColumnName="SectionName" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefStreams">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefStream">
+        <MappingFragment StoreEntitySet="DefStream">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="StreamName" ColumnName="StreamName" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefUnits">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefUnit">
+        <MappingFragment StoreEntitySet="DefUnit">
+          <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+          <ScalarProperty Name="UnitName" ColumnName="UnitName" />
+          <ScalarProperty Name="ShortName" ColumnName="ShortName" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefVerificationMasters">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefVerificationMaster">
+        <MappingFragment StoreEntitySet="DefVerificationMaster">
+          <ScalarProperty Name="VerificationId" ColumnName="VerificationId" />
+          <ScalarProperty Name="VerificationTitle" ColumnName="VerificationTitle" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DiscountFees">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DiscountFee">
+        <MappingFragment StoreEntitySet="DiscountFees">
+          <ScalarProperty Name="DiscountId" ColumnName="DiscountId" />
+          <ScalarProperty Name="roll_no" ColumnName="roll_no" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="Discount" ColumnName="Discount" />
+          <ScalarProperty Name="AfterDiscount" ColumnName="AfterDiscount" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="DueMonth" ColumnName="DueMonth" />
+          <ScalarProperty Name="TotalPay" ColumnName="TotalPay" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="LateFee" ColumnName="LateFee" />
+          <ScalarProperty Name="PaidDate" ColumnName="PaidDate" />
+          <ScalarProperty Name="LateFeeDate" ColumnName="LateFeeDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Enquiries">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Enquiry">
+        <MappingFragment StoreEntitySet="Enquiries">
+          <ScalarProperty Name="EnquiryId" ColumnName="EnquiryId" />
+          <ScalarProperty Name="Session" ColumnName="Session" />
+          <ScalarProperty Name="EnquiryDate" ColumnName="EnquiryDate" />
+          <ScalarProperty Name="ReferenceRemark" ColumnName="ReferenceRemark" />
+          <ScalarProperty Name="StudentName" ColumnName="StudentName" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="AdmissionInClass" ColumnName="AdmissionInClass" />
+          <ScalarProperty Name="LastSchool" ColumnName="LastSchool" />
+          <ScalarProperty Name="ReasonForLeaving" ColumnName="ReasonForLeaving" />
+          <ScalarProperty Name="GuardianName" ColumnName="GuardianName" />
+          <ScalarProperty Name="GuardianAddress" ColumnName="GuardianAddress" />
+          <ScalarProperty Name="ContactNo" ColumnName="ContactNo" />
+          <ScalarProperty Name="ContactPerson" ColumnName="ContactPerson" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="FatherMobile" ColumnName="FatherMobile" />
+          <ScalarProperty Name="FatherEmail" ColumnName="FatherEmail" />
+          <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+          <ScalarProperty Name="MotherMobile" ColumnName="MotherMobile" />
+          <ScalarProperty Name="MotherEmail" ColumnName="MotherEmail" />
+          <ScalarProperty Name="StudentAddress" ColumnName="StudentAddress" />
+          <ScalarProperty Name="HowDidYouKnow" ColumnName="HowDidYouKnow" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="FeeStructureClass" ColumnName="FeeStructureClass" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="EnquiryFollowUps">
+      <EntityTypeMapping TypeName="SchoolManagementModel.EnquiryFollowUp">
+        <MappingFragment StoreEntitySet="EnquiryFollowUps">
+          <ScalarProperty Name="FollowUpId" ColumnName="FollowUpId" />
+          <ScalarProperty Name="EnquiryNo" ColumnName="EnquiryNo" />
+          <ScalarProperty Name="StudentName" ColumnName="StudentName" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+          <ScalarProperty Name="ContactNo" ColumnName="ContactNo" />
+          <ScalarProperty Name="FatherMobile" ColumnName="FatherMobile" />
+          <ScalarProperty Name="MotherMobile" ColumnName="MotherMobile" />
+          <ScalarProperty Name="Source" ColumnName="Source" />
+          <ScalarProperty Name="Reasons" ColumnName="Reasons" />
+          <ScalarProperty Name="Counsellor" ColumnName="Counsellor" />
+          <ScalarProperty Name="EnquiryType" ColumnName="EnquiryType" />
+          <ScalarProperty Name="FollowUpDate" ColumnName="FollowUpDate" />
+          <ScalarProperty Name="FollowUpRemark" ColumnName="FollowUpRemark" />
+          <ScalarProperty Name="EnquiryStatus" ColumnName="EnquiryStatus" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ModeDate" ColumnName="ModeDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExamTypes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.ExamType">
+        <MappingFragment StoreEntitySet="ExamTypes">
+          <ScalarProperty Name="ExamTypeId" ColumnName="ExamTypeId" />
+          <ScalarProperty Name="ExamName" ColumnName="ExamName" />
+          <ScalarProperty Name="MaximumMarks" ColumnName="MaximumMarks" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FDefTrnsprtGrps">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FDefTrnsprtGrp">
+        <MappingFragment StoreEntitySet="FDefTrnsprtGrp">
+          <ScalarProperty Name="TrnsprtGrpId" ColumnName="TrnsprtGrpId" />
+          <ScalarProperty Name="DistanceName" ColumnName="DistanceName" />
+          <ScalarProperty Name="DistanceAmount" ColumnName="DistanceAmount" />
+          <ScalarProperty Name="DistanceFrom" ColumnName="DistanceFrom" />
+          <ScalarProperty Name="DistanceTo" ColumnName="DistanceTo" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FDefTrnsprtMediums">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FDefTrnsprtMedium">
+        <MappingFragment StoreEntitySet="FDefTrnsprtMedium">
+          <ScalarProperty Name="TrnsprtMediumId" ColumnName="TrnsprtMediumId" />
+          <ScalarProperty Name="TrnsprtMedium" ColumnName="TrnsprtMedium" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FDefVehicleDetails">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FDefVehicleDetail">
+        <MappingFragment StoreEntitySet="FDefVehicleDetails">
+          <ScalarProperty Name="VehicleDetailsId" ColumnName="VehicleDetailsId" />
+          <ScalarProperty Name="OwnerType" ColumnName="OwnerType" />
+          <ScalarProperty Name="VehicleType" ColumnName="VehicleType" />
+          <ScalarProperty Name="VehicleName" ColumnName="VehicleName" />
+          <ScalarProperty Name="VehicleRegNo" ColumnName="VehicleRegNo" />
+          <ScalarProperty Name="DriverName" ColumnName="DriverName" />
+          <ScalarProperty Name="DriverMobNo" ColumnName="DriverMobNo" />
+          <ScalarProperty Name="GPSNo" ColumnName="GPSNo" />
+          <ScalarProperty Name="RegDate" ColumnName="RegDate" />
+          <ScalarProperty Name="RegDueDate" ColumnName="RegDueDate" />
+          <ScalarProperty Name="FitnessDate" ColumnName="FitnessDate" />
+          <ScalarProperty Name="FitnessDueDate" ColumnName="FitnessDueDate" />
+          <ScalarProperty Name="TaxDate" ColumnName="TaxDate" />
+          <ScalarProperty Name="TaxDueDate" ColumnName="TaxDueDate" />
+          <ScalarProperty Name="PollutionDate" ColumnName="PollutionDate" />
+          <ScalarProperty Name="PollutionDueDate" ColumnName="PollutionDueDate" />
+          <ScalarProperty Name="PermitDate" ColumnName="PermitDate" />
+          <ScalarProperty Name="PermitDueDate" ColumnName="PermitDueDate" />
+          <ScalarProperty Name="VendorType" ColumnName="VendorType" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FDefVehicleRoutes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FDefVehicleRoute">
+        <MappingFragment StoreEntitySet="FDefVehicleRoute">
+          <ScalarProperty Name="VehicleRouteId" ColumnName="VehicleRouteId" />
+          <ScalarProperty Name="RouteNo" ColumnName="RouteNo" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="InchargeName" ColumnName="InchargeName" />
+          <ScalarProperty Name="InchargeMobNo" ColumnName="InchargeMobNo" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeCollections">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeCollection">
+        <MappingFragment StoreEntitySet="FeeCollections">
+          <ScalarProperty Name="FeeId" ColumnName="FeeId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="roll_no" ColumnName="roll_no" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="DueMonth" ColumnName="DueMonth" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="LateFee" ColumnName="LateFee" />
+          <ScalarProperty Name="TotalPay" ColumnName="TotalPay" />
+          <ScalarProperty Name="RemainingFee" ColumnName="RemainingFee" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Discount" ColumnName="Discount" />
+          <ScalarProperty Name="AfterDiscount" ColumnName="AfterDiscount" />
+          <ScalarProperty Name="Remark" ColumnName="Remark" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeTypes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeType">
+        <MappingFragment StoreEntitySet="FeeTypes">
+          <ScalarProperty Name="FeeTypeId" ColumnName="FeeTypeId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FinancialYears">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FinancialYear">
+        <MappingFragment StoreEntitySet="FinancialYear">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="FinancialYearName" ColumnName="FinancialYearName" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Houses">
+      <EntityTypeMapping TypeName="SchoolManagementModel.House">
+        <MappingFragment StoreEntitySet="House">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="HouseName" ColumnName="HouseName" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Languages">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Language">
+        <MappingFragment StoreEntitySet="Languages">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="LanguageName" ColumnName="LanguageName" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LeaveRequests">
+      <EntityTypeMapping TypeName="SchoolManagementModel.LeaveRequest">
+        <MappingFragment StoreEntitySet="LeaveRequests">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+          <ScalarProperty Name="TeacherName" ColumnName="TeacherName" />
+          <ScalarProperty Name="TeacherEmail" ColumnName="TeacherEmail" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+          <ScalarProperty Name="HasAttachment" ColumnName="HasAttachment" />
+          <ScalarProperty Name="DocPath" ColumnName="DocPath" />
+          <ScalarProperty Name="Days" ColumnName="Days" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Libraries">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Library">
+        <MappingFragment StoreEntitySet="Library">
+          <ScalarProperty Name="BookId" ColumnName="BookId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Author" ColumnName="Author" />
+          <ScalarProperty Name="Language" ColumnName="Language" />
+          <ScalarProperty Name="Department" ColumnName="Department" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="quantity" ColumnName="quantity" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LibraryBooks">
+      <EntityTypeMapping TypeName="SchoolManagementModel.LibraryBook">
+        <MappingFragment StoreEntitySet="LibraryBooks">
+          <ScalarProperty Name="BookId" ColumnName="BookId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Author" ColumnName="Author" />
+          <ScalarProperty Name="Publisher" ColumnName="Publisher" />
+          <ScalarProperty Name="quantity" ColumnName="quantity" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="StorageHint" ColumnName="StorageHint" />
+          <ScalarProperty Name="CoverPhoto" ColumnName="CoverPhoto" />
+          <ScalarProperty Name="ISBN10" ColumnName="ISBN10" />
+          <ScalarProperty Name="ISBN13" ColumnName="ISBN13" />
+          <ScalarProperty Name="AccessionNo" ColumnName="AccessionNo" />
+          <ScalarProperty Name="AccessionDate" ColumnName="AccessionDate" />
+          <ScalarProperty Name="TotalPages" ColumnName="TotalPages" />
+          <ScalarProperty Name="YearOfPublication" ColumnName="YearOfPublication" />
+          <ScalarProperty Name="OnlineURL" ColumnName="OnlineURL" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="Issuable" ColumnName="Issuable" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LibraryMasters">
+      <EntityTypeMapping TypeName="SchoolManagementModel.LibraryMaster">
+        <MappingFragment StoreEntitySet="LibraryMaster">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="LibraryId" ColumnName="LibraryId" />
+          <ScalarProperty Name="roll_no" ColumnName="roll_no" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MeetingDetails">
+      <EntityTypeMapping TypeName="SchoolManagementModel.MeetingDetail">
+        <MappingFragment StoreEntitySet="MeetingDetails">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CommitteeType" ColumnName="CommitteeType" />
+          <ScalarProperty Name="MeetingDate" ColumnName="MeetingDate" />
+          <ScalarProperty Name="NumberOfMembers" ColumnName="NumberOfMembers" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NewsEvents">
+      <EntityTypeMapping TypeName="SchoolManagementModel.NewsEvent">
+        <MappingFragment StoreEntitySet="NewsEvents">
+          <ScalarProperty Name="EventId" ColumnName="EventId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Document" ColumnName="Document" />
+          <ScalarProperty Name="FromDate" ColumnName="FromDate" />
+          <ScalarProperty Name="ToDate" ColumnName="ToDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Notices">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Notice">
+        <MappingFragment StoreEntitySet="Notices">
+          <ScalarProperty Name="NoticeId" ColumnName="NoticeId" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Visible" ColumnName="Visible" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OfflineFeeCollections">
+      <EntityTypeMapping TypeName="SchoolManagementModel.OfflineFeeCollection">
+        <MappingFragment StoreEntitySet="OfflineFeeCollections">
+          <ScalarProperty Name="offlineid" ColumnName="offlineid" />
+          <ScalarProperty Name="payhead" ColumnName="payhead" />
+          <ScalarProperty Name="paytype" ColumnName="paytype" />
+          <ScalarProperty Name="payamount" ColumnName="payamount" />
+          <ScalarProperty Name="transactionid" ColumnName="transactionid" />
+          <ScalarProperty Name="paydate" ColumnName="paydate" />
+          <ScalarProperty Name="collection" ColumnName="collection" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OpenTchrAttendances">
+      <EntityTypeMapping TypeName="SchoolManagementModel.OpenTchrAttendance">
+        <MappingFragment StoreEntitySet="OpenTchrAttendances">
+          <ScalarProperty Name="aid" ColumnName="aid" />
+          <ScalarProperty Name="attendancedate" ColumnName="attendancedate" />
+          <ScalarProperty Name="isopen" ColumnName="isopen" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OptionalSubjects">
+      <EntityTypeMapping TypeName="SchoolManagementModel.OptionalSubject">
+        <MappingFragment StoreEntitySet="OptionalSubject">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="SubjectName" ColumnName="SubjectName" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ParentsStatus">
+      <EntityTypeMapping TypeName="SchoolManagementModel.ParentsStatu">
+        <MappingFragment StoreEntitySet="ParentsStatus">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="StatusName" ColumnName="StatusName" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PayHeads">
+      <EntityTypeMapping TypeName="SchoolManagementModel.PayHead">
+        <MappingFragment StoreEntitySet="PayHeads">
+          <ScalarProperty Name="paymentid" ColumnName="paymentid" />
+          <ScalarProperty Name="paytype" ColumnName="paytype" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PeriodTimeSettings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.PeriodTimeSetting">
+        <MappingFragment StoreEntitySet="PeriodTimeSetting">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Period" ColumnName="Period" />
+          <ScalarProperty Name="Time" ColumnName="Time" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Principals">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Principal">
+        <MappingFragment StoreEntitySet="Principals">
+          <ScalarProperty Name="principalid" ColumnName="principalid" />
+          <ScalarProperty Name="authname" ColumnName="authname" />
+          <ScalarProperty Name="iddeleted" ColumnName="iddeleted" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Professions">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Profession">
+        <MappingFragment StoreEntitySet="Profession">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ProfessionName" ColumnName="ProfessionName" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProspectusRegistrationSettings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.ProspectusRegistrationSetting">
+        <MappingFragment StoreEntitySet="ProspectusRegistrationSettings">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+          <ScalarProperty Name="RegistrationNoType" ColumnName="RegistrationNoType" />
+          <ScalarProperty Name="RecNoStart" ColumnName="RecNoStart" />
+          <ScalarProperty Name="Prefix" ColumnName="Prefix" />
+          <ScalarProperty Name="StartFrom" ColumnName="StartFrom" />
+          <ScalarProperty Name="LeadZero" ColumnName="LeadZero" />
+          <ScalarProperty Name="Suffix" ColumnName="Suffix" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Reasons">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Reason">
+        <MappingFragment StoreEntitySet="Reasons">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ReasonName" ColumnName="ReasonName" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Religions">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Religion">
+        <MappingFragment StoreEntitySet="Religion">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ReligionName" ColumnName="ReligionName" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Remarks">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Remark">
+        <MappingFragment StoreEntitySet="Remark">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="RemarkName" ColumnName="RemarkName" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Rolls">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Roll">
+        <MappingFragment StoreEntitySet="Rolls">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="RollId" ColumnName="RollId" />
+          <ScalarProperty Name="UserRoll" ColumnName="UserRoll" />
+          <ScalarProperty Name="plevel" ColumnName="plevel" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StateDists">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StateDist">
+        <MappingFragment StoreEntitySet="StateDist">
+          <ScalarProperty Name="SNo" ColumnName="SNo" />
+          <ScalarProperty Name="StateCode" ColumnName="StateCode" />
+          <ScalarProperty Name="StateName" ColumnName="StateName" />
+          <ScalarProperty Name="DistCode" ColumnName="DistCode" />
+          <ScalarProperty Name="DistName" ColumnName="DistName" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StationaryDetails">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StationaryDetail">
+        <MappingFragment StoreEntitySet="StationaryDetails">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="StationaryName" ColumnName="StationaryName" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="PostAccountID" ColumnName="PostAccountID" />
+          <ScalarProperty Name="SchoolID" ColumnName="SchoolID" />
+          <ScalarProperty Name="SessionID" ColumnName="SessionID" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StockMasterSettings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StockMasterSetting">
+        <MappingFragment StoreEntitySet="StockMasterSetting">
+          <ScalarProperty Name="StockMasterId" ColumnName="StockMasterId" />
+          <ScalarProperty Name="HideOption" ColumnName="HideOption" />
+          <ScalarProperty Name="VATTotal" ColumnName="VATTotal" />
+          <ScalarProperty Name="ShowRemark" ColumnName="ShowRemark" />
+          <ScalarProperty Name="SendItemSortage" ColumnName="SendItemSortage" />
+          <ScalarProperty Name="SendApprochingSortage" ColumnName="SendApprochingSortage" />
+          <ScalarProperty Name="SendMaxLimit" ColumnName="SendMaxLimit" />
+          <ScalarProperty Name="EnableIssue" ColumnName="EnableIssue" />
+          <ScalarProperty Name="EnableBillReport" ColumnName="EnableBillReport" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="NotificationTime" ColumnName="NotificationTime" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StockNotifications">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StockNotification">
+        <MappingFragment StoreEntitySet="StockNotification">
+          <ScalarProperty Name="NotificationId" ColumnName="NotificationId" />
+          <ScalarProperty Name="NotificationType" ColumnName="NotificationType" />
+          <ScalarProperty Name="FReminder" ColumnName="FReminder" />
+          <ScalarProperty Name="SReminder" ColumnName="SReminder" />
+          <ScalarProperty Name="TReminder" ColumnName="TReminder" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StuAssignments">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StuAssignment">
+        <MappingFragment StoreEntitySet="StuAssignment">
+          <ScalarProperty Name="StuAssignmentId" ColumnName="StuAssignmentId" />
+          <ScalarProperty Name="AssignmentId" ColumnName="AssignmentId" />
+          <ScalarProperty Name="Roll_no" ColumnName="Roll_no" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="Session" ColumnName="Session" />
+          <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+          <ScalarProperty Name="SubjectId" ColumnName="SubjectId" />
+          <ScalarProperty Name="Doc1" ColumnName="Doc1" />
+          <ScalarProperty Name="Doc2" ColumnName="Doc2" />
+          <ScalarProperty Name="Doc3" ColumnName="Doc3" />
+          <ScalarProperty Name="UploadDate" ColumnName="UploadDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StuAttendances">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StuAttendance">
+        <MappingFragment StoreEntitySet="StuAttendance">
+          <ScalarProperty Name="SNo" ColumnName="SNo" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="RollNo" ColumnName="RollNo" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="Day" ColumnName="Day" />
+          <ScalarProperty Name="Month" ColumnName="Month" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Atndncecount" ColumnName="Atndncecount" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Session" ColumnName="Session" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StudentClassifications">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StudentClassification">
+        <MappingFragment StoreEntitySet="StudentClassification">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ClassificationName" ColumnName="ClassificationName" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StudentEnquiries">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StudentEnquiry">
+        <MappingFragment StoreEntitySet="StudentEnquiries">
+          <ScalarProperty Name="EnquiryID" ColumnName="EnquiryID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="ClassInterested" ColumnName="ClassInterested" />
+          <ScalarProperty Name="Message" ColumnName="Message" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+          <ScalarProperty Name="Session" ColumnName="Session" />
+          <ScalarProperty Name="AdmissionTaken" ColumnName="AdmissionTaken" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StudentMarks">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StudentMark">
+        <MappingFragment StoreEntitySet="StudentMarks">
+          <ScalarProperty Name="MarksId" ColumnName="MarksId" />
+          <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+          <ScalarProperty Name="RollNumber" ColumnName="RollNumber" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="ExamType" ColumnName="ExamType" />
+          <ScalarProperty Name="SubjectID" ColumnName="SubjectID" />
+          <ScalarProperty Name="MarksObtained" ColumnName="MarksObtained" />
+          <ScalarProperty Name="MaximumMarks" ColumnName="MaximumMarks" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StuDocuments">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StuDocument">
+        <MappingFragment StoreEntitySet="StuDocuments">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="RollNo" ColumnName="RollNo" />
+          <ScalarProperty Name="AdmissionID" ColumnName="AdmissionID" />
+          <ScalarProperty Name="Photo" ColumnName="Photo" />
+          <ScalarProperty Name="Signature" ColumnName="Signature" />
+          <ScalarProperty Name="GuardianPhoto" ColumnName="GuardianPhoto" />
+          <ScalarProperty Name="Marksheet" ColumnName="Marksheet" />
+          <ScalarProperty Name="BirthCertificate" ColumnName="BirthCertificate" />
+          <ScalarProperty Name="Domicile" ColumnName="Domicile" />
+          <ScalarProperty Name="TransferCertificate" ColumnName="TransferCertificate" />
+          <ScalarProperty Name="extraCurricular" ColumnName="extraCurricular" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StuLeaves">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StuLeave">
+        <MappingFragment StoreEntitySet="StuLeave">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+          <ScalarProperty Name="StudentName" ColumnName="StudentName" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="RollNo" ColumnName="RollNo" />
+          <ScalarProperty Name="LeaveType" ColumnName="LeaveType" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="Days" ColumnName="Days" />
+          <ScalarProperty Name="Reason" ColumnName="Reason" />
+          <ScalarProperty Name="DocPath" ColumnName="DocPath" />
+          <ScalarProperty Name="HasAttachment" ColumnName="HasAttachment" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SubCastes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.SubCaste">
+        <MappingFragment StoreEntitySet="SubCaste">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CasteID" ColumnName="CasteID" />
+          <ScalarProperty Name="SubCasteName" ColumnName="SubCasteName" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="subjectmasters">
+      <EntityTypeMapping TypeName="SchoolManagementModel.subjectmaster">
+        <MappingFragment StoreEntitySet="subjectmaster">
+          <ScalarProperty Name="SubjectID" ColumnName="SubjectID" />
+          <ScalarProperty Name="subjectname" ColumnName="subjectname" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="createtime" ColumnName="createtime" />
+          <ScalarProperty Name="ptype" ColumnName="ptype" />
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="session" ColumnName="session" />
+          <ScalarProperty Name="SubjectCode" ColumnName="SubjectCode" />
+          <ScalarProperty Name="Abbreviation" ColumnName="Abbreviation" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_aboutschool_Messages">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_aboutschool_Messages">
+        <MappingFragment StoreEntitySet="tbl_aboutschool_Messages">
+          <ScalarProperty Name="message" ColumnName="message" />
+          <ScalarProperty Name="user_type" ColumnName="user_type" />
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="image_path" ColumnName="image_path" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="name" ColumnName="name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_academic_docs">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_academic_docs">
+        <MappingFragment StoreEntitySet="tbl_academic_docs">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="detail" ColumnName="detail" />
+          <ScalarProperty Name="file_path" ColumnName="file_path" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_Appointment">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_Appointment">
+        <MappingFragment StoreEntitySet="tbl_Appointment">
+          <ScalarProperty Name="AppointmentID" ColumnName="AppointmentID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Message" ColumnName="Message" />
+          <ScalarProperty Name="Session" ColumnName="Session" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_curriculum">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_curriculum">
+        <MappingFragment StoreEntitySet="tbl_curriculum">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="keywords" ColumnName="keywords" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_faculty">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_faculty">
+        <MappingFragment StoreEntitySet="tbl_faculty">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="qualification" ColumnName="qualification" />
+          <ScalarProperty Name="dob" ColumnName="dob" />
+          <ScalarProperty Name="sequence" ColumnName="sequence" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="department" ColumnName="department" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_faculty_vacancy">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_faculty_vacancy">
+        <MappingFragment StoreEntitySet="tbl_faculty_vacancy">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Contact" ColumnName="Contact" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Cv_Path" ColumnName="Cv_Path" />
+          <ScalarProperty Name="Message" ColumnName="Message" />
+          <ScalarProperty Name="Is_Faculty" ColumnName="Is_Faculty" />
+          <ScalarProperty Name="Is_Administration" ColumnName="Is_Administration" />
+          <ScalarProperty Name="Created_Date" ColumnName="Created_Date" />
+          <ScalarProperty Name="Modified_Date" ColumnName="Modified_Date" />
+          <ScalarProperty Name="Is_Deleted" ColumnName="Is_Deleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_gallery">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_gallery">
+        <MappingFragment StoreEntitySet="tbl_gallery">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="category" ColumnName="category" />
+          <ScalarProperty Name="path" ColumnName="path" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_infra">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_infra">
+        <MappingFragment StoreEntitySet="tbl_infra">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="image_path" ColumnName="image_path" />
+          <ScalarProperty Name="sequence" ColumnName="sequence" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_infra_category">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_infra_category">
+        <MappingFragment StoreEntitySet="tbl_infra_category">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="keywords" ColumnName="keywords" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_press_release">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_press_release">
+        <MappingFragment StoreEntitySet="tbl_press_release">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="category" ColumnName="category" />
+          <ScalarProperty Name="path" ColumnName="path" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_slider">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_slider">
+        <MappingFragment StoreEntitySet="tbl_slider">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="image_path" ColumnName="image_path" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_stuBday">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_stuBday">
+        <MappingFragment StoreEntitySet="tbl_stuBday">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="dob" ColumnName="dob" />
+          <ScalarProperty Name="batch" ColumnName="batch" />
+          <ScalarProperty Name="image_path" ColumnName="image_path" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_testimonial">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_testimonial">
+        <MappingFragment StoreEntitySet="tbl_testimonial">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="rating" ColumnName="rating" />
+          <ScalarProperty Name="comment" ColumnName="comment" />
+          <ScalarProperty Name="image_path" ColumnName="image_path" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_toppers">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_toppers">
+        <MappingFragment StoreEntitySet="tbl_toppers">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="marks" ColumnName="marks" />
+          <ScalarProperty Name="batch" ColumnName="batch" />
+          <ScalarProperty Name="image_path" ColumnName="image_path" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TCCastes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.TCCaste">
+        <MappingFragment StoreEntitySet="TCCastes">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="CasteName" ColumnName="CasteName" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TchngStfDetails">
+      <EntityTypeMapping TypeName="SchoolManagementModel.TchngStfDetail">
+        <MappingFragment StoreEntitySet="TchngStfDetails">
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="father_name" ColumnName="father_name" />
+          <ScalarProperty Name="dob" ColumnName="dob" />
+          <ScalarProperty Name="gender" ColumnName="gender" />
+          <ScalarProperty Name="mobileno" ColumnName="mobileno" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="dateofappoint" ColumnName="dateofappoint" />
+          <ScalarProperty Name="CanSubstitute" ColumnName="CanSubstitute" />
+          <ScalarProperty Name="qualification" ColumnName="qualification" />
+          <ScalarProperty Name="teach_exprnc" ColumnName="teach_exprnc" />
+          <ScalarProperty Name="subj_alott" ColumnName="subj_alott" />
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="pan" ColumnName="pan" />
+          <ScalarProperty Name="aadhar" ColumnName="aadhar" />
+          <ScalarProperty Name="category" ColumnName="category" />
+          <ScalarProperty Name="city" ColumnName="city" />
+          <ScalarProperty Name="state" ColumnName="state" />
+          <ScalarProperty Name="pincode" ColumnName="pincode" />
+          <ScalarProperty Name="country" ColumnName="country" />
+          <ScalarProperty Name="photo_path" ColumnName="photo_path" />
+          <ScalarProperty Name="sign_path" ColumnName="sign_path" />
+          <ScalarProperty Name="confirmadmin" ColumnName="confirmadmin" />
+          <ScalarProperty Name="present_designation" ColumnName="present_designation" />
+          <ScalarProperty Name="appoint_nature" ColumnName="appoint_nature" />
+          <ScalarProperty Name="department" ColumnName="department" />
+          <ScalarProperty Name="teacher_code" ColumnName="teacher_code" />
+          <ScalarProperty Name="local_address" ColumnName="local_address" />
+          <ScalarProperty Name="council_rgstrnmbr" ColumnName="council_rgstrnmbr" />
+          <ScalarProperty Name="visitor_verification" ColumnName="visitor_verification" />
+          <ScalarProperty Name="visit3" ColumnName="visit3" />
+          <ScalarProperty Name="visit4" ColumnName="visit4" />
+          <ScalarProperty Name="college_code" ColumnName="college_code" />
+          <ScalarProperty Name="Salary" ColumnName="Salary" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TchrAttendanceMasters">
+      <EntityTypeMapping TypeName="SchoolManagementModel.TchrAttendanceMaster">
+        <MappingFragment StoreEntitySet="TchrAttendanceMasters">
+          <ScalarProperty Name="sno" ColumnName="sno" />
+          <ScalarProperty Name="tid" ColumnName="tid" />
+          <ScalarProperty Name="tname" ColumnName="tname" />
+          <ScalarProperty Name="day" ColumnName="day" />
+          <ScalarProperty Name="month" ColumnName="month" />
+          <ScalarProperty Name="year" ColumnName="year" />
+          <ScalarProperty Name="total" ColumnName="total" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TchrDocs">
+      <EntityTypeMapping TypeName="SchoolManagementModel.TchrDoc">
+        <MappingFragment StoreEntitySet="TchrDocs">
+          <ScalarProperty Name="sno" ColumnName="sno" />
+          <ScalarProperty Name="teacherid" ColumnName="teacherid" />
+          <ScalarProperty Name="doctype" ColumnName="doctype" />
+          <ScalarProperty Name="docimg" ColumnName="docimg" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TeacherAssignments">
+      <EntityTypeMapping TypeName="SchoolManagementModel.TeacherAssignment">
+        <MappingFragment StoreEntitySet="TeacherAssignment">
+          <ScalarProperty Name="sno" ColumnName="sno" />
+          <ScalarProperty Name="Tid" ColumnName="Tid" />
+          <ScalarProperty Name="T_name" ColumnName="T_name" />
+          <ScalarProperty Name="SubjectID" ColumnName="SubjectID" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="section" ColumnName="section" />
+          <ScalarProperty Name="is_classteacher" ColumnName="is_classteacher" />
+          <ScalarProperty Name="is_subjecttchr" ColumnName="is_subjecttchr" />
+          <ScalarProperty Name="is_sbstitute" ColumnName="is_sbstitute" />
+          <ScalarProperty Name="assigned_date" ColumnName="assigned_date" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="IsDelete" ColumnName="IsDelete" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TeacherAttendances">
+      <EntityTypeMapping TypeName="SchoolManagementModel.TeacherAttendance">
+        <MappingFragment StoreEntitySet="TeacherAttendance">
+          <ScalarProperty Name="TAttId" ColumnName="TAttId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="TeacherID" ColumnName="TeacherID" />
+          <ScalarProperty Name="Day" ColumnName="Day" />
+          <ScalarProperty Name="Month" ColumnName="Month" />
+          <ScalarProperty Name="Year" ColumnName="Year" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Session" ColumnName="Session" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TimeTables">
+      <EntityTypeMapping TypeName="SchoolManagementModel.TimeTable">
+        <MappingFragment StoreEntitySet="TimeTable">
+          <ScalarProperty Name="TimeTableId" ColumnName="TimeTableId" />
+          <ScalarProperty Name="ClassId" ColumnName="ClassId" />
+          <ScalarProperty Name="Section" ColumnName="Section" />
+          <ScalarProperty Name="SubjectId" ColumnName="SubjectId" />
+          <ScalarProperty Name="TeacherId" ColumnName="TeacherId" />
+          <ScalarProperty Name="Day" ColumnName="Day" />
+          <ScalarProperty Name="Period" ColumnName="Period" />
+          <ScalarProperty Name="StartTime" ColumnName="StartTime" />
+          <ScalarProperty Name="EndTime" ColumnName="EndTime" />
+          <ScalarProperty Name="Session" ColumnName="Session" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="IsDelete" ColumnName="IsDelete" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Transports">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Transport">
+        <MappingFragment StoreEntitySet="Transport">
+          <ScalarProperty Name="TransportId" ColumnName="TransportId" />
+          <ScalarProperty Name="Route" ColumnName="Route" />
+          <ScalarProperty Name="VehicleNo" ColumnName="VehicleNo" />
+          <ScalarProperty Name="Driver" ColumnName="Driver" />
+          <ScalarProperty Name="LicenseNo" ColumnName="LicenseNo" />
+          <ScalarProperty Name="ContactNo" ColumnName="ContactNo" />
+          <ScalarProperty Name="DriverAddress" ColumnName="DriverAddress" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TravelAgencies">
+      <EntityTypeMapping TypeName="SchoolManagementModel.TravelAgency">
+        <MappingFragment StoreEntitySet="TravelAgency">
+          <ScalarProperty Name="TravelAgencyId" ColumnName="TravelAgencyId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ContactNo" ColumnName="ContactNo" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UIDSettings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.UIDSetting">
+        <MappingFragment StoreEntitySet="UIDSetting">
+          <ScalarProperty Name="UIDId" ColumnName="UIDId" />
+          <ScalarProperty Name="Automatic" ColumnName="Automatic" />
+          <ScalarProperty Name="Manual" ColumnName="Manual" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserMenuAssignments">
+      <EntityTypeMapping TypeName="SchoolManagementModel.UserMenuAssignment">
+        <MappingFragment StoreEntitySet="UserMenuAssignment">
+          <ScalarProperty Name="PageMenuId" ColumnName="PageMenuId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="RollId" ColumnName="RollId" />
+          <ScalarProperty Name="PageMenuIds" ColumnName="PageMenuIds" />
+          <ScalarProperty Name="AssignedOn" ColumnName="AssignedOn" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserNotifications">
+      <EntityTypeMapping TypeName="SchoolManagementModel.UserNotification">
+        <MappingFragment StoreEntitySet="UserNotifications">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="NoticeId" ColumnName="NoticeId" />
+          <ScalarProperty Name="Seen" ColumnName="Seen" />
+          <ScalarProperty Name="SeenDate" ColumnName="SeenDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VehicleTypes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.VehicleType">
+        <MappingFragment StoreEntitySet="VehicleType">
+          <ScalarProperty Name="VehicleTypeId" ColumnName="VehicleTypeId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Wings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Wing">
+        <MappingFragment StoreEntitySet="Wing">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="WingName" ColumnName="WingName" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefSubCategories">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefSubCategory">
+        <MappingFragment StoreEntitySet="DefSubCategory">
+          <ScalarProperty Name="SubCategoryId" ColumnName="SubCategoryId" />
+          <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+          <ScalarProperty Name="SubCategory" ColumnName="SubCategory" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MenuAssigns">
+      <EntityTypeMapping TypeName="SchoolManagementModel.MenuAssign">
+        <MappingFragment StoreEntitySet="MenuAssign">
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="assignedpage" ColumnName="assignedpage" />
+          <ScalarProperty Name="createtime" ColumnName="createtime" />
+          <ScalarProperty Name="isdeleted" ColumnName="isdeleted" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StateAndDistricts">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StateAndDistrict">
+        <MappingFragment StoreEntitySet="StateAndDistricts">
+          <ScalarProperty Name="sno" ColumnName="sno" />
+          <ScalarProperty Name="statecode" ColumnName="statecode" />
+          <ScalarProperty Name="statename" ColumnName="statename" />
+          <ScalarProperty Name="distcode" ColumnName="distcode" />
+          <ScalarProperty Name="distname" ColumnName="distname" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_student">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_student">
+        <MappingFragment StoreEntitySet="tbl_student">
+          <ScalarProperty Name="admission_no" ColumnName="admission_no" />
+          <ScalarProperty Name="roll_no" ColumnName="roll_no" />
+          <ScalarProperty Name="first_name" ColumnName="first_name" />
+          <ScalarProperty Name="last_name" ColumnName="last_name" />
+          <ScalarProperty Name="gender" ColumnName="gender" />
+          <ScalarProperty Name="date_of_birth" ColumnName="date_of_birth" />
+          <ScalarProperty Name="category" ColumnName="category" />
+          <ScalarProperty Name="religion" ColumnName="religion" />
+          <ScalarProperty Name="caste" ColumnName="caste" />
+          <ScalarProperty Name="mobile_no" ColumnName="mobile_no" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="admission_date" ColumnName="admission_date" />
+          <ScalarProperty Name="blood_group" ColumnName="blood_group" />
+          <ScalarProperty Name="student_house" ColumnName="student_house" />
+          <ScalarProperty Name="height" ColumnName="height" />
+          <ScalarProperty Name="weight" ColumnName="weight" />
+          <ScalarProperty Name="measurement_date" ColumnName="measurement_date" />
+          <ScalarProperty Name="father_name" ColumnName="father_name" />
+          <ScalarProperty Name="father_phone" ColumnName="father_phone" />
+          <ScalarProperty Name="father_occupation" ColumnName="father_occupation" />
+          <ScalarProperty Name="mother_name" ColumnName="mother_name" />
+          <ScalarProperty Name="mother_phone" ColumnName="mother_phone" />
+          <ScalarProperty Name="mother_occupation" ColumnName="mother_occupation" />
+          <ScalarProperty Name="guardian_is" ColumnName="guardian_is" />
+          <ScalarProperty Name="guardian_name" ColumnName="guardian_name" />
+          <ScalarProperty Name="guardian_relation" ColumnName="guardian_relation" />
+          <ScalarProperty Name="guardian_email" ColumnName="guardian_email" />
+          <ScalarProperty Name="guardian_phone" ColumnName="guardian_phone" />
+          <ScalarProperty Name="guardian_occupation" ColumnName="guardian_occupation" />
+          <ScalarProperty Name="guardian_address" ColumnName="guardian_address" />
+          <ScalarProperty Name="current_address" ColumnName="current_address" />
+          <ScalarProperty Name="permanent_address" ColumnName="permanent_address" />
+          <ScalarProperty Name="bank_account_no" ColumnName="bank_account_no" />
+          <ScalarProperty Name="bank_name" ColumnName="bank_name" />
+          <ScalarProperty Name="ifsc_code" ColumnName="ifsc_code" />
+          <ScalarProperty Name="national_identification_no" ColumnName="national_identification_no" />
+          <ScalarProperty Name="local_identification_no" ColumnName="local_identification_no" />
+          <ScalarProperty Name="rte" ColumnName="rte" />
+          <ScalarProperty Name="previous_school" ColumnName="previous_school" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="sno" ColumnName="sno" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Classes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Class">
+        <MappingFragment StoreEntitySet="Class">
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="OrderNumber" ColumnName="OrderNumber" />
+          <ScalarProperty Name="SchoolName" ColumnName="SchoolName" />
+          <ScalarProperty Name="WingName" ColumnName="WingName" />
+          <ScalarProperty Name="ClassName" ColumnName="ClassName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClassSectionRelations">
+      <EntityTypeMapping TypeName="SchoolManagementModel.ClassSectionRelation">
+        <MappingFragment StoreEntitySet="ClassSectionRelation">
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="SectionName" ColumnName="SectionName" />
+          <ScalarProperty Name="SectionID" ColumnName="SectionID" />
+          <ScalarProperty Name="ClassName" ColumnName="ClassName" />
+          <ScalarProperty Name="ClassID" ColumnName="ClassID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Sections">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Section">
+        <MappingFragment StoreEntitySet="Section">
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="Moddate" ColumnName="Moddate" />
+          <ScalarProperty Name="Createdate" ColumnName="Createdate" />
+          <ScalarProperty Name="OrderNumber" ColumnName="OrderNumber" />
+          <ScalarProperty Name="SectionName" ColumnName="SectionName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StuAdmissions">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StuAdmission">
+        <MappingFragment StoreEntitySet="StuAdmission">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="CreateTime" ColumnName="CreateTime" />
+          <ScalarProperty Name="IsActiveStatus" ColumnName="IsActiveStatus" />
+          <ScalarProperty Name="LibraryId" ColumnName="LibraryId" />
+          <ScalarProperty Name="session" ColumnName="session" />
+          <ScalarProperty Name="HschlName" ColumnName="HschlName" />
+          <ScalarProperty Name="HPrcnt" ColumnName="HPrcnt" />
+          <ScalarProperty Name="HPassYear" ColumnName="HPassYear" />
+          <ScalarProperty Name="HBoard" ColumnName="HBoard" />
+          <ScalarProperty Name="HObtMarks" ColumnName="HObtMarks" />
+          <ScalarProperty Name="HRollNo" ColumnName="HRollNo" />
+          <ScalarProperty Name="PPin" ColumnName="PPin" />
+          <ScalarProperty Name="PCity" ColumnName="PCity" />
+          <ScalarProperty Name="PState" ColumnName="PState" />
+          <ScalarProperty Name="PDist" ColumnName="PDist" />
+          <ScalarProperty Name="PAdd" ColumnName="PAdd" />
+          <ScalarProperty Name="CPin" ColumnName="CPin" />
+          <ScalarProperty Name="CCity" ColumnName="CCity" />
+          <ScalarProperty Name="CState" ColumnName="CState" />
+          <ScalarProperty Name="CDist" ColumnName="CDist" />
+          <ScalarProperty Name="CAdd" ColumnName="CAdd" />
+          <ScalarProperty Name="Domicile" ColumnName="Domicile" />
+          <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+          <ScalarProperty Name="Religion" ColumnName="Religion" />
+          <ScalarProperty Name="caste" ColumnName="caste" />
+          <ScalarProperty Name="admission_date" ColumnName="admission_date" />
+          <ScalarProperty Name="mother_occupation" ColumnName="mother_occupation" />
+          <ScalarProperty Name="father_occupation" ColumnName="father_occupation" />
+          <ScalarProperty Name="blood_group" ColumnName="blood_group" />
+          <ScalarProperty Name="BMI" ColumnName="BMI" />
+          <ScalarProperty Name="weight" ColumnName="weight" />
+          <ScalarProperty Name="height" ColumnName="height" />
+          <ScalarProperty Name="StudentPhoto" ColumnName="StudentPhoto" />
+          <ScalarProperty Name="AadharNo" ColumnName="AadharNo" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="mother_name" ColumnName="mother_name" />
+          <ScalarProperty Name="father_name" ColumnName="father_name" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="section" ColumnName="section" />
+          <ScalarProperty Name="age" ColumnName="age" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="ClassRollNo" ColumnName="ClassRollNo" />
+          <ScalarProperty Name="mobileno" ColumnName="mobileno" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="roll_no" ColumnName="roll_no" />
+          <ScalarProperty Name="sno" ColumnName="sno" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Syllabus">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Syllabu">
+        <MappingFragment StoreEntitySet="Syllabus">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="UploadedFile" ColumnName="UploadedFile" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+          <ScalarProperty Name="AcademicYear" ColumnName="AcademicYear" />
+          <ScalarProperty Name="AuthorName" ColumnName="AuthorName" />
+          <ScalarProperty Name="BookName" ColumnName="BookName" />
+          <ScalarProperty Name="Class" ColumnName="Class" />
+          <ScalarProperty Name="SubjectID" ColumnName="SubjectID" />
+          <ScalarProperty Name="SyllabusID" ColumnName="SyllabusID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_academic_calendar">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_academic_calendar">
+        <MappingFragment StoreEntitySet="tbl_academic_calendar">
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="ModAt" ColumnName="ModAt" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="path" ColumnName="path" />
+          <ScalarProperty Name="year" ColumnName="year" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_faculty_group_photo">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_faculty_group_photo">
+        <MappingFragment StoreEntitySet="tbl_faculty_group_photo">
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="ModAt" ColumnName="ModAt" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="path" ColumnName="path" />
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_fee_structure">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_fee_structure">
+        <MappingFragment StoreEntitySet="tbl_fee_structure">
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="ModAt" ColumnName="ModAt" />
+          <ScalarProperty Name="createdAT" ColumnName="createdAT" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="path" ColumnName="path" />
+          <ScalarProperty Name="year" ColumnName="year" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="idKey" ColumnName="idKey" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tbl_userGiven_reviews">
+      <EntityTypeMapping TypeName="SchoolManagementModel.tbl_userGiven_reviews">
+        <MappingFragment StoreEntitySet="tbl_userGiven_reviews">
+          <ScalarProperty Name="is_deleted" ColumnName="is_deleted" />
+          <ScalarProperty Name="mod_date" ColumnName="mod_date" />
+          <ScalarProperty Name="create_date" ColumnName="create_date" />
+          <ScalarProperty Name="suggestions" ColumnName="suggestions" />
+          <ScalarProperty Name="comment" ColumnName="comment" />
+          <ScalarProperty Name="how_know_us" ColumnName="how_know_us" />
+          <ScalarProperty Name="rating" ColumnName="rating" />
+          <ScalarProperty Name="Profession" ColumnName="Profession" />
+          <ScalarProperty Name="web_address" ColumnName="web_address" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Logins">
+      <EntityTypeMapping TypeName="SchoolManagementModel.Login">
+        <MappingFragment StoreEntitySet="Logins">
+          <ScalarProperty Name="Designation" ColumnName="Designation" />
+          <ScalarProperty Name="emailId" ColumnName="emailId" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="Del" ColumnName="Del" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="SNo" ColumnName="SNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OthrStfdetails">
+      <EntityTypeMapping TypeName="SchoolManagementModel.OthrStfdetail">
+        <MappingFragment StoreEntitySet="OthrStfdetails">
+          <ScalarProperty Name="PAN" ColumnName="PAN" />
+          <ScalarProperty Name="aadhar" ColumnName="aadhar" />
+          <ScalarProperty Name="state" ColumnName="state" />
+          <ScalarProperty Name="country" ColumnName="country" />
+          <ScalarProperty Name="city" ColumnName="city" />
+          <ScalarProperty Name="pincode" ColumnName="pincode" />
+          <ScalarProperty Name="district" ColumnName="district" />
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="del" ColumnName="del" />
+          <ScalarProperty Name="visitor" ColumnName="visitor" />
+          <ScalarProperty Name="sign_path" ColumnName="sign_path" />
+          <ScalarProperty Name="photo_path" ColumnName="photo_path" />
+          <ScalarProperty Name="staff_type" ColumnName="staff_type" />
+          <ScalarProperty Name="epfnum" ColumnName="epfnum" />
+          <ScalarProperty Name="experience" ColumnName="experience" />
+          <ScalarProperty Name="qualification" ColumnName="qualification" />
+          <ScalarProperty Name="dept_name" ColumnName="dept_name" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="gender" ColumnName="gender" />
+          <ScalarProperty Name="appoint_date" ColumnName="appoint_date" />
+          <ScalarProperty Name="designation" ColumnName="designation" />
+          <ScalarProperty Name="dob" ColumnName="dob" />
+          <ScalarProperty Name="mobileno" ColumnName="mobileno" />
+          <ScalarProperty Name="father_name" ColumnName="father_name" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="StaffId" ColumnName="StaffId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AssignPages">
+      <EntityTypeMapping TypeName="SchoolManagementModel.AssignPage">
+        <MappingFragment StoreEntitySet="AssignPages">
+          <ScalarProperty Name="Del" ColumnName="Del" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="PageId" ColumnName="PageId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="AssignId" ColumnName="AssignId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PageMenus">
+      <EntityTypeMapping TypeName="SchoolManagementModel.PageMenu">
+        <MappingFragment StoreEntitySet="PageMenu">
+          <ScalarProperty Name="IsAdminMenu" ColumnName="IsAdminMenu" />
+          <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+          <ScalarProperty Name="isdeleted" ColumnName="isdeleted" />
+          <ScalarProperty Name="modifiedtime" ColumnName="modifiedtime" />
+          <ScalarProperty Name="createtime" ColumnName="createtime" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="Url" ColumnName="Url" />
+          <ScalarProperty Name="display_name" ColumnName="display_name" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SMSPages">
+      <EntityTypeMapping TypeName="SchoolManagementModel.SMSPage">
+        <MappingFragment StoreEntitySet="SMSPages">
+          <ScalarProperty Name="Del" ColumnName="Del" />
+          <ScalarProperty Name="ModDate" ColumnName="ModDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ControllerName" ColumnName="ControllerName" />
+          <ScalarProperty Name="ActionName" ColumnName="ActionName" />
+          <ScalarProperty Name="PageUser" ColumnName="PageUser" />
+          <ScalarProperty Name="PageName" ColumnName="PageName" />
+          <ScalarProperty Name="PageId" ColumnName="PageId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoginLogs">
+      <EntityTypeMapping TypeName="SchoolManagementModel.LoginLog">
+        <MappingFragment StoreEntitySet="LoginLog">
+          <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+          <ScalarProperty Name="LoginTimestamp" ColumnName="LoginTimestamp" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="Role" ColumnName="Role" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="LogId" ColumnName="LogId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeEntries">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeEntry">
+        <MappingFragment StoreEntitySet="FeeEntries">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="FeeType" ColumnName="FeeType" />
+          <ScalarProperty Name="FeeMonth" ColumnName="FeeMonth" />
+          <ScalarProperty Name="EntryMode" ColumnName="EntryMode" />
+          <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+          <ScalarProperty Name="FeeEntryId" ColumnName="FeeEntryId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BankDetails">
+      <EntityTypeMapping TypeName="SchoolManagementModel.BankDetail">
+        <MappingFragment StoreEntitySet="BankDetails">
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsSchool" ColumnName="IsSchool" />
+          <ScalarProperty Name="BSRCode" ColumnName="BSRCode" />
+          <ScalarProperty Name="IFSCCode" ColumnName="IFSCCode" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+          <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+          <ScalarProperty Name="BankName" ColumnName="BankName" />
+          <ScalarProperty Name="BankId" ColumnName="BankId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DefFeeTypes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.DefFeeType">
+        <MappingFragment StoreEntitySet="DefFeeType">
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="PreferenceNo" ColumnName="PreferenceNo" />
+          <ScalarProperty Name="FeeTypeName" ColumnName="FeeTypeName" />
+          <ScalarProperty Name="FeeTypeId" ColumnName="FeeTypeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeAccounts">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeAccount">
+        <MappingFragment StoreEntitySet="FeeAccounts">
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="AccountName" ColumnName="AccountName" />
+          <ScalarProperty Name="AccountId" ColumnName="AccountId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeGroupFeeHeadMappings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeGroupFeeHeadMapping">
+        <MappingFragment StoreEntitySet="FeeGroupFeeHeadMappings">
+          <ScalarProperty Name="DefFeeType" ColumnName="DefFeeType" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="FeePostAccount" ColumnName="FeePostAccount" />
+          <ScalarProperty Name="FeeAccount" ColumnName="FeeAccount" />
+          <ScalarProperty Name="Installment" ColumnName="Installment" />
+          <ScalarProperty Name="ScheduleType" ColumnName="ScheduleType" />
+          <ScalarProperty Name="FeeHeadId" ColumnName="FeeHeadId" />
+          <ScalarProperty Name="FeeGroup" ColumnName="FeeGroup" />
+          <ScalarProperty Name="MappingId" ColumnName="MappingId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeGroups">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeGroup">
+        <MappingFragment StoreEntitySet="FeeGroups">
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+          <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeHeads">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeHead">
+        <MappingFragment StoreEntitySet="FeeHeads">
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="FeeRefundable" ColumnName="FeeRefundable" />
+          <ScalarProperty Name="ShowInCertificate" ColumnName="ShowInCertificate" />
+          <ScalarProperty Name="TallyLedgerName" ColumnName="TallyLedgerName" />
+          <ScalarProperty Name="AccountLedger" ColumnName="AccountLedger" />
+          <ScalarProperty Name="CategoryType" ColumnName="CategoryType" />
+          <ScalarProperty Name="PriorityNumber" ColumnName="PriorityNumber" />
+          <ScalarProperty Name="HeadType" ColumnName="HeadType" />
+          <ScalarProperty Name="HeadPrintName" ColumnName="HeadPrintName" />
+          <ScalarProperty Name="HeadName" ColumnName="HeadName" />
+          <ScalarProperty Name="FeeHeadId" ColumnName="FeeHeadId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeInstallments">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeInstallment">
+        <MappingFragment StoreEntitySet="FeeInstallments">
+          <ScalarProperty Name="DueOnDate" ColumnName="DueOnDate" />
+          <ScalarProperty Name="DueOnDay" ColumnName="DueOnDay" />
+          <ScalarProperty Name="DueOnMonth" ColumnName="DueOnMonth" />
+          <ScalarProperty Name="DueOnYear" ColumnName="DueOnYear" />
+          <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Month" ColumnName="Month" />
+          <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+          <ScalarProperty Name="DueDay" ColumnName="DueDay" />
+          <ScalarProperty Name="DueMonth" ColumnName="DueMonth" />
+          <ScalarProperty Name="DueYear" ColumnName="DueYear" />
+          <ScalarProperty Name="PreferenceNo" ColumnName="PreferenceNo" />
+          <ScalarProperty Name="InstallmentPrintName" ColumnName="InstallmentPrintName" />
+          <ScalarProperty Name="InstallmentName" ColumnName="InstallmentName" />
+          <ScalarProperty Name="InstallmentId" ColumnName="InstallmentId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeePostAccounts">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeePostAccount">
+        <MappingFragment StoreEntitySet="FeePostAccounts">
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="PostAccountName" ColumnName="PostAccountName" />
+          <ScalarProperty Name="PostAccountId" ColumnName="PostAccountId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeGroupAmountMappings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeGroupAmountMapping">
+        <MappingFragment StoreEntitySet="FeeGroupAmountMappings">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="FeeHeadId" ColumnName="FeeHeadId" />
+          <ScalarProperty Name="Installment" ColumnName="Installment" />
+          <ScalarProperty Name="FeeGroup" ColumnName="FeeGroup" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeConcessions">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeConcession">
+        <MappingFragment StoreEntitySet="FeeConcessions">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ConcessionType" ColumnName="ConcessionType" />
+          <ScalarProperty Name="ConcessionName" ColumnName="ConcessionName" />
+          <ScalarProperty Name="ConcessionId" ColumnName="ConcessionId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ConcessionFeeHeadMappings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.ConcessionFeeHeadMapping">
+        <MappingFragment StoreEntitySet="ConcessionFeeHeadMapping">
+          <ScalarProperty Name="Sno" ColumnName="Sno" />
+          <ScalarProperty Name="isdeleted" ColumnName="isdeleted" />
+          <ScalarProperty Name="moddate" ColumnName="moddate" />
+          <ScalarProperty Name="createdate" ColumnName="createdate" />
+          <ScalarProperty Name="IsPercent" ColumnName="IsPercent" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="FeeHeadId" ColumnName="FeeHeadId" />
+          <ScalarProperty Name="ConcessionId" ColumnName="ConcessionId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeHeadConcessions">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeHeadConcession">
+        <MappingFragment StoreEntitySet="FeeHeadConcessions">
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="IsPercent" ColumnName="IsPercent" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="FeeHeadId" ColumnName="FeeHeadId" />
+          <ScalarProperty Name="Installment" ColumnName="Installment" />
+          <ScalarProperty Name="ConcessionId" ColumnName="ConcessionId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeConcessionTypes">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeConcessionType">
+        <MappingFragment StoreEntitySet="FeeConcessionType">
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="ConcessionName" ColumnName="ConcessionName" />
+          <ScalarProperty Name="ConcessionId" ColumnName="ConcessionId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeMasters">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeMaster">
+        <MappingFragment StoreEntitySet="FeeMaster">
+          <ScalarProperty Name="PayReference" ColumnName="PayReference" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="Roll_No" ColumnName="Roll_No" />
+          <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+          <ScalarProperty Name="ManualLateFine" ColumnName="ManualLateFine" />
+          <ScalarProperty Name="AdjustAmount" ColumnName="AdjustAmount" />
+          <ScalarProperty Name="AdjustAdvance" ColumnName="AdjustAdvance" />
+          <ScalarProperty Name="Discount" ColumnName="Discount" />
+          <ScalarProperty Name="InstallmentId" ColumnName="InstallmentId" />
+          <ScalarProperty Name="BankId" ColumnName="BankId" />
+          <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+          <ScalarProperty Name="ReceiptNo" ColumnName="ReceiptNo" />
+          <ScalarProperty Name="FeeType" ColumnName="FeeType" />
+          <ScalarProperty Name="PayMode" ColumnName="PayMode" />
+          <ScalarProperty Name="ReceiptDate" ColumnName="ReceiptDate" />
+          <ScalarProperty Name="EntryMode" ColumnName="EntryMode" />
+          <ScalarProperty Name="SectionId" ColumnName="SectionId" />
+          <ScalarProperty Name="ClassId" ColumnName="ClassId" />
+          <ScalarProperty Name="FeeId" ColumnName="FeeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StudentFeeMappings">
+      <EntityTypeMapping TypeName="SchoolManagementModel.StudentFeeMapping">
+        <MappingFragment StoreEntitySet="StudentFeeMapping">
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="InstallmentId" ColumnName="InstallmentId" />
+          <ScalarProperty Name="FeeHeadId" ColumnName="FeeHeadId" />
+          <ScalarProperty Name="RollNo" ColumnName="RollNo" />
+          <ScalarProperty Name="MappingId" ColumnName="MappingId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="defineCategories">
+      <EntityTypeMapping TypeName="SchoolManagementModel.defineCategory">
+        <MappingFragment StoreEntitySet="defineCategory">
+          <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+          <ScalarProperty Name="ModifiedDate" ColumnName="ModifiedDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="FeeTypeHeadMaps">
+      <EntityTypeMapping TypeName="SchoolManagementModel.FeeTypeHeadMap">
+        <MappingFragment StoreEntitySet="FeeTypeHeadMap">
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="FeeHeadId" ColumnName="FeeHeadId" />
+          <ScalarProperty Name="FeeTypeId" ColumnName="FeeTypeId" />
+          <ScalarProperty Name="MapId" ColumnName="MapId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

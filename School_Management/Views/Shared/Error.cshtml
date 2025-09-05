@@ -1,0 +1,120 @@
+﻿
+
+    @*<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Error page - Something went wrong.">
+    <title>Oops! Something Went Wrong</title>*@
+
+    <style>
+        /* Reset Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Body Styling */
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Error Container */
+        .error-container {
+            position: relative;
+            max-width: 450px;
+            padding: 30px;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Heading Styling */
+        h1 {
+            font-size: 2.5rem;
+            color: #ff4c4c;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #444;
+            font-weight: 500;
+        }
+
+        /* Dog Image Container */
+        .dog-container {
+            width: 220px;
+            height: 220px;
+            margin: 20px auto;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        .dog-container img {
+            width: 100%;
+            height: 100%;
+/*            max-width: 180px;*/
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Button Styling */
+        .back-home {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #ff4c4c;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-home:hover {
+            background: #d43f3f;
+            transform: scale(1.05);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Animations */
+        @*@keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }*@
+
+    </style>
+
+<body>
+
+    <div class="error-container">
+        <h1>Oops!</h1>
+        <h2>Something went wrong... but here's a cute dog 🐶</h2>
+
+        <div class="dog-container">
+            <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783"
+                 alt="Cute Dog - Error Page" loading="lazy">
+        </div>
+
+        <a href="@Url.Action("Login","Home")" class="back-home">Go Back</a>
+    </div>
+
+</body>
+

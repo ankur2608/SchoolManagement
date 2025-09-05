@@ -1,0 +1,2482 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="SchoolManagementModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="AcademicYear">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AcademicYearName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="StartDate" Type="date" Nullable="false" />
+    <Property Name="EndDate" Type="date" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AcademicYearSettings">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AcademicYear" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="FinancialYear" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="SchoolName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AddClasses">
+    <Key>
+      <PropertyRef Name="ClassId" />
+    </Key>
+    <Property Name="ClassId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClassName" Type="nvarchar" MaxLength="100" />
+    <Property Name="IsDeleted" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="AddSections">
+    <Key>
+      <PropertyRef Name="SectionId" />
+    </Key>
+    <Property Name="SectionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SectionName" Type="nvarchar" MaxLength="50" />
+    <Property Name="ClassId" Type="int" />
+    <Property Name="ClassName" Type="nvarchar" MaxLength="50" />
+    <Property Name="WorkingDays_PW" Type="nvarchar" MaxLength="20" />
+    <Property Name="Periods_PD" Type="nvarchar" MaxLength="20" />
+    <Property Name="Recess1_PW" Type="nvarchar" MaxLength="20" />
+    <Property Name="Recess2_PW" Type="nvarchar" MaxLength="20" />
+    <Property Name="WingName" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsDeleted" Type="bit" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="CreateDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="AddTotalFees">
+    <Key>
+      <PropertyRef Name="TotalFeeId" />
+    </Key>
+    <Property Name="TotalFeeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" />
+    <Property Name="FeeType" Type="varchar" MaxLength="50" />
+    <Property Name="MonthlyFee" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="YearlyFee" Type="decimal" Precision="21" Scale="2" StoreGeneratedPattern="Computed" />
+    <Property Name="Deleted" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="AddWing">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="WingName" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Alert">
+    <Key>
+      <PropertyRef Name="AlertId" />
+    </Key>
+    <Property Name="AlertId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Category" Type="nvarchar" MaxLength="100" />
+    <Property Name="Recipients" Type="nvarchar" MaxLength="20" />
+    <Property Name="Class" Type="nvarchar" MaxLength="20" />
+    <Property Name="Title" Type="nvarchar" MaxLength="100" />
+    <Property Name="Body" Type="nvarchar(max)" />
+    <Property Name="AlertTime" Type="datetime" />
+    <Property Name="Upload" Type="nvarchar(max)" />
+    <Property Name="Status" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Allocations">
+    <Key>
+      <PropertyRef Name="AllocationId" />
+    </Key>
+    <Property Name="AllocationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="roll_no" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="MobileNumber" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="Gender" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="AllocationType" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Delete" Type="bit" />
+  </EntityType>
+  <EntityType Name="AmountDesides">
+    <Key>
+      <PropertyRef Name="amountid" />
+    </Key>
+    <Property Name="amountid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="paytype" Type="nvarchar" MaxLength="50" />
+    <Property Name="amount" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Assignments">
+    <Key>
+      <PropertyRef Name="AssignmentId" />
+    </Key>
+    <Property Name="AssignmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Class" Type="nvarchar" MaxLength="10" />
+    <Property Name="Section" Type="nvarchar" MaxLength="10" />
+    <Property Name="TeacherId" Type="int" />
+    <Property Name="Session" Type="nvarchar" MaxLength="15" />
+    <Property Name="Type" Type="nvarchar" MaxLength="100" />
+    <Property Name="Subject" Type="nvarchar" MaxLength="100" />
+    <Property Name="SubjectName" Type="nvarchar" MaxLength="50" />
+    <Property Name="Tittle" Type="nvarchar(max)" />
+    <Property Name="MultiSubmit" Type="bit" />
+    <Property Name="Document" Type="nvarchar(max)" />
+    <Property Name="UploadDate" Type="date" />
+    <Property Name="IsDeleted" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="AssignPages">
+    <Key>
+      <PropertyRef Name="AssignId" />
+    </Key>
+    <Property Name="AssignId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="PageId" Type="int" Nullable="false" />
+    <Property Name="Role" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="BankDetails">
+    <Key>
+      <PropertyRef Name="BankId" />
+    </Key>
+    <Property Name="BankId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BankName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="AccountNumber" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Mobile" Type="nvarchar" MaxLength="20" />
+    <Property Name="Address" Type="nvarchar" MaxLength="200" />
+    <Property Name="IFSCCode" Type="nvarchar" MaxLength="50" />
+    <Property Name="BSRCode" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsSchool" Type="bit" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="BarcodeSetting">
+    <Key>
+      <PropertyRef Name="BarcodeId" />
+    </Key>
+    <Property Name="BarcodeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Automatic" Type="bit" Nullable="false" />
+    <Property Name="Manual" Type="bit" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="BookIssue">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" />
+    <Property Name="Section" Type="nvarchar" MaxLength="50" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="RollNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="Book_Id" Type="int" />
+    <Property Name="Issue_Date" Type="date" />
+    <Property Name="Due_Date" Type="date" />
+    <Property Name="Return_Date" Type="date" />
+    <Property Name="is_Reissued" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Is_Returned" Type="bit" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Caste">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CasteName" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="createdate" Type="datetime" Nullable="false" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Category">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CategoryName" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="IsDefault" Type="bit" Nullable="false" />
+    <Property Name="createdate" Type="datetime" Nullable="false" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Circulars">
+    <Key>
+      <PropertyRef Name="CircularId" />
+    </Key>
+    <Property Name="CircularId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="100" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" />
+    <Property Name="date" Type="date" />
+    <Property Name="Attachment" Type="nvarchar(max)" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="session" Type="nvarchar" MaxLength="10" />
+    <Property Name="del" Type="bit" Nullable="false" />
+    <Property Name="IsExpired" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Class">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClassName" Type="nvarchar" MaxLength="25" Nullable="false" />
+    <Property Name="WingName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="SchoolName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="OrderNumber" Type="int" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClassSectionRelation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClassID" Type="int" />
+    <Property Name="ClassName" Type="nvarchar" MaxLength="15" />
+    <Property Name="SectionID" Type="int" />
+    <Property Name="SectionName" Type="nvarchar" MaxLength="15" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Club">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClubName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Committee">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CommitteeType" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Designation" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="MemberType" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="ActiveStatus" Type="bit" Nullable="false" />
+    <Property Name="StaffName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="FromDate" Type="date" Nullable="false" />
+    <Property Name="ToDate" Type="date" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ConcessionFeeHeadMapping">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ConcessionId" Type="int" Nullable="false" />
+    <Property Name="FeeHeadId" Type="int" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="IsPercent" Type="bit" Nullable="false" />
+    <Property Name="createdate" Type="datetime" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="isdeleted" Type="bit" Nullable="false" />
+    <Property Name="Sno" Type="int" />
+  </EntityType>
+  <EntityType Name="DefAllocationMaster">
+    <Key>
+      <PropertyRef Name="AllocationMasterId" />
+    </Key>
+    <Property Name="AllocationMasterId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AllocationMaster" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefBrandName">
+    <Key>
+      <PropertyRef Name="BrandId" />
+    </Key>
+    <Property Name="BrandId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BrandName" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefCategory">
+    <Key>
+      <PropertyRef Name="CategoryId" />
+    </Key>
+    <Property Name="CategoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Category" Type="nvarchar" MaxLength="50" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefFeeType">
+    <Key>
+      <PropertyRef Name="FeeTypeId" />
+    </Key>
+    <Property Name="FeeTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FeeTypeName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="PreferenceNo" Type="int" />
+    <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="defineCategory">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+    <Property Name="ModifiedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefineResource">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Resource" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefItem">
+    <Key>
+      <PropertyRef Name="ItemId" />
+    </Key>
+    <Property Name="ItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CategoryId" Type="int" Nullable="false" />
+    <Property Name="SubCategoryId" Type="int" Nullable="false" />
+    <Property Name="UnitId" Type="int" Nullable="false" />
+    <Property Name="Type" Type="nvarchar" MaxLength="50" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="Code" Type="nvarchar" MaxLength="50" />
+    <Property Name="MinQty" Type="nvarchar" MaxLength="50" />
+    <Property Name="MaxQty" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReorderQty" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsFixedAsset" Type="bit" Nullable="false" />
+    <Property Name="ToVerified" Type="bit" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefItemStatusMaster">
+    <Key>
+      <PropertyRef Name="ItemStatusMasterId" />
+    </Key>
+    <Property Name="ItemStatusMasterId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ItemStatusMaster" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefStockCostCenter">
+    <Key>
+      <PropertyRef Name="StockCostCenterId" />
+    </Key>
+    <Property Name="StockCostCenterId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CostCenterName" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefStockSection">
+    <Key>
+      <PropertyRef Name="StockSectionId" />
+    </Key>
+    <Property Name="StockSectionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SectionName" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefStream">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StreamName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'schoolmanagement.dbo.DefSubCategory' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="DefSubCategory">
+    <Key>
+      <PropertyRef Name="SubCategoryId" />
+      <PropertyRef Name="CreateDate" />
+      <PropertyRef Name="Del" />
+    </Key>
+    <Property Name="SubCategoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CategoryId" Type="int" />
+    <Property Name="SubCategory" Type="nvarchar" MaxLength="50" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefUnit">
+    <Key>
+      <PropertyRef Name="UnitId" />
+    </Key>
+    <Property Name="UnitId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UnitName" Type="nvarchar" MaxLength="50" />
+    <Property Name="ShortName" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefVerificationMaster">
+    <Key>
+      <PropertyRef Name="VerificationId" />
+    </Key>
+    <Property Name="VerificationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="VerificationTitle" Type="nvarchar" MaxLength="50" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DiscountFees">
+    <Key>
+      <PropertyRef Name="DiscountId" />
+    </Key>
+    <Property Name="DiscountId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="roll_no" Type="nvarchar" MaxLength="50" />
+    <Property Name="Type" Type="nvarchar" MaxLength="50" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" />
+    <Property Name="Year" Type="int" />
+    <Property Name="Section" Type="nvarchar" MaxLength="50" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="Discount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="AfterDiscount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="Remark" Type="nvarchar(max)" />
+    <Property Name="DueMonth" Type="nvarchar" MaxLength="50" />
+    <Property Name="TotalPay" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Deleted" Type="bit" />
+    <Property Name="Title" Type="nvarchar" MaxLength="100" />
+    <Property Name="LateFee" Type="nvarchar" MaxLength="50" />
+    <Property Name="PaidDate" Type="datetime" />
+    <Property Name="LateFeeDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Enquiries">
+    <Key>
+      <PropertyRef Name="EnquiryId" />
+    </Key>
+    <Property Name="EnquiryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Session" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="EnquiryDate" Type="date" Nullable="false" />
+    <Property Name="ReferenceRemark" Type="nvarchar" MaxLength="255" />
+    <Property Name="StudentName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="DOB" Type="date" Nullable="false" />
+    <Property Name="AdmissionInClass" Type="nvarchar" MaxLength="50" />
+    <Property Name="LastSchool" Type="nvarchar" MaxLength="55" />
+    <Property Name="ReasonForLeaving" Type="nvarchar" MaxLength="255" />
+    <Property Name="GuardianName" Type="nvarchar" MaxLength="50" />
+    <Property Name="GuardianAddress" Type="nvarchar" MaxLength="50" />
+    <Property Name="ContactNo" Type="nvarchar" MaxLength="20" />
+    <Property Name="ContactPerson" Type="nvarchar" MaxLength="50" />
+    <Property Name="FatherName" Type="nvarchar" MaxLength="50" />
+    <Property Name="FatherMobile" Type="nvarchar" MaxLength="20" />
+    <Property Name="FatherEmail" Type="nvarchar" MaxLength="50" />
+    <Property Name="MotherName" Type="nvarchar" MaxLength="50" />
+    <Property Name="MotherMobile" Type="nvarchar" MaxLength="20" />
+    <Property Name="MotherEmail" Type="nvarchar" MaxLength="50" />
+    <Property Name="StudentAddress" Type="nvarchar" MaxLength="75" />
+    <Property Name="HowDidYouKnow" Type="nvarchar" MaxLength="55" />
+    <Property Name="Gender" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="FeeStructureClass" Type="nvarchar" MaxLength="50" />
+    <Property Name="createdate" Type="datetime" Nullable="false" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="EnquiryFollowUps">
+    <Key>
+      <PropertyRef Name="FollowUpId" />
+    </Key>
+    <Property Name="FollowUpId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="EnquiryNo" Type="int" Nullable="false" />
+    <Property Name="StudentName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="FatherName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="ContactNo" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="FatherMobile" Type="nvarchar" MaxLength="20" />
+    <Property Name="MotherMobile" Type="nvarchar" MaxLength="20" />
+    <Property Name="Source" Type="nvarchar" MaxLength="100" />
+    <Property Name="Reasons" Type="nvarchar" MaxLength="255" />
+    <Property Name="Counsellor" Type="nvarchar" MaxLength="50" />
+    <Property Name="EnquiryType" Type="nvarchar" MaxLength="50" />
+    <Property Name="FollowUpDate" Type="datetime" Nullable="false" />
+    <Property Name="FollowUpRemark" Type="nvarchar" MaxLength="255" />
+    <Property Name="EnquiryStatus" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModeDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ExamTypes">
+    <Key>
+      <PropertyRef Name="ExamTypeId" />
+    </Key>
+    <Property Name="ExamTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ExamName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="MaximumMarks" Type="int" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" />
+  </EntityType>
+  <EntityType Name="FDefTrnsprtGrp">
+    <Key>
+      <PropertyRef Name="TrnsprtGrpId" />
+    </Key>
+    <Property Name="TrnsprtGrpId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="DistanceName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="DistanceAmount" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="DistanceFrom" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="DistanceTo" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FDefTrnsprtMedium">
+    <Key>
+      <PropertyRef Name="TrnsprtMediumId" />
+    </Key>
+    <Property Name="TrnsprtMediumId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TrnsprtMedium" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FDefVehicleDetails">
+    <Key>
+      <PropertyRef Name="VehicleDetailsId" />
+    </Key>
+    <Property Name="VehicleDetailsId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OwnerType" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="VehicleType" Type="nvarchar" MaxLength="50" />
+    <Property Name="VehicleName" Type="nvarchar" MaxLength="50" />
+    <Property Name="VehicleRegNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="DriverName" Type="nvarchar" MaxLength="50" />
+    <Property Name="DriverMobNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="GPSNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="RegDate" Type="date" />
+    <Property Name="RegDueDate" Type="date" />
+    <Property Name="FitnessDate" Type="date" />
+    <Property Name="FitnessDueDate" Type="date" />
+    <Property Name="TaxDate" Type="date" />
+    <Property Name="TaxDueDate" Type="date" />
+    <Property Name="PollutionDate" Type="date" />
+    <Property Name="PollutionDueDate" Type="date" />
+    <Property Name="PermitDate" Type="date" />
+    <Property Name="PermitDueDate" Type="date" />
+    <Property Name="VendorType" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FDefVehicleRoute">
+    <Key>
+      <PropertyRef Name="VehicleRouteId" />
+    </Key>
+    <Property Name="VehicleRouteId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RouteNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="InchargeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="InchargeMobNo" Type="nvarchar" MaxLength="12" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeAccounts">
+    <Key>
+      <PropertyRef Name="AccountId" />
+    </Key>
+    <Property Name="AccountId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AccountName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="FeeCollections">
+    <Key>
+      <PropertyRef Name="FeeId" />
+    </Key>
+    <Property Name="FeeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Year" Type="int" Nullable="false" />
+    <Property Name="roll_no" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Section" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="DueMonth" Type="nvarchar" MaxLength="50" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="LateFee" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="TotalPay" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="RemainingFee" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Status" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Discount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="AfterDiscount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="Remark" Type="nvarchar(max)" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeConcessions">
+    <Key>
+      <PropertyRef Name="ConcessionId" />
+    </Key>
+    <Property Name="ConcessionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ConcessionName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="ConcessionType" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModifiedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeConcessionType">
+    <Key>
+      <PropertyRef Name="ConcessionId" />
+    </Key>
+    <Property Name="ConcessionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ConcessionName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime2" Precision="7" />
+    <Property Name="IsDeleted" Type="bit" />
+    <Property Name="ModifiedDate" Type="datetime" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeEntries">
+    <Key>
+      <PropertyRef Name="FeeEntryId" />
+    </Key>
+    <Property Name="FeeEntryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StudentId" Type="int" />
+    <Property Name="EntryMode" Type="nvarchar" MaxLength="50" />
+    <Property Name="FeeMonth" Type="nvarchar" MaxLength="20" />
+    <Property Name="FeeType" Type="nvarchar" MaxLength="100" />
+    <Property Name="Amount" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="Remarks" Type="nvarchar" MaxLength="250" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModifiedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" />
+  </EntityType>
+  <EntityType Name="FeeGroupAmountMappings">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FeeGroup" Type="nvarchar" MaxLength="50" />
+    <Property Name="Installment" Type="nvarchar" MaxLength="20" />
+    <Property Name="FeeHeadId" Type="int" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModifiedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeGroupFeeHeadMappings">
+    <Key>
+      <PropertyRef Name="MappingId" />
+    </Key>
+    <Property Name="MappingId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FeeGroup" Type="nvarchar" MaxLength="100" />
+    <Property Name="FeeHeadId" Type="int" />
+    <Property Name="ScheduleType" Type="nvarchar" MaxLength="50" />
+    <Property Name="Installment" Type="nvarchar" MaxLength="100" />
+    <Property Name="FeeAccount" Type="nvarchar" MaxLength="100" />
+    <Property Name="FeePostAccount" Type="nvarchar" MaxLength="100" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" />
+    <Property Name="ModifiedDate" Type="datetime" />
+    <Property Name="DefFeeType" Type="varchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="FeeGroups">
+    <Key>
+      <PropertyRef Name="GroupId" />
+    </Key>
+    <Property Name="GroupId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="GroupName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="FeeHeadConcessions">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ConcessionId" Type="int" Nullable="false" />
+    <Property Name="Installment" Type="nvarchar" MaxLength="50" />
+    <Property Name="FeeHeadId" Type="int" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="IsPercent" Type="bit" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="FeeHeads">
+    <Key>
+      <PropertyRef Name="FeeHeadId" />
+    </Key>
+    <Property Name="FeeHeadId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HeadName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="HeadPrintName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="HeadType" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="PriorityNumber" Type="int" />
+    <Property Name="CategoryType" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="AccountLedger" Type="nvarchar" MaxLength="100" />
+    <Property Name="TallyLedgerName" Type="nvarchar" MaxLength="100" />
+    <Property Name="ShowInCertificate" Type="bit" Nullable="false" />
+    <Property Name="FeeRefundable" Type="bit" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="FeeInstallments">
+    <Key>
+      <PropertyRef Name="InstallmentId" />
+    </Key>
+    <Property Name="InstallmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="InstallmentName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="InstallmentPrintName" Type="nvarchar" MaxLength="100" />
+    <Property Name="PreferenceNo" Type="int" />
+    <Property Name="DueYear" Type="int" />
+    <Property Name="DueMonth" Type="nvarchar" MaxLength="20" />
+    <Property Name="DueDay" Type="int" />
+    <Property Name="DueDate" Type="date" />
+    <Property Name="Month" Type="nvarchar" MaxLength="20" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="ModifiedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+    <Property Name="GroupId" Type="int" />
+    <Property Name="DueOnYear" Type="int" />
+    <Property Name="DueOnMonth" Type="nvarchar" MaxLength="20" />
+    <Property Name="DueOnDay" Type="int" />
+    <Property Name="DueOnDate" Type="date" />
+  </EntityType>
+  <EntityType Name="FeeMaster">
+    <Key>
+      <PropertyRef Name="FeeId" />
+    </Key>
+    <Property Name="FeeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Roll_No" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="ClassId" Type="int" Nullable="false" />
+    <Property Name="SectionId" Type="int" Nullable="false" />
+    <Property Name="EntryMode" Type="nvarchar" MaxLength="50" />
+    <Property Name="ReceiptDate" Type="date" Nullable="false" />
+    <Property Name="PayMode" Type="nvarchar" MaxLength="50" />
+    <Property Name="FeeType" Type="nvarchar" MaxLength="100" />
+    <Property Name="ReceiptNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="Remarks" Type="nvarchar" MaxLength="255" />
+    <Property Name="BankId" Type="int" />
+    <Property Name="InstallmentId" Type="int" />
+    <Property Name="Discount" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="AdjustAdvance" Type="bit" />
+    <Property Name="AdjustAmount" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="ManualLateFine" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="CreatedAt" Type="datetime" />
+    <Property Name="PayReference" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="FeePostAccounts">
+    <Key>
+      <PropertyRef Name="PostAccountId" />
+    </Key>
+    <Property Name="PostAccountId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PostAccountName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" />
+    <Property Name="ModifiedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="FeeTypeHeadMap">
+    <Key>
+      <PropertyRef Name="MapId" />
+    </Key>
+    <Property Name="MapId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FeeTypeId" Type="int" Nullable="false" />
+    <Property Name="FeeHeadId" Type="int" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="FeeTypes">
+    <Key>
+      <PropertyRef Name="FeeTypeId" />
+    </Key>
+    <Property Name="FeeTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Type" Type="varchar" MaxLength="50" />
+    <Property Name="Deleted" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="FinancialYear">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FinancialYearName" Type="nvarchar" MaxLength="25" Nullable="false" />
+    <Property Name="StartDate" Type="date" Nullable="false" />
+    <Property Name="EndDate" Type="date" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="House">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HouseName" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="createdate" Type="datetime" Nullable="false" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Languages">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LanguageName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LeaveRequests">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TeacherId" Type="int" Nullable="false" />
+    <Property Name="TeacherName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="TeacherEmail" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="StartDate" Type="date" Nullable="false" />
+    <Property Name="EndDate" Type="date" Nullable="false" />
+    <Property Name="Reason" Type="nvarchar" MaxLength="50" />
+    <Property Name="Status" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="RequestDate" Type="datetime" Nullable="false" />
+    <Property Name="HasAttachment" Type="bit" Nullable="false" />
+    <Property Name="DocPath" Type="nvarchar(max)" />
+    <Property Name="Days" Type="int" />
+    <Property Name="Type" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Library">
+    <Key>
+      <PropertyRef Name="BookId" />
+    </Key>
+    <Property Name="BookId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="Author" Type="nvarchar" MaxLength="25" />
+    <Property Name="Language" Type="nvarchar" MaxLength="20" />
+    <Property Name="Department" Type="nvarchar" MaxLength="20" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" />
+    <Property Name="Type" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" />
+    <Property Name="CreatedDate" Type="datetime" />
+    <Property Name="quantity" Type="nvarchar" MaxLength="10" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LibraryBooks">
+    <Key>
+      <PropertyRef Name="BookId" />
+    </Key>
+    <Property Name="BookId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Type" Type="nvarchar" MaxLength="10" />
+    <Property Name="Category" Type="nvarchar" MaxLength="20" />
+    <Property Name="Barcode" Type="nvarchar" MaxLength="15" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="Author" Type="nvarchar" MaxLength="50" />
+    <Property Name="Publisher" Type="nvarchar" MaxLength="50" />
+    <Property Name="quantity" Type="nvarchar" MaxLength="20" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" />
+    <Property Name="StorageHint" Type="nvarchar" MaxLength="20" />
+    <Property Name="CoverPhoto" Type="nvarchar" MaxLength="255" />
+    <Property Name="ISBN10" Type="nvarchar" MaxLength="15" />
+    <Property Name="ISBN13" Type="nvarchar" MaxLength="15" />
+    <Property Name="AccessionNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="AccessionDate" Type="date" />
+    <Property Name="TotalPages" Type="int" />
+    <Property Name="YearOfPublication" Type="nvarchar" MaxLength="10" />
+    <Property Name="OnlineURL" Type="nvarchar" MaxLength="100" />
+    <Property Name="Remarks" Type="nvarchar" MaxLength="120" />
+    <Property Name="Issuable" Type="bit" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" />
+  </EntityType>
+  <EntityType Name="LibraryMaster">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="LibraryId" Type="nvarchar" MaxLength="50" />
+    <Property Name="roll_no" Type="nvarchar" MaxLength="50" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="Class" Type="nvarchar" MaxLength="10" />
+    <Property Name="Section" Type="nvarchar" MaxLength="5" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LoginLog">
+    <Key>
+      <PropertyRef Name="LogId" />
+    </Key>
+    <Property Name="LogId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserId" Type="nvarchar" MaxLength="50" />
+    <Property Name="Role" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="MobileNo" Type="nvarchar" MaxLength="12" Nullable="false" />
+    <Property Name="LoginTimestamp" Type="datetime" />
+    <Property Name="IsSuccess" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Logins">
+    <Key>
+      <PropertyRef Name="SNo" />
+    </Key>
+    <Property Name="SNo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserId" Type="int" />
+    <Property Name="Role" Type="nvarchar" MaxLength="50" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="DOB" Type="date" />
+    <Property Name="MobileNo" Type="nvarchar" MaxLength="12" />
+    <Property Name="Password" Type="nvarchar" MaxLength="10" />
+    <Property Name="Del" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="emailId" Type="nvarchar" MaxLength="50" />
+    <Property Name="Designation" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="MeetingDetails">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CommitteeType" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="MeetingDate" Type="datetime" Nullable="false" />
+    <Property Name="NumberOfMembers" Type="int" Nullable="false" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'schoolmanagement.dbo.MenuAssign' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="MenuAssign">
+    <Key>
+      <PropertyRef Name="UserId" />
+      <PropertyRef Name="assignedpage" />
+      <PropertyRef Name="createtime" />
+      <PropertyRef Name="isdeleted" />
+    </Key>
+    <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="assignedpage" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="createtime" Type="datetime" Nullable="false" />
+    <Property Name="isdeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="NewsEvents">
+    <Key>
+      <PropertyRef Name="EventId" />
+    </Key>
+    <Property Name="EventId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Type" Type="nvarchar" MaxLength="100" />
+    <Property Name="Title" Type="nvarchar" MaxLength="255" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="Document" Type="nvarchar" MaxLength="255" />
+    <Property Name="FromDate" Type="date" />
+    <Property Name="ToDate" Type="date" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Notices">
+    <Key>
+      <PropertyRef Name="NoticeId" />
+    </Key>
+    <Property Name="NoticeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="Category" Type="nvarchar" MaxLength="100" />
+    <Property Name="StartDate" Type="date" Nullable="false" />
+    <Property Name="EndDate" Type="date" Nullable="false" />
+    <Property Name="CreatedBy" Type="nvarchar" MaxLength="100" />
+    <Property Name="ModifiedBy" Type="nvarchar" MaxLength="100" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Status" Type="nvarchar" MaxLength="50" />
+    <Property Name="Visible" Type="bit" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="OfflineFeeCollections">
+    <Key>
+      <PropertyRef Name="offlineid" />
+    </Key>
+    <Property Name="offlineid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="payhead" Type="nvarchar" MaxLength="50" />
+    <Property Name="paytype" Type="nvarchar" MaxLength="50" />
+    <Property Name="payamount" Type="nvarchar" MaxLength="50" />
+    <Property Name="transactionid" Type="nvarchar" MaxLength="50" />
+    <Property Name="paydate" Type="date" />
+    <Property Name="collection" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="OpenTchrAttendances">
+    <Key>
+      <PropertyRef Name="aid" />
+    </Key>
+    <Property Name="aid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="attendancedate" Type="nvarchar" MaxLength="50" />
+    <Property Name="isopen" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="OptionalSubject">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SubjectName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="OthrStfdetails">
+    <Key>
+      <PropertyRef Name="StaffId" />
+    </Key>
+    <Property Name="StaffId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="father_name" Type="nvarchar" MaxLength="255" />
+    <Property Name="mobileno" Type="nvarchar" MaxLength="15" />
+    <Property Name="dob" Type="date" />
+    <Property Name="designation" Type="nvarchar" MaxLength="50" />
+    <Property Name="appoint_date" Type="date" />
+    <Property Name="gender" Type="nvarchar" MaxLength="10" />
+    <Property Name="email" Type="nvarchar" MaxLength="50" />
+    <Property Name="dept_name" Type="nvarchar" MaxLength="255" />
+    <Property Name="qualification" Type="nvarchar" MaxLength="255" />
+    <Property Name="experience" Type="nvarchar" MaxLength="255" />
+    <Property Name="epfnum" Type="nvarchar" MaxLength="50" />
+    <Property Name="staff_type" Type="nvarchar" MaxLength="50" />
+    <Property Name="photo_path" Type="nvarchar(max)" />
+    <Property Name="sign_path" Type="nvarchar" MaxLength="255" />
+    <Property Name="visitor" Type="nvarchar" MaxLength="50" />
+    <Property Name="del" Type="bit" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="address" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="district" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="pincode" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="city" Type="nvarchar" MaxLength="50" />
+    <Property Name="country" Type="nvarchar" MaxLength="50" />
+    <Property Name="state" Type="nvarchar" MaxLength="30" />
+    <Property Name="aadhar" Type="nvarchar" MaxLength="15" />
+    <Property Name="PAN" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="PageMenu">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="display_name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Url" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Role" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="createtime" Type="datetime" Nullable="false" />
+    <Property Name="modifiedtime" Type="datetime" />
+    <Property Name="isdeleted" Type="bit" Nullable="false" />
+    <Property Name="ParentId" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsAdminMenu" Type="bit" />
+  </EntityType>
+  <EntityType Name="ParentsStatus">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StatusName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PayHeads">
+    <Key>
+      <PropertyRef Name="paymentid" />
+    </Key>
+    <Property Name="paymentid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="paytype" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PeriodTimeSetting">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Period" Type="int" />
+    <Property Name="Time" Type="varchar" MaxLength="50" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Principals">
+    <Key>
+      <PropertyRef Name="principalid" />
+    </Key>
+    <Property Name="principalid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="authname" Type="nvarchar" MaxLength="50" />
+    <Property Name="iddeleted" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Profession">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ProfessionName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="createdate" Type="datetime" Nullable="false" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ProspectusRegistrationSettings">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SchoolID" Type="int" Nullable="false" />
+    <Property Name="RegistrationNoType" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="RecNoStart" Type="int" Nullable="false" />
+    <Property Name="Prefix" Type="nvarchar" MaxLength="50" />
+    <Property Name="StartFrom" Type="int" Nullable="false" />
+    <Property Name="LeadZero" Type="int" Nullable="false" />
+    <Property Name="Suffix" Type="nvarchar" MaxLength="50" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Reasons">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ReasonName" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Religion">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ReligionName" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="createdate" Type="datetime" Nullable="false" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Remark">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RemarkName" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Rolls">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RollId" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="UserRoll" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="plevel" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Section">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SectionName" Type="nvarchar" MaxLength="25" Nullable="false" />
+    <Property Name="OrderNumber" Type="int" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SMSPages">
+    <Key>
+      <PropertyRef Name="PageId" />
+    </Key>
+    <Property Name="PageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PageName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="PageUser" Type="nvarchar" MaxLength="50" />
+    <Property Name="ActionName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="ControllerName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'schoolmanagement.dbo.StateAndDistricts' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="StateAndDistricts">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="sno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="statecode" Type="nvarchar" MaxLength="3" />
+    <Property Name="statename" Type="nvarchar" MaxLength="50" />
+    <Property Name="distcode" Type="nvarchar" MaxLength="3" />
+    <Property Name="distname" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="StateDist">
+    <Key>
+      <PropertyRef Name="SNo" />
+    </Key>
+    <Property Name="SNo" Type="int" Nullable="false" />
+    <Property Name="StateCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+    <Property Name="StateName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="DistCode" Type="nvarchar" MaxLength="3" Nullable="false" />
+    <Property Name="DistName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StationaryDetails">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StationaryName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PostAccountID" Type="int" />
+    <Property Name="SchoolID" Type="int" Nullable="false" />
+    <Property Name="SessionID" Type="nvarchar" MaxLength="6" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StockMasterSetting">
+    <Key>
+      <PropertyRef Name="StockMasterId" />
+    </Key>
+    <Property Name="StockMasterId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HideOption" Type="bit" Nullable="false" />
+    <Property Name="VATTotal" Type="bit" Nullable="false" />
+    <Property Name="ShowRemark" Type="bit" Nullable="false" />
+    <Property Name="SendItemSortage" Type="bit" Nullable="false" />
+    <Property Name="SendApprochingSortage" Type="bit" Nullable="false" />
+    <Property Name="SendMaxLimit" Type="bit" Nullable="false" />
+    <Property Name="EnableIssue" Type="bit" Nullable="false" />
+    <Property Name="EnableBillReport" Type="bit" Nullable="false" />
+    <Property Name="MobileNo" Type="nvarchar" MaxLength="12" />
+    <Property Name="NotificationTime" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StockNotification">
+    <Key>
+      <PropertyRef Name="NotificationId" />
+    </Key>
+    <Property Name="NotificationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NotificationType" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="FReminder" Type="nvarchar" MaxLength="50" />
+    <Property Name="SReminder" Type="nvarchar" MaxLength="50" />
+    <Property Name="TReminder" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StuAdmission">
+    <Key>
+      <PropertyRef Name="roll_no" />
+      <PropertyRef Name="Name" />
+      <PropertyRef Name="mobileno" />
+    </Key>
+    <Property Name="sno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="roll_no" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="mobileno" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="ClassRollNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="DOB" Type="date" />
+    <Property Name="age" Type="int" StoreGeneratedPattern="Computed" />
+    <Property Name="section" Type="nvarchar" MaxLength="10" />
+    <Property Name="Class" Type="nvarchar" MaxLength="10" />
+    <Property Name="father_name" Type="nvarchar" MaxLength="50" />
+    <Property Name="mother_name" Type="nvarchar" MaxLength="50" />
+    <Property Name="Gender" Type="nvarchar" MaxLength="10" />
+    <Property Name="Category" Type="nvarchar" MaxLength="15" />
+    <Property Name="PhoneNo" Type="nvarchar" MaxLength="15" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" />
+    <Property Name="AadharNo" Type="nvarchar" MaxLength="15" />
+    <Property Name="StudentPhoto" Type="nvarchar(max)" />
+    <Property Name="height" Type="decimal" Precision="5" Scale="2" />
+    <Property Name="weight" Type="decimal" Precision="5" Scale="2" />
+    <Property Name="BMI" Type="nvarchar" MaxLength="50" />
+    <Property Name="blood_group" Type="nvarchar" MaxLength="10" />
+    <Property Name="father_occupation" Type="nvarchar" MaxLength="50" />
+    <Property Name="mother_occupation" Type="nvarchar" MaxLength="50" />
+    <Property Name="admission_date" Type="date" />
+    <Property Name="caste" Type="nvarchar" MaxLength="20" />
+    <Property Name="Religion" Type="nvarchar" MaxLength="20" />
+    <Property Name="Nationality" Type="nvarchar" MaxLength="20" />
+    <Property Name="Domicile" Type="nvarchar" MaxLength="20" />
+    <Property Name="CAdd" Type="nvarchar" MaxLength="100" />
+    <Property Name="CDist" Type="nvarchar" MaxLength="50" />
+    <Property Name="CState" Type="nvarchar" MaxLength="50" />
+    <Property Name="CCity" Type="nvarchar" MaxLength="20" />
+    <Property Name="CPin" Type="nvarchar" MaxLength="10" />
+    <Property Name="PAdd" Type="nvarchar" MaxLength="100" />
+    <Property Name="PDist" Type="nvarchar" MaxLength="20" />
+    <Property Name="PState" Type="nvarchar" MaxLength="15" />
+    <Property Name="PCity" Type="nvarchar" MaxLength="15" />
+    <Property Name="PPin" Type="nvarchar" MaxLength="10" />
+    <Property Name="HRollNo" Type="nvarchar" MaxLength="20" />
+    <Property Name="HObtMarks" Type="nvarchar" MaxLength="20" />
+    <Property Name="HBoard" Type="nvarchar" MaxLength="50" />
+    <Property Name="HPassYear" Type="nvarchar" MaxLength="10" />
+    <Property Name="HPrcnt" Type="nvarchar" MaxLength="10" />
+    <Property Name="HschlName" Type="nvarchar" MaxLength="100" />
+    <Property Name="session" Type="nvarchar" MaxLength="20" />
+    <Property Name="LibraryId" Type="nvarchar" MaxLength="50" />
+    <Property Name="IsActiveStatus" Type="bit" Nullable="false" />
+    <Property Name="CreateTime" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" />
+  </EntityType>
+  <EntityType Name="StuAssignment">
+    <Key>
+      <PropertyRef Name="StuAssignmentId" />
+    </Key>
+    <Property Name="StuAssignmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AssignmentId" Type="int" />
+    <Property Name="Roll_no" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Class" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="Section" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Session" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="TeacherId" Type="int" Nullable="false" />
+    <Property Name="SubjectId" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Doc1" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Doc2" Type="nvarchar(max)" />
+    <Property Name="Doc3" Type="nvarchar(max)" />
+    <Property Name="UploadDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StuAttendance">
+    <Key>
+      <PropertyRef Name="SNo" />
+    </Key>
+    <Property Name="SNo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="RollNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" />
+    <Property Name="Section" Type="nvarchar" MaxLength="10" />
+    <Property Name="Day" Type="nvarchar" MaxLength="50" />
+    <Property Name="Month" Type="nvarchar" MaxLength="50" />
+    <Property Name="Year" Type="nvarchar" MaxLength="50" />
+    <Property Name="Atndncecount" Type="int" Nullable="false" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" />
+    <Property Name="Session" Type="nvarchar" MaxLength="20" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StudentClassification">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClassificationName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Createdate" Type="datetime" Nullable="false" />
+    <Property Name="Moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StudentEnquiries">
+    <Key>
+      <PropertyRef Name="EnquiryID" />
+    </Key>
+    <Property Name="EnquiryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="50" />
+    <Property Name="ClassInterested" Type="nvarchar" MaxLength="50" />
+    <Property Name="Message" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Deleted" Type="bit" />
+    <Property Name="Session" Type="nvarchar" MaxLength="20" />
+    <Property Name="AdmissionTaken" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StudentFeeMapping">
+    <Key>
+      <PropertyRef Name="MappingId" />
+    </Key>
+    <Property Name="MappingId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RollNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="FeeHeadId" Type="int" Nullable="false" />
+    <Property Name="InstallmentId" Type="int" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="IsDeleted" Type="bit" />
+    <Property Name="CreateDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="StudentMarks">
+    <Key>
+      <PropertyRef Name="MarksId" />
+    </Key>
+    <Property Name="MarksId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TeacherId" Type="int" />
+    <Property Name="RollNumber" Type="nvarchar" MaxLength="50" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="Class" Type="nvarchar" MaxLength="10" />
+    <Property Name="Section" Type="nvarchar" MaxLength="1" />
+    <Property Name="ExamType" Type="nvarchar" MaxLength="50" />
+    <Property Name="SubjectID" Type="int" />
+    <Property Name="MarksObtained" Type="nvarchar" MaxLength="50" />
+    <Property Name="MaximumMarks" Type="int" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StuDocuments">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RollNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="AdmissionID" Type="int" />
+    <Property Name="Photo" Type="nvarchar(max)" />
+    <Property Name="Signature" Type="nvarchar(max)" />
+    <Property Name="GuardianPhoto" Type="nvarchar(max)" />
+    <Property Name="Marksheet" Type="nvarchar(max)" />
+    <Property Name="BirthCertificate" Type="nvarchar(max)" />
+    <Property Name="Domicile" Type="nvarchar(max)" />
+    <Property Name="TransferCertificate" Type="nvarchar(max)" />
+    <Property Name="extraCurricular" Type="nvarchar(max)" />
+    <Property Name="CreateDate" Type="datetime" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StuLeave">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StudentId" Type="int" Nullable="false" />
+    <Property Name="StudentName" Type="nvarchar" MaxLength="25" Nullable="false" />
+    <Property Name="MobileNo" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Section" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="RollNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="LeaveType" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="StartDate" Type="date" Nullable="false" />
+    <Property Name="EndDate" Type="date" Nullable="false" />
+    <Property Name="Days" Type="int" Nullable="false" />
+    <Property Name="Reason" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="DocPath" Type="nvarchar" MaxLength="50" />
+    <Property Name="HasAttachment" Type="bit" />
+    <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="RequestDate" Type="datetime" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SubCaste">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CasteID" Type="int" Nullable="false" />
+    <Property Name="SubCasteName" Type="nvarchar" MaxLength="25" Nullable="false" />
+    <Property Name="createdate" Type="datetime" Nullable="false" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="subjectmaster">
+    <Key>
+      <PropertyRef Name="SubjectID" />
+    </Key>
+    <Property Name="SubjectID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="subjectname" Type="nvarchar" MaxLength="30" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" />
+    <Property Name="createtime" Type="datetime" />
+    <Property Name="ptype" Type="nvarchar" MaxLength="30" />
+    <Property Name="del" Type="bit" Nullable="false" />
+    <Property Name="session" Type="nvarchar" MaxLength="10" />
+    <Property Name="SubjectCode" Type="nvarchar" MaxLength="50" />
+    <Property Name="Abbreviation" Type="nvarchar" MaxLength="50" />
+    <Property Name="ModDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Syllabus">
+    <Key>
+      <PropertyRef Name="SyllabusID" />
+    </Key>
+    <Property Name="SyllabusID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SubjectID" Type="int" />
+    <Property Name="Class" Type="nvarchar" MaxLength="50" />
+    <Property Name="BookName" Type="nvarchar" MaxLength="50" />
+    <Property Name="AuthorName" Type="nvarchar" MaxLength="50" />
+    <Property Name="AcademicYear" Type="nvarchar" MaxLength="10" />
+    <Property Name="StartDate" Type="date" />
+    <Property Name="EndDate" Type="date" />
+    <Property Name="UploadedFile" Type="nvarchar(max)" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_aboutschool_Messages">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="title" Type="nvarchar" MaxLength="150" />
+    <Property Name="description" Type="nvarchar(max)" />
+    <Property Name="image_path" Type="nvarchar" MaxLength="150" />
+    <Property Name="status" Type="bit" Nullable="false" />
+    <Property Name="createdAT" Type="datetime" Nullable="false" />
+    <Property Name="del" Type="bit" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="user_type" Type="nvarchar" MaxLength="50" />
+    <Property Name="message" Type="nvarchar" MaxLength="55" />
+  </EntityType>
+  <EntityType Name="tbl_academic_calendar">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="year" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="path" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="status" Type="int" />
+    <Property Name="createdAT" Type="datetime" />
+    <Property Name="ModAt" Type="datetime" />
+    <Property Name="del" Type="bit" />
+  </EntityType>
+  <EntityType Name="tbl_academic_docs">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="detail" Type="nvarchar" MaxLength="50" />
+    <Property Name="file_path" Type="nvarchar" MaxLength="150" />
+    <Property Name="status" Type="bit" />
+    <Property Name="createdAT" Type="datetime" />
+    <Property Name="del" Type="bit" />
+  </EntityType>
+  <EntityType Name="tbl_Appointment">
+    <Key>
+      <PropertyRef Name="AppointmentID" />
+    </Key>
+    <Property Name="AppointmentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Email" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Phone" Type="varchar" MaxLength="15" Nullable="false" />
+    <Property Name="Message" Type="nvarchar(max)" />
+    <Property Name="Session" Type="nvarchar" MaxLength="20" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Deleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_curriculum">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="title" Type="nvarchar" MaxLength="150" />
+    <Property Name="description" Type="nvarchar" MaxLength="300" />
+    <Property Name="keywords" Type="nvarchar" MaxLength="250" />
+    <Property Name="status" Type="bit" />
+    <Property Name="createdAT" Type="datetime" />
+    <Property Name="del" Type="bit" />
+  </EntityType>
+  <EntityType Name="tbl_faculty">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="qualification" Type="nvarchar" MaxLength="250" />
+    <Property Name="dob" Type="nvarchar" MaxLength="50" />
+    <Property Name="sequence" Type="nvarchar" MaxLength="10" />
+    <Property Name="status" Type="bit" />
+    <Property Name="createdAT" Type="datetime" />
+    <Property Name="del" Type="bit" />
+    <Property Name="department" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="tbl_faculty_group_photo">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="path" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="createdAT" Type="datetime" />
+    <Property Name="ModAt" Type="datetime" />
+    <Property Name="del" Type="bit" />
+  </EntityType>
+  <EntityType Name="tbl_faculty_vacancy">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Contact" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Cv_Path" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Message" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Is_Faculty" Type="bit" />
+    <Property Name="Is_Administration" Type="bit" />
+    <Property Name="Created_Date" Type="datetime" />
+    <Property Name="Modified_Date" Type="datetime" />
+    <Property Name="Is_Deleted" Type="bit" />
+  </EntityType>
+  <EntityType Name="tbl_fee_structure">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="year" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="path" Type="nvarchar" MaxLength="255" />
+    <Property Name="status" Type="int" Nullable="false" />
+    <Property Name="createdAT" Type="datetime" Nullable="false" />
+    <Property Name="ModAt" Type="datetime" />
+    <Property Name="del" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_gallery">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="type" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="title" Type="nvarchar" MaxLength="150" />
+    <Property Name="category" Type="nvarchar" MaxLength="300" />
+    <Property Name="path" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="status" Type="bit" Nullable="false" />
+    <Property Name="createdAT" Type="datetime" Nullable="false" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_infra">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="title" Type="nvarchar" MaxLength="150" />
+    <Property Name="description" Type="nvarchar" MaxLength="300" />
+    <Property Name="image_path" Type="nvarchar" MaxLength="150" />
+    <Property Name="sequence" Type="nvarchar" MaxLength="10" />
+    <Property Name="status" Type="bit" />
+    <Property Name="createdAT" Type="datetime" />
+    <Property Name="del" Type="bit" />
+  </EntityType>
+  <EntityType Name="tbl_infra_category">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="title" Type="nvarchar" MaxLength="150" />
+    <Property Name="description" Type="nvarchar" MaxLength="300" />
+    <Property Name="keywords" Type="nvarchar" MaxLength="250" />
+    <Property Name="status" Type="bit" />
+    <Property Name="createdAT" Type="datetime" />
+    <Property Name="del" Type="bit" />
+  </EntityType>
+  <EntityType Name="tbl_press_release">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="type" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="title" Type="nvarchar" MaxLength="150" />
+    <Property Name="category" Type="nvarchar" MaxLength="300" />
+    <Property Name="path" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="status" Type="bit" Nullable="false" />
+    <Property Name="createdAT" Type="datetime" Nullable="false" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_slider">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="title" Type="nvarchar" MaxLength="80" />
+    <Property Name="description" Type="nvarchar" MaxLength="200" />
+    <Property Name="image_path" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="status" Type="bit" Nullable="false" />
+    <Property Name="createdAT" Type="datetime" Nullable="false" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_stuBday">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="dob" Type="nvarchar" MaxLength="50" />
+    <Property Name="batch" Type="nvarchar" MaxLength="12" />
+    <Property Name="image_path" Type="nvarchar" MaxLength="150" />
+    <Property Name="status" Type="bit" Nullable="false" />
+    <Property Name="createdAT" Type="datetime" Nullable="false" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'schoolmanagement.dbo.tbl_student' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="tbl_student">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="admission_no" Type="nvarchar" MaxLength="255" />
+    <Property Name="roll_no" Type="float" />
+    <Property Name="first_name" Type="nvarchar" MaxLength="255" />
+    <Property Name="last_name" Type="nvarchar" MaxLength="255" />
+    <Property Name="gender" Type="nvarchar" MaxLength="255" />
+    <Property Name="date_of_birth" Type="datetime" />
+    <Property Name="category" Type="float" />
+    <Property Name="religion" Type="nvarchar" MaxLength="255" />
+    <Property Name="caste" Type="nvarchar" MaxLength="255" />
+    <Property Name="mobile_no" Type="nvarchar" MaxLength="255" />
+    <Property Name="email" Type="nvarchar" MaxLength="255" />
+    <Property Name="admission_date" Type="datetime" />
+    <Property Name="blood_group" Type="nvarchar" MaxLength="255" />
+    <Property Name="student_house" Type="float" />
+    <Property Name="height" Type="nvarchar" MaxLength="255" />
+    <Property Name="weight" Type="nvarchar" MaxLength="255" />
+    <Property Name="measurement_date" Type="nvarchar" MaxLength="255" />
+    <Property Name="father_name" Type="nvarchar" MaxLength="255" />
+    <Property Name="father_phone" Type="nvarchar" MaxLength="255" />
+    <Property Name="father_occupation" Type="nvarchar" MaxLength="255" />
+    <Property Name="mother_name" Type="nvarchar" MaxLength="255" />
+    <Property Name="mother_phone" Type="nvarchar" MaxLength="255" />
+    <Property Name="mother_occupation" Type="nvarchar" MaxLength="255" />
+    <Property Name="guardian_is" Type="nvarchar" MaxLength="255" />
+    <Property Name="guardian_name" Type="nvarchar" MaxLength="255" />
+    <Property Name="guardian_relation" Type="nvarchar" MaxLength="255" />
+    <Property Name="guardian_email" Type="nvarchar" MaxLength="255" />
+    <Property Name="guardian_phone" Type="nvarchar" MaxLength="255" />
+    <Property Name="guardian_occupation" Type="float" />
+    <Property Name="guardian_address" Type="nvarchar" MaxLength="255" />
+    <Property Name="current_address" Type="nvarchar" MaxLength="255" />
+    <Property Name="permanent_address" Type="nvarchar" MaxLength="255" />
+    <Property Name="bank_account_no" Type="nvarchar" MaxLength="255" />
+    <Property Name="bank_name" Type="nvarchar" MaxLength="255" />
+    <Property Name="ifsc_code" Type="nvarchar" MaxLength="255" />
+    <Property Name="national_identification_no" Type="nvarchar" MaxLength="255" />
+    <Property Name="local_identification_no" Type="nvarchar" MaxLength="255" />
+    <Property Name="rte" Type="nvarchar" MaxLength="255" />
+    <Property Name="previous_school" Type="nvarchar" MaxLength="255" />
+    <Property Name="note" Type="nvarchar" MaxLength="255" />
+    <Property Name="sno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_testimonial">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="rating" Type="nvarchar" MaxLength="2" />
+    <Property Name="comment" Type="nvarchar" MaxLength="550" />
+    <Property Name="image_path" Type="nvarchar" MaxLength="150" />
+    <Property Name="status" Type="bit" />
+    <Property Name="createdAT" Type="datetime" />
+    <Property Name="del" Type="bit" />
+  </EntityType>
+  <EntityType Name="tbl_toppers">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="marks" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="batch" Type="nvarchar" MaxLength="15" Nullable="false" />
+    <Property Name="image_path" Type="nvarchar" MaxLength="150" />
+    <Property Name="status" Type="bit" Nullable="false" />
+    <Property Name="createdAT" Type="datetime" Nullable="false" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_userGiven_reviews">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="web_address" Type="nvarchar" MaxLength="50" />
+    <Property Name="Profession" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="rating" Type="int" Nullable="false" />
+    <Property Name="how_know_us" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="comment" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="suggestions" Type="nvarchar" MaxLength="100" />
+    <Property Name="create_date" Type="datetime" Nullable="false" />
+    <Property Name="mod_date" Type="datetime" />
+    <Property Name="is_deleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TCCastes">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CasteName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+    <Property Name="ModifiedDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TchngStfDetails">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="type" Type="nvarchar" MaxLength="50" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" />
+    <Property Name="father_name" Type="nvarchar" MaxLength="50" />
+    <Property Name="dob" Type="date" />
+    <Property Name="gender" Type="nvarchar" MaxLength="10" />
+    <Property Name="mobileno" Type="nvarchar" MaxLength="12" />
+    <Property Name="email" Type="nvarchar" MaxLength="50" />
+    <Property Name="dateofappoint" Type="date" />
+    <Property Name="CanSubstitute" Type="bit" />
+    <Property Name="qualification" Type="nvarchar" MaxLength="255" />
+    <Property Name="teach_exprnc" Type="nvarchar" MaxLength="50" />
+    <Property Name="subj_alott" Type="nvarchar" MaxLength="50" />
+    <Property Name="address" Type="nvarchar(max)" />
+    <Property Name="pan" Type="nvarchar" MaxLength="15" />
+    <Property Name="aadhar" Type="nvarchar" MaxLength="20" />
+    <Property Name="category" Type="nvarchar" MaxLength="10" />
+    <Property Name="city" Type="nvarchar" MaxLength="50" />
+    <Property Name="state" Type="nvarchar" MaxLength="50" />
+    <Property Name="pincode" Type="nvarchar" MaxLength="8" />
+    <Property Name="country" Type="nvarchar" MaxLength="50" />
+    <Property Name="photo_path" Type="nvarchar" MaxLength="255" />
+    <Property Name="sign_path" Type="nvarchar" MaxLength="255" />
+    <Property Name="confirmadmin" Type="bit" />
+    <Property Name="present_designation" Type="nvarchar" MaxLength="255" />
+    <Property Name="appoint_nature" Type="nvarchar" MaxLength="255" />
+    <Property Name="department" Type="nvarchar" MaxLength="255" />
+    <Property Name="teacher_code" Type="nvarchar" MaxLength="50" />
+    <Property Name="local_address" Type="nvarchar(max)" />
+    <Property Name="council_rgstrnmbr" Type="nvarchar" MaxLength="255" />
+    <Property Name="visitor_verification" Type="nvarchar" MaxLength="50" />
+    <Property Name="visit3" Type="nvarchar" MaxLength="50" />
+    <Property Name="visit4" Type="nvarchar" MaxLength="50" />
+    <Property Name="college_code" Type="nvarchar" MaxLength="50" />
+    <Property Name="Salary" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TchrAttendanceMasters">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="sno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="tid" Type="nvarchar" MaxLength="50" />
+    <Property Name="tname" Type="nvarchar" MaxLength="50" />
+    <Property Name="day" Type="nvarchar" MaxLength="50" />
+    <Property Name="month" Type="nvarchar" MaxLength="50" />
+    <Property Name="year" Type="nvarchar" MaxLength="50" />
+    <Property Name="total" Type="int" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TchrDocs">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="sno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="teacherid" Type="int" />
+    <Property Name="doctype" Type="nvarchar" MaxLength="50" />
+    <Property Name="docimg" Type="nvarchar(max)" />
+    <Property Name="createdate" Type="datetime" />
+    <Property Name="moddate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="TeacherAssignment">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="sno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Tid" Type="int" Nullable="false" />
+    <Property Name="T_name" Type="nvarchar" MaxLength="50" />
+    <Property Name="SubjectID" Type="int" />
+    <Property Name="Class" Type="nvarchar" MaxLength="10" />
+    <Property Name="section" Type="nvarchar" MaxLength="10" />
+    <Property Name="is_classteacher" Type="bit" Nullable="false" />
+    <Property Name="is_subjecttchr" Type="bit" Nullable="false" />
+    <Property Name="is_sbstitute" Type="bit" Nullable="false" />
+    <Property Name="assigned_date" Type="datetime" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="IsDelete" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TeacherAttendance">
+    <Key>
+      <PropertyRef Name="TAttId" />
+    </Key>
+    <Property Name="TAttId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="TeacherID" Type="int" Nullable="false" />
+    <Property Name="Day" Type="int" Nullable="false" />
+    <Property Name="Month" Type="int" Nullable="false" />
+    <Property Name="Year" Type="int" Nullable="false" />
+    <Property Name="Status" Type="char" MaxLength="1" />
+    <Property Name="Session" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TimeTable">
+    <Key>
+      <PropertyRef Name="TimeTableId" />
+    </Key>
+    <Property Name="TimeTableId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClassId" Type="nvarchar" MaxLength="50" />
+    <Property Name="Section" Type="nvarchar" MaxLength="10" />
+    <Property Name="SubjectId" Type="nvarchar" MaxLength="50" />
+    <Property Name="TeacherId" Type="nvarchar" MaxLength="50" />
+    <Property Name="Day" Type="nvarchar" MaxLength="15" />
+    <Property Name="Period" Type="int" />
+    <Property Name="StartTime" Type="datetime" />
+    <Property Name="EndTime" Type="datetime" />
+    <Property Name="Session" Type="nvarchar" MaxLength="10" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="IsDelete" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Transport">
+    <Key>
+      <PropertyRef Name="TransportId" />
+    </Key>
+    <Property Name="TransportId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Route" Type="nvarchar" MaxLength="255" />
+    <Property Name="VehicleNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="Driver" Type="nvarchar" MaxLength="100" />
+    <Property Name="LicenseNo" Type="nvarchar" MaxLength="50" />
+    <Property Name="ContactNo" Type="nvarchar" MaxLength="12" />
+    <Property Name="DriverAddress" Type="nvarchar" MaxLength="255" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TravelAgency">
+    <Key>
+      <PropertyRef Name="TravelAgencyId" />
+    </Key>
+    <Property Name="TravelAgencyId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="ContactNo" Type="nvarchar" MaxLength="12" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="UIDSetting">
+    <Key>
+      <PropertyRef Name="UIDId" />
+    </Key>
+    <Property Name="UIDId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Automatic" Type="bit" Nullable="false" />
+    <Property Name="Manual" Type="bit" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="UserMenuAssignment">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserId" Type="nvarchar" MaxLength="50" />
+    <Property Name="RollId" Type="nvarchar" MaxLength="50" />
+    <Property Name="PageMenuIds" Type="nvarchar(max)" />
+    <Property Name="AssignedOn" Type="datetime" />
+    <Property Name="Name" Type="nvarchar" MaxLength="100" />
+    <Property Name="PageMenuId" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="UserNotifications">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="Role" Type="nvarchar" MaxLength="10" />
+    <Property Name="NoticeId" Type="int" Nullable="false" />
+    <Property Name="Seen" Type="bit" Nullable="false" />
+    <Property Name="SeenDate" Type="datetime" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="VehicleType">
+    <Key>
+      <PropertyRef Name="VehicleTypeId" />
+    </Key>
+    <Property Name="VehicleTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ModDate" Type="datetime" />
+    <Property Name="Del" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Wing">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="WingName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="createdate" Type="datetime" Nullable="false" />
+    <Property Name="moddate" Type="datetime" />
+    <Property Name="del" Type="bit" Nullable="false" />
+  </EntityType>
+  <Association Name="FK__FeeHeadCo__Conce__2E3BD7D3">
+    <End Role="FeeConcessions" Type="Self.FeeConcessions" Multiplicity="1" />
+    <End Role="FeeHeadConcessions" Type="Self.FeeHeadConcessions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeConcessions">
+        <PropertyRef Name="ConcessionId" />
+      </Principal>
+      <Dependent Role="FeeHeadConcessions">
+        <PropertyRef Name="ConcessionId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeHeadCo__FeeHe__0FB750B3">
+    <End Role="FeeHeads" Type="Self.FeeHeads" Multiplicity="1" />
+    <End Role="FeeHeadConcessions" Type="Self.FeeHeadConcessions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeHeads">
+        <PropertyRef Name="FeeHeadId" />
+      </Principal>
+      <Dependent Role="FeeHeadConcessions">
+        <PropertyRef Name="FeeHeadId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeMaster__BankI__10AB74EC">
+    <End Role="BankDetails" Type="Self.BankDetails" Multiplicity="0..1" />
+    <End Role="FeeMaster" Type="Self.FeeMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BankDetails">
+        <PropertyRef Name="BankId" />
+      </Principal>
+      <Dependent Role="FeeMaster">
+        <PropertyRef Name="BankId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeMaster__Class__119F9925">
+    <End Role="AddClasses" Type="Self.AddClasses" Multiplicity="1" />
+    <End Role="FeeMaster" Type="Self.FeeMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AddClasses">
+        <PropertyRef Name="ClassId" />
+      </Principal>
+      <Dependent Role="FeeMaster">
+        <PropertyRef Name="ClassId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeMaster__Insta__6F1576F7">
+    <End Role="FeeInstallments" Type="Self.FeeInstallments" Multiplicity="0..1" />
+    <End Role="FeeMaster" Type="Self.FeeMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeInstallments">
+        <PropertyRef Name="InstallmentId" />
+      </Principal>
+      <Dependent Role="FeeMaster">
+        <PropertyRef Name="InstallmentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <!--Errors Found During Generation:
+warning 6035: The relationship 'FK__FeeMaster__Roll___1387E197' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
+        <Association Name="FK__FeeMaster__Roll___1387E197" />-->
+  <Association Name="FK__FeeMaster__Secti__147C05D0">
+    <End Role="AddSections" Type="Self.AddSections" Multiplicity="1" />
+    <End Role="FeeMaster" Type="Self.FeeMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AddSections">
+        <PropertyRef Name="SectionId" />
+      </Principal>
+      <Dependent Role="FeeMaster">
+        <PropertyRef Name="SectionId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeTypeHe__FeeHe__15702A09">
+    <End Role="FeeHeads" Type="Self.FeeHeads" Multiplicity="1" />
+    <End Role="FeeTypeHeadMap" Type="Self.FeeTypeHeadMap" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeHeads">
+        <PropertyRef Name="FeeHeadId" />
+      </Principal>
+      <Dependent Role="FeeTypeHeadMap">
+        <PropertyRef Name="FeeHeadId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeTypeHe__FeeTy__16644E42">
+    <End Role="DefFeeType" Type="Self.DefFeeType" Multiplicity="1" />
+    <End Role="FeeTypeHeadMap" Type="Self.FeeTypeHeadMap" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DefFeeType">
+        <PropertyRef Name="FeeTypeId" />
+      </Principal>
+      <Dependent Role="FeeTypeHeadMap">
+        <PropertyRef Name="FeeTypeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SubCaste__CasteI__093F5D4E">
+    <End Role="Caste" Type="Self.Caste" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="SubCaste" Type="Self.SubCaste" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Caste">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SubCaste">
+        <PropertyRef Name="CasteID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AssignPages_AssignPages">
+    <End Role="SMSPages" Type="Self.SMSPages" Multiplicity="1" />
+    <End Role="AssignPages" Type="Self.AssignPages" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SMSPages">
+        <PropertyRef Name="PageId" />
+      </Principal>
+      <Dependent Role="AssignPages">
+        <PropertyRef Name="PageId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SMSPages_SMSPages1">
+    <End Role="SMSPages" Type="Self.SMSPages" Multiplicity="1" />
+    <End Role="SMSPages1" Type="Self.SMSPages" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="SMSPages">
+        <PropertyRef Name="PageId" />
+      </Principal>
+      <Dependent Role="SMSPages1">
+        <PropertyRef Name="PageId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_StudentFeeMapping_FeeHead">
+    <End Role="FeeHeads" Type="Self.FeeHeads" Multiplicity="1" />
+    <End Role="StudentFeeMapping" Type="Self.StudentFeeMapping" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeHeads">
+        <PropertyRef Name="FeeHeadId" />
+      </Principal>
+      <Dependent Role="StudentFeeMapping">
+        <PropertyRef Name="FeeHeadId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_StudentFeeMapping_Installment">
+    <End Role="FeeInstallments" Type="Self.FeeInstallments" Multiplicity="1" />
+    <End Role="StudentFeeMapping" Type="Self.StudentFeeMapping" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeInstallments">
+        <PropertyRef Name="InstallmentId" />
+      </Principal>
+      <Dependent Role="StudentFeeMapping">
+        <PropertyRef Name="InstallmentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <!--Errors Found During Generation:
+warning 6035: The relationship 'FK_StudentFeeMapping_RollNo' has columns that are not part of the key of the table on the primary side of the relationship. The relationship was excluded.
+        <Association Name="FK_StudentFeeMapping_RollNo" />-->
+  <EntityContainer Name="SchoolManagementModelStoreContainer">
+    <EntitySet Name="AcademicYear" EntityType="Self.AcademicYear" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AcademicYearSettings" EntityType="Self.AcademicYearSettings" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AddClasses" EntityType="Self.AddClasses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AddSections" EntityType="Self.AddSections" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AddTotalFees" EntityType="Self.AddTotalFees" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AddWing" EntityType="Self.AddWing" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Alert" EntityType="Self.Alert" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Allocations" EntityType="Self.Allocations" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AmountDesides" EntityType="Self.AmountDesides" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Assignments" EntityType="Self.Assignments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AssignPages" EntityType="Self.AssignPages" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BankDetails" EntityType="Self.BankDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BarcodeSetting" EntityType="Self.BarcodeSetting" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BookIssue" EntityType="Self.BookIssue" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Caste" EntityType="Self.Caste" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Circulars" EntityType="Self.Circulars" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Class" EntityType="Self.Class" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClassSectionRelation" EntityType="Self.ClassSectionRelation" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Club" EntityType="Self.Club" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Committee" EntityType="Self.Committee" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ConcessionFeeHeadMapping" EntityType="Self.ConcessionFeeHeadMapping" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefAllocationMaster" EntityType="Self.DefAllocationMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefBrandName" EntityType="Self.DefBrandName" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefCategory" EntityType="Self.DefCategory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefFeeType" EntityType="Self.DefFeeType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="defineCategory" EntityType="Self.defineCategory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefineResource" EntityType="Self.DefineResource" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefItem" EntityType="Self.DefItem" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefItemStatusMaster" EntityType="Self.DefItemStatusMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefStockCostCenter" EntityType="Self.DefStockCostCenter" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefStockSection" EntityType="Self.DefStockSection" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefStream" EntityType="Self.DefStream" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefUnit" EntityType="Self.DefUnit" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefVerificationMaster" EntityType="Self.DefVerificationMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DiscountFees" EntityType="Self.DiscountFees" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Enquiries" EntityType="Self.Enquiries" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="EnquiryFollowUps" EntityType="Self.EnquiryFollowUps" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ExamTypes" EntityType="Self.ExamTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FDefTrnsprtGrp" EntityType="Self.FDefTrnsprtGrp" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FDefTrnsprtMedium" EntityType="Self.FDefTrnsprtMedium" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FDefVehicleDetails" EntityType="Self.FDefVehicleDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FDefVehicleRoute" EntityType="Self.FDefVehicleRoute" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeAccounts" EntityType="Self.FeeAccounts" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeCollections" EntityType="Self.FeeCollections" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeConcessions" EntityType="Self.FeeConcessions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeConcessionType" EntityType="Self.FeeConcessionType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeEntries" EntityType="Self.FeeEntries" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeGroupAmountMappings" EntityType="Self.FeeGroupAmountMappings" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeGroupFeeHeadMappings" EntityType="Self.FeeGroupFeeHeadMappings" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeGroups" EntityType="Self.FeeGroups" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeHeadConcessions" EntityType="Self.FeeHeadConcessions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeHeads" EntityType="Self.FeeHeads" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeInstallments" EntityType="Self.FeeInstallments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeMaster" EntityType="Self.FeeMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeePostAccounts" EntityType="Self.FeePostAccounts" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeTypeHeadMap" EntityType="Self.FeeTypeHeadMap" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FeeTypes" EntityType="Self.FeeTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FinancialYear" EntityType="Self.FinancialYear" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="House" EntityType="Self.House" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Languages" EntityType="Self.Languages" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LeaveRequests" EntityType="Self.LeaveRequests" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Library" EntityType="Self.Library" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LibraryBooks" EntityType="Self.LibraryBooks" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LibraryMaster" EntityType="Self.LibraryMaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LoginLog" EntityType="Self.LoginLog" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Logins" EntityType="Self.Logins" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MeetingDetails" EntityType="Self.MeetingDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="NewsEvents" EntityType="Self.NewsEvents" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Notices" EntityType="Self.Notices" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OfflineFeeCollections" EntityType="Self.OfflineFeeCollections" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OpenTchrAttendances" EntityType="Self.OpenTchrAttendances" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OptionalSubject" EntityType="Self.OptionalSubject" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OthrStfdetails" EntityType="Self.OthrStfdetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PageMenu" EntityType="Self.PageMenu" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ParentsStatus" EntityType="Self.ParentsStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PayHeads" EntityType="Self.PayHeads" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PeriodTimeSetting" EntityType="Self.PeriodTimeSetting" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Principals" EntityType="Self.Principals" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Profession" EntityType="Self.Profession" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProspectusRegistrationSettings" EntityType="Self.ProspectusRegistrationSettings" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Reasons" EntityType="Self.Reasons" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Religion" EntityType="Self.Religion" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Remark" EntityType="Self.Remark" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Rolls" EntityType="Self.Rolls" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Section" EntityType="Self.Section" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SMSPages" EntityType="Self.SMSPages" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StateDist" EntityType="Self.StateDist" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StationaryDetails" EntityType="Self.StationaryDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StockMasterSetting" EntityType="Self.StockMasterSetting" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StockNotification" EntityType="Self.StockNotification" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StuAdmission" EntityType="Self.StuAdmission" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StuAssignment" EntityType="Self.StuAssignment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StuAttendance" EntityType="Self.StuAttendance" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StudentClassification" EntityType="Self.StudentClassification" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StudentEnquiries" EntityType="Self.StudentEnquiries" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StudentFeeMapping" EntityType="Self.StudentFeeMapping" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StudentMarks" EntityType="Self.StudentMarks" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StuDocuments" EntityType="Self.StuDocuments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StuLeave" EntityType="Self.StuLeave" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SubCaste" EntityType="Self.SubCaste" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="subjectmaster" EntityType="Self.subjectmaster" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Syllabus" EntityType="Self.Syllabus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_aboutschool_Messages" EntityType="Self.tbl_aboutschool_Messages" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_academic_calendar" EntityType="Self.tbl_academic_calendar" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_academic_docs" EntityType="Self.tbl_academic_docs" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_Appointment" EntityType="Self.tbl_Appointment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_curriculum" EntityType="Self.tbl_curriculum" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_faculty" EntityType="Self.tbl_faculty" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_faculty_group_photo" EntityType="Self.tbl_faculty_group_photo" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_faculty_vacancy" EntityType="Self.tbl_faculty_vacancy" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_fee_structure" EntityType="Self.tbl_fee_structure" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_gallery" EntityType="Self.tbl_gallery" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_infra" EntityType="Self.tbl_infra" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_infra_category" EntityType="Self.tbl_infra_category" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_press_release" EntityType="Self.tbl_press_release" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_slider" EntityType="Self.tbl_slider" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_stuBday" EntityType="Self.tbl_stuBday" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_testimonial" EntityType="Self.tbl_testimonial" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_toppers" EntityType="Self.tbl_toppers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="tbl_userGiven_reviews" EntityType="Self.tbl_userGiven_reviews" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TCCastes" EntityType="Self.TCCastes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TchngStfDetails" EntityType="Self.TchngStfDetails" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TchrAttendanceMasters" EntityType="Self.TchrAttendanceMasters" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TchrDocs" EntityType="Self.TchrDocs" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TeacherAssignment" EntityType="Self.TeacherAssignment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TeacherAttendance" EntityType="Self.TeacherAttendance" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TimeTable" EntityType="Self.TimeTable" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Transport" EntityType="Self.Transport" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TravelAgency" EntityType="Self.TravelAgency" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UIDSetting" EntityType="Self.UIDSetting" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UserMenuAssignment" EntityType="Self.UserMenuAssignment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UserNotifications" EntityType="Self.UserNotifications" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="VehicleType" EntityType="Self.VehicleType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Wing" EntityType="Self.Wing" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DefSubCategory" EntityType="Self.DefSubCategory" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [DefSubCategory].[SubCategoryId] AS [SubCategoryId], 
+    [DefSubCategory].[CategoryId] AS [CategoryId], 
+    [DefSubCategory].[SubCategory] AS [SubCategory], 
+    [DefSubCategory].[Description] AS [Description], 
+    [DefSubCategory].[CreateDate] AS [CreateDate], 
+    [DefSubCategory].[ModDate] AS [ModDate], 
+    [DefSubCategory].[Del] AS [Del]
+    FROM [dbo].[DefSubCategory] AS [DefSubCategory]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="MenuAssign" EntityType="Self.MenuAssign" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [MenuAssign].[UserId] AS [UserId], 
+    [MenuAssign].[assignedpage] AS [assignedpage], 
+    [MenuAssign].[createtime] AS [createtime], 
+    [MenuAssign].[isdeleted] AS [isdeleted]
+    FROM [dbo].[MenuAssign] AS [MenuAssign]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="StateAndDistricts" EntityType="Self.StateAndDistricts" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [StateAndDistricts].[sno] AS [sno], 
+    [StateAndDistricts].[statecode] AS [statecode], 
+    [StateAndDistricts].[statename] AS [statename], 
+    [StateAndDistricts].[distcode] AS [distcode], 
+    [StateAndDistricts].[distname] AS [distname]
+    FROM [dbo].[StateAndDistricts] AS [StateAndDistricts]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="tbl_student" EntityType="Self.tbl_student" store:Type="Tables" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [tbl_student].[admission_no] AS [admission_no], 
+    [tbl_student].[roll_no] AS [roll_no], 
+    [tbl_student].[first_name] AS [first_name], 
+    [tbl_student].[last_name] AS [last_name], 
+    [tbl_student].[gender] AS [gender], 
+    [tbl_student].[date_of_birth] AS [date_of_birth], 
+    [tbl_student].[category] AS [category], 
+    [tbl_student].[religion] AS [religion], 
+    [tbl_student].[caste] AS [caste], 
+    [tbl_student].[mobile_no] AS [mobile_no], 
+    [tbl_student].[email] AS [email], 
+    [tbl_student].[admission_date] AS [admission_date], 
+    [tbl_student].[blood_group] AS [blood_group], 
+    [tbl_student].[student_house] AS [student_house], 
+    [tbl_student].[height] AS [height], 
+    [tbl_student].[weight] AS [weight], 
+    [tbl_student].[measurement_date] AS [measurement_date], 
+    [tbl_student].[father_name] AS [father_name], 
+    [tbl_student].[father_phone] AS [father_phone], 
+    [tbl_student].[father_occupation] AS [father_occupation], 
+    [tbl_student].[mother_name] AS [mother_name], 
+    [tbl_student].[mother_phone] AS [mother_phone], 
+    [tbl_student].[mother_occupation] AS [mother_occupation], 
+    [tbl_student].[guardian_is] AS [guardian_is], 
+    [tbl_student].[guardian_name] AS [guardian_name], 
+    [tbl_student].[guardian_relation] AS [guardian_relation], 
+    [tbl_student].[guardian_email] AS [guardian_email], 
+    [tbl_student].[guardian_phone] AS [guardian_phone], 
+    [tbl_student].[guardian_occupation] AS [guardian_occupation], 
+    [tbl_student].[guardian_address] AS [guardian_address], 
+    [tbl_student].[current_address] AS [current_address], 
+    [tbl_student].[permanent_address] AS [permanent_address], 
+    [tbl_student].[bank_account_no] AS [bank_account_no], 
+    [tbl_student].[bank_name] AS [bank_name], 
+    [tbl_student].[ifsc_code] AS [ifsc_code], 
+    [tbl_student].[national_identification_no] AS [national_identification_no], 
+    [tbl_student].[local_identification_no] AS [local_identification_no], 
+    [tbl_student].[rte] AS [rte], 
+    [tbl_student].[previous_school] AS [previous_school], 
+    [tbl_student].[note] AS [note], 
+    [tbl_student].[sno] AS [sno]
+    FROM [dbo].[tbl_student] AS [tbl_student]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK__FeeHeadCo__Conce__2E3BD7D3" Association="Self.FK__FeeHeadCo__Conce__2E3BD7D3">
+      <End Role="FeeConcessions" EntitySet="FeeConcessions" />
+      <End Role="FeeHeadConcessions" EntitySet="FeeHeadConcessions" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeHeadCo__FeeHe__0FB750B3" Association="Self.FK__FeeHeadCo__FeeHe__0FB750B3">
+      <End Role="FeeHeads" EntitySet="FeeHeads" />
+      <End Role="FeeHeadConcessions" EntitySet="FeeHeadConcessions" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeMaster__BankI__10AB74EC" Association="Self.FK__FeeMaster__BankI__10AB74EC">
+      <End Role="BankDetails" EntitySet="BankDetails" />
+      <End Role="FeeMaster" EntitySet="FeeMaster" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeMaster__Class__119F9925" Association="Self.FK__FeeMaster__Class__119F9925">
+      <End Role="AddClasses" EntitySet="AddClasses" />
+      <End Role="FeeMaster" EntitySet="FeeMaster" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeMaster__Insta__6F1576F7" Association="Self.FK__FeeMaster__Insta__6F1576F7">
+      <End Role="FeeInstallments" EntitySet="FeeInstallments" />
+      <End Role="FeeMaster" EntitySet="FeeMaster" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeMaster__Secti__147C05D0" Association="Self.FK__FeeMaster__Secti__147C05D0">
+      <End Role="AddSections" EntitySet="AddSections" />
+      <End Role="FeeMaster" EntitySet="FeeMaster" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeTypeHe__FeeHe__15702A09" Association="Self.FK__FeeTypeHe__FeeHe__15702A09">
+      <End Role="FeeHeads" EntitySet="FeeHeads" />
+      <End Role="FeeTypeHeadMap" EntitySet="FeeTypeHeadMap" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeTypeHe__FeeTy__16644E42" Association="Self.FK__FeeTypeHe__FeeTy__16644E42">
+      <End Role="DefFeeType" EntitySet="DefFeeType" />
+      <End Role="FeeTypeHeadMap" EntitySet="FeeTypeHeadMap" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SubCaste__CasteI__093F5D4E" Association="Self.FK__SubCaste__CasteI__093F5D4E">
+      <End Role="Caste" EntitySet="Caste" />
+      <End Role="SubCaste" EntitySet="SubCaste" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AssignPages_AssignPages" Association="Self.FK_AssignPages_AssignPages">
+      <End Role="SMSPages" EntitySet="SMSPages" />
+      <End Role="AssignPages" EntitySet="AssignPages" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SMSPages_SMSPages1" Association="Self.FK_SMSPages_SMSPages1">
+      <End Role="SMSPages" EntitySet="SMSPages" />
+      <End Role="SMSPages1" EntitySet="SMSPages" />
+    </AssociationSet>
+    <AssociationSet Name="FK_StudentFeeMapping_FeeHead" Association="Self.FK_StudentFeeMapping_FeeHead">
+      <End Role="FeeHeads" EntitySet="FeeHeads" />
+      <End Role="StudentFeeMapping" EntitySet="StudentFeeMapping" />
+    </AssociationSet>
+    <AssociationSet Name="FK_StudentFeeMapping_Installment" Association="Self.FK_StudentFeeMapping_Installment">
+      <End Role="FeeInstallments" EntitySet="FeeInstallments" />
+      <End Role="StudentFeeMapping" EntitySet="StudentFeeMapping" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

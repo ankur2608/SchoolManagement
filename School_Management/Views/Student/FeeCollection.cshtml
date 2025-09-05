@@ -1,0 +1,122 @@
+﻿@model School_Management.Models.FeeCollection
+
+@{
+    ViewBag.Title = "FeeCollection";
+    Layout = "~/Views/Shared/StudentDashboard.cshtml";
+}
+
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+
+<h2 style="text-align: center; font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-weight:bolder; padding-bottom:20px;">Fee Collection</h2>
+
+@for (int i = 1; i <= 12; i++)
+{
+    string monthName = new DateTime(DateTime.Now.Year, i, 1).ToString("MMMM");
+    bool isPaid = ViewBag.PaymentStatuses[monthName];
+    decimal remainingFee = ViewBag.RemainingFees[monthName];
+    bool isCurrentMonth = i == DateTime.Now.Month;
+    bool isFutureMonth = i > DateTime.Now.Month;
+
+    if (!isFutureMonth)
+    {
+        <div class="card card-primary">
+            <div class="card-header d-flex justify-content-between pro-bg-primary" style="cursor: pointer;" data-toggle="collapse" data-target="#collapse-@i" aria-expanded="@(isCurrentMonth ? "true" : "false")">
+                <h3 class="card-title">
+                    @monthName
+                    @if (!isPaid && remainingFee > 0 && !isCurrentMonth)
+                    {
+                        <span class="badge badge-danger ml-2">Please clear your due: @remainingFee.ToString("C")</span>
+                    }
+                </h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="collapse-@i" class="collapse @(isCurrentMonth ? "show" : "")">
+                <div class="card-body">
+                    @if (ViewBag.TransportFee > 0)
+                    {
+                        <div class="form-group row">
+                            <label class="col-sm-2 col-form-label">Transport Fee:</label>
+                            <div class="col-sm-10">
+                                <input type="text" readonly class="form-control" value="@ViewBag.TransportFee" />
+                            </div>
+                        </div>
+                    }
+                    @if (ViewBag.HostelFee > 0)
+                    {
+                        <div class="form-group row">
+                            <label class="col-sm-2 col-form-label">Hostel Fee:</label>
+                            <div class="col-sm-10">
+                                <input type="text" readonly class="form-control" value="@ViewBag.HostelFee" />
+                            </div>
+                        </div>
+                    }
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label">Tuition Fee:</label>
+                        <div class="col-sm-10">
+                            <input type="text" readonly class="form-control" value="@ViewBag.TuitionFee" />
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="form-group row">
+                        <label class="col-sm-2 col-form-label font-weight-bold">Total Fee:</label>
+                        <div class="col-sm-10">
+                            <input type="text" readonly class="form-control font-weight-bold" value="@ViewBag.TotalFee" />
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    @if (remainingFee < ViewBag.TotalFee && remainingFee > 0)
+                    {
+                        <div class="form-group row">
+                            <label class="col-sm-2 col-form-label text-danger">Remaining Fee:</label>
+                            <div class="col-sm-10">
+                                <input type="text" readonly class="form-control text-danger" value="@remainingFee" />
+                            </div>
+                        </div>
+                    }
+                    @if (remainingFee > 0)
+                    {
+                        using (Html.BeginForm("FeeCollection", "Student", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="dueMonth" value="@monthName" />
+
+                            <div class="form-group row">
+                                <label class="col-sm-2 col-form-label">Amount to Pay:</label>
+                                <div class="col-sm-10">
+                                    <input type="number" name="paidAmount" min="0" max="@remainingFee" class="form-control" placeholder="Enter Amount" required />
+                                </div>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-success btn-lg">Pay Now</button>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-success">
+                            Payment has already been made for @monthName.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+}

@@ -1,0 +1,104 @@
+﻿@{
+    ViewBag.Title = "StuAdmissionExport";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header text-white bg-info">
+                    <h4 class="mb-0"><i class="fas fa-file-export"></i> Export Student Admission Data</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>Note:</strong> Select filters and export student admission data to an Excel file.
+                    </div>
+
+                    <!-- 🔹 Class Dropdown -->
+                    <div class="form-group">
+                        <label for="classFilter" class="font-weight-bold">Select Class:</label>
+                        <select id="classFilter" class="form-control">
+                            <option value="">All Classes</option>
+                            @foreach (var item in ViewBag.Classes)
+                            {
+                                <option value="@item">@item</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- 🔹 Session Dropdown -->
+                    <div class="form-group">
+                        <label for="sessionFilter" class="font-weight-bold">Select Session:</label>
+                        <select id="sessionFilter" class="form-control">
+                            <option value="">All Sessions</option>
+                            @foreach (var item in ViewBag.Sessions)
+                            {
+                                <option value="@item">@item</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button id="exportBtn" onclick="downloadExcel()" class="btn btn-success btn-lg">
+                            <i class="fas fa-file-excel"></i> Export Data to Excel
+                        </button>
+                        <div id="loader" class="mt-3 d-none">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Processing...</span>
+                            </div>
+                            <p class="mt-2">Exporting data, please wait...</p>
+                        </div>
+                    </div>
+
+                    <div id="message" class="mt-4 text-center"></div>
+
+                    <div class="mt-4 text-center">
+                        <p class="text-muted">
+                            Click the button above to download the data from the <strong>StuAdmissions</strong> table in Excel format.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+<script>
+    function downloadExcel() {
+        const url = '@Url.Action("ExportToExcel", "Admin")';
+        const fileName = `StuAdmissions_${new Date().toISOString().slice(0, 10)}.xlsx`;
+
+        document.getElementById("loader").classList.remove("d-none");
+        document.getElementById("exportBtn").disabled = true;
+        document.getElementById("message").innerHTML = "";
+
+        fetch(url, { method: 'POST' })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Failed to download file.");
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                const link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                document.getElementById("message").innerHTML =
+                    '<div class="alert alert-success"><i class="fas fa-check-circle"></i> Export completed successfully!</div>';
+            })
+            .catch(err => {
+                document.getElementById("message").innerHTML =
+                    `<div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> Error: ${err.message}</div>`;
+            })
+            .finally(() => {
+                document.getElementById("loader").classList.add("d-none");
+                document.getElementById("exportBtn").disabled = false;
+            });
+    }
+</script>

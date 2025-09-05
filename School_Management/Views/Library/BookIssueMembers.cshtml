@@ -1,0 +1,208 @@
+﻿@model List<School_Management.Models.BookIssueMemberViewModel>
+
+@{
+    ViewBag.Title = "Book Issue Members";
+    Layout = "~/Views/Shared/LibraryDashboard.cshtml";
+
+}
+
+<!-- DataTables CSS & JS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+
+<!-- Custom Styling -->
+<style>
+    /* Modern Card Header */
+    .card-header {
+        background: linear-gradient(145deg, #1e3c72, #2a5298);
+        border-radius: 15px 15px 0 0;
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        text-align: center;
+        color: white;
+        font-size: 30px;
+        font-weight: bold;
+        text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+        letter-spacing: 2px;
+    }
+
+    /* Modern Table Styling */
+    table.dataTable {
+        border-collapse: collapse;
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        font-size: 16px;
+    }
+
+        /* Table Header */
+        table.dataTable thead {
+            background: #2a5298;
+            color: white;
+            text-align: center;
+        }
+
+        /* Table Cells */
+        table.dataTable tbody tr {
+            transition: all 0.3s ease-in-out;
+        }
+
+            /* Remove transition effect and apply light blue hover */
+            table.dataTable tbody tr:hover {
+                background: #e0f7fa !important; /* Light blue color */
+                transform: none !important; /* Remove the scaling effect */
+            }
+
+
+    /* Highlight Current Page Only */
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: #ff9800 !important; /* Bright color to highlight */
+        color: white !important;
+        font-weight: bold;
+        border-radius: 6px;
+    }
+
+    /* Search Bar Styling */
+    .dataTables_wrapper .dataTables_filter input {
+        width: 250px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+        box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Entries Dropdown Styling */
+    .dataTables_wrapper .dataTables_length select {
+        border-radius: 5px;
+        padding: 5px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    /* Badge Styling */
+    .badge {
+        padding: 8px 12px;
+        font-size: 14px;
+        border-radius: 5px;
+    }
+
+    .bg-warning {
+        background: #f39c12;
+        color: white;
+    }
+
+    .bg-success {
+        background: #28a745;
+        color: white;
+    }
+</style>
+
+<!-- Card Header -->
+<div class="card-header">
+    Book Issue Members
+</div>
+<br />
+
+<!-- Table -->
+<table id="bookIssueTable" class="display">
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Class</th>
+            <th>Section</th>
+            <th>Roll No.</th>
+            <th>Book Issued</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var bookIssue in Model)
+        {
+            <tr>
+                <td>@bookIssue.Name</td>
+                <td>@bookIssue.Class</td>
+                <td>@bookIssue.Section</td>
+                <td>@bookIssue.RollNo</td>
+                <td>@bookIssue.BookName</td>
+                <td>@(bookIssue.Issue_Date.HasValue ? bookIssue.Issue_Date.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+                <td>@(bookIssue.Due_Date.HasValue ? bookIssue.Due_Date.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+                <td>
+                    @if (bookIssue.Is_Returned == false)
+                    {
+                        <span class="badge bg-warning">Issued</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Returned</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- DataTable Script -->
+<script>
+    $(document).ready(function () {
+        var table = $('#bookIssueTable').DataTable({
+            "pageLength": 10,
+            "lengthMenu": [5, 10, 25, 50, 100],
+            "ordering": false,
+            "searching": true,
+            "responsive": true,
+            "language": {
+                "search": "🔍 Search Students:",
+                "lengthMenu": "Show _MENU_ records per page"
+            },
+            "pagingType": "full_numbers", // Enables full pagination controls
+            "drawCallback": function (settings) {
+                var api = this.api();
+                var currentPage = api.page.info().page;
+                var totalPages = api.page.info().pages;
+
+                $(".dataTables_paginate .paginate_button").hide(); // Hide all pagination buttons
+
+                // Show First button if not on the first page
+                if (currentPage > 0) {
+                    $(".dataTables_paginate .paginate_button.first").show();
+                }
+
+                // Show Prev button if not on the first page
+                if (currentPage > 0) {
+                    $(".dataTables_paginate .paginate_button.previous").show();
+                }
+
+                // Show Next button if not on the last page
+                if (currentPage < totalPages - 1) {
+                    $(".dataTables_paginate .paginate_button.next").show();
+                }
+
+                // Show Last button if not on the last page
+                if (currentPage < totalPages - 1) {
+                    $(".dataTables_paginate .paginate_button.last").show();
+                }
+
+                // Show only the current page number and highlight it
+                $(".dataTables_paginate .paginate_button").each(function () {
+                    if ($(this).text() == (currentPage + 1)) {
+                        $(this).show().addClass('current-page-highlight');
+                    } else {
+                        $(this).removeClass('current-page-highlight');
+                    }
+                });
+            }
+        });
+
+        $(".dataTables_length select").css({
+            "width": "120px",
+            "padding": "8px",
+            "font-size": "14px"
+        });
+    });
+</script>
+

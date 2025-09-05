@@ -1,0 +1,393 @@
+﻿@model IEnumerable<School_Management.Models.TchngStfDetail>
+
+@{
+    ViewBag.Title = "Teachers";
+    var classTeacherIds = ViewBag.ClassTeacherIds as List<int> ?? new List<int>();
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Teacher List</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Dashboard","Admin")">Dashboard</a></li>
+                <li class="breadcrumb-item active">Teaching Staff</li>
+            </ul>
+        </div>
+        <div class="col-auto text-right float-right ml-auto">
+            @*<a href="#" class="btn btn-outline-primary mr-2"><i class="fas fa-download"></i> Download</a>*@
+            <a href="@Url.Action("AddTeacher","Teacher")" class="btn btn-primary"><i class="fas fa-plus"></i> Teach</a>
+            <a href="@Url.Action("AddPTTeacher","Teacher")" class="btn btn-primary"><i class="fas fa-plus"></i> PT Teach</a>
+            <a href="@Url.Action("AddLibrarian","Teacher")" class="btn btn-primary"><i class="fas fa-plus"></i> Library</a>
+        </div>
+    </div>
+</div>
+
+<!-- Notification Area -->
+<div id="notificationContainer" class="alert alert-dismissible fade show text-center" style="display: none;">
+    <span id="notificationMessage"></span>
+    <button type="button" class="close" onclick="hideNotification()">&times;</button>
+</div>
+
+
+<!-- Filters & Search Section -->
+<div class="row mt-3 filter-container shadow-sm p-3">
+
+
+
+    <div class="col-md-3 col-sm-6">
+        <select id="teacherTypeFilter" class="custom-select elegant-dropdown" onchange="filterTeachers()">
+            <option value="">Select Teacher Type</option>
+            @foreach (var type in ViewBag.TeacherTypes as List<string>)
+            {
+                <option value="@type">@type</option>
+            }
+        </select>
+    </div>
+
+    @*<div class="col-md-3 col-sm-6">
+            <select id="assignedClassFilter" class="custom-select elegant-dropdown" onchange="filterTeachers()">
+                <option value="">Select Assigned Class</option>
+                @foreach (var cls in ViewBag.AssignedClasses as List<string>)
+                {
+                    <option value="@cls">@cls</option>
+                }
+            </select>
+        </div>*@
+
+    <div class="col-md-3 col-sm-6">
+        <input type="text" id="searchInput" class="form-control elegant-input" placeholder="🔍 Search by Name, Mobile..." onkeyup="filterTeachers()">
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <select id="entriesPerPage" class="custom-select elegant-dropdown" onchange="updateTablePagination()">
+            <option value="5">Show 5</option>
+            <option value="10" selected>Show 10</option>
+            <option value="20">Show 20</option>
+        </select>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <button id="resetFilters" class="btn btn-light-blue w-100" onclick="resetFilters()">
+            <i class="fas fa-sync-alt"></i> Reset
+        </button>
+    </div>
+
+
+</div>
+
+<!-- Teacher List Table -->
+<div class="table-responsive mt-4">
+    <table class="table table-hover elegant-table">
+        <thead class="table-header shadow-sm">
+            <tr>
+                <th>SNo.</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Type</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                @*<th>Date of Birth</th>*@
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="teacherList">
+            @foreach (var teacher in Model.Select((t, index) => new { t, index }))
+            {
+                bool isClassTeacher = classTeacherIds.Contains(teacher.t.idKey);
+
+                <tr id="row-@teacher.t.idKey" class="teacher-row @(isClassTeacher ? "class-teacher" : "")"
+                    data-id="@teacher.t.idKey"
+                    data-name="@teacher.t.name.ToLower()"
+                    data-mobile="@teacher.t.mobileno"
+                    data-type="@teacher.t.type.ToLower()">
+                    @*<td>@teacher.t.idKey</td>*@
+                    <td>@(teacher.index + 1)</td>
+                    <td>@teacher.t.name</td>
+                    <td>@teacher.t.gender</td>
+                    <td>@teacher.t.type</td>
+                    <td>@teacher.t.mobileno</td>
+                    <td>@teacher.t.email</td>
+                    @*<td>@(teacher.t.dob?.ToString("dd-MM-yyyy") ?? "Not Available")</td>*@
+                    <td>
+                        <a href="@Url.Action("TeacherDetail", "Teacher", new { idKey = teacher.t.idKey })"
+                           class="btn btn-sm btn-info shadow"><i class="fas fa-eye"></i></a>
+                        <a href="@Url.Action("EditTeacher", "Teacher", new { idKey = teacher.t.idKey })"
+                           class="btn btn-sm btn-warning shadow"><i class="fas fa-pen"></i></a>
+                        <button class="btn btn-sm btn-danger shadow" onclick="deleteTeacher('@teacher.t.idKey')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+<div class="d-flex justify-content-end mt-3">
+    <nav>
+        <ul class="pagination" id="paginationContainer"></ul>
+    </nav>
+</div>
+
+<!-- JavaScript -->
+<script>
+    let currentPage = 1;
+    let entriesPerPage = parseInt(document.getElementById("entriesPerPage").value);
+
+    function filterTeachers() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let typeFilter = document.getElementById("teacherTypeFilter").value.toLowerCase();
+        //let assignedClassFilter = document.getElementById("assignedClassFilter").value.toLowerCase();
+        let teachers = document.querySelectorAll(".teacher-row");
+
+        let filteredTeachers = [];
+
+        teachers.forEach(teacher => {
+            let name = teacher.getAttribute("data-name").toLowerCase();
+            let mobile = teacher.getAttribute("data-mobile").toLowerCase();
+            let type = teacher.getAttribute("data-type").toLowerCase();
+
+            let matchesSearch = input === "" || name.includes(input) || mobile.includes(input);
+            let matchesType = typeFilter === "" || type === typeFilter;
+
+            if (matchesSearch && matchesType) {
+                filteredTeachers.push(teacher);
+            }
+        });
+
+        displayPagination(filteredTeachers);
+    }
+
+    function displayPagination(teachers) {
+        let start = (currentPage - 1) * entriesPerPage;
+        let end = start + entriesPerPage;
+        let paginatedItems = teachers.slice(start, end);
+
+        document.querySelectorAll(".teacher-row").forEach(teacher => {
+            teacher.style.display = "none";
+        });
+
+        paginatedItems.forEach(teacher => {
+            teacher.style.display = "table-row";
+        });
+
+        updatePaginationControls(teachers.length);
+    }
+
+    function updatePaginationControls(totalItems) {
+        let totalPages = Math.ceil(totalItems / entriesPerPage);
+        let paginationContainer = document.getElementById("paginationContainer");
+
+        paginationContainer.innerHTML = `
+            <li class="page-item ${currentPage === 1 ? "disabled" : ""}">
+                <button class="page-link" onclick="changePage(-1)">Prev</button>
+            </li>
+            <li class="page-item">
+                <span class="page-link">Page ${currentPage} of ${totalPages}</span>
+            </li>
+            <li class="page-item ${currentPage === totalPages ? "disabled" : ""}">
+                <button class="page-link" onclick="changePage(1)">Next</button>
+            </li>
+        `;
+    }
+
+    function changePage(direction) {
+        currentPage += direction;
+        filterTeachers();
+    }
+
+    function updateTablePagination() {
+        entriesPerPage = parseInt(document.getElementById("entriesPerPage").value);
+        currentPage = 1;
+        filterTeachers();
+    }
+
+    document.getElementById("teacherTypeFilter").addEventListener("change", filterTeachers);
+    //document.getElementById("assignedClassFilter").addEventListener("change", filterTeachers);
+    document.getElementById("searchInput").addEventListener("keyup", filterTeachers);
+    document.getElementById("entriesPerPage").addEventListener("change", updateTablePagination);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        updateTablePagination();
+    });
+
+  function deleteTeacher(idKey) {
+    if (confirm("Are you sure you want to delete this teacher?")) {
+        $.ajax({
+            url: '@Url.Action("DeleteTeacher", "Teacher")',
+            type: 'POST',
+            data: { idKey: idKey },
+            dataType: "json",  // Ensure response is parsed correctly
+
+            headers: {
+                "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val()
+            },
+            success: function (response) {
+                if (response.success) {
+                    // Remove the deleted teacher's row from the table
+                    $('#row-' + idKey).remove();
+
+                    updateTeacherTable(response.teachers);
+
+                    showNotification("success", "✅ " + response.message);
+                } else {
+                    showNotification("error", "❌ " + response.message);
+                }
+            },
+            error: function () {
+                showNotification("error", "❌ Error deleting teacher. Please try again.");
+            }
+        });
+    }
+}
+
+
+    function showNotification(type, message) {
+        var notificationContainer = document.getElementById("notificationContainer");
+        var notificationMessage = document.getElementById("notificationMessage");
+
+        if (type === "success") {
+            notificationContainer.className = "alert alert-success alert-dismissible fade show text-center";
+        } else {
+            notificationContainer.className = "alert alert-danger alert-dismissible fade show text-center";
+        }
+
+        notificationMessage.innerHTML = message;
+
+        notificationContainer.style.display = "block";
+
+        setTimeout(hideNotification, 3000);
+    }
+
+    function hideNotification() {
+        document.getElementById("notificationContainer").style.display = "none";
+    }
+
+    function resetFilters() {
+        document.getElementById("teacherTypeFilter").value = "";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("entriesPerPage").value = "10";
+
+        currentPage = 1;
+        entriesPerPage = 10;
+
+        filterTeachers();  // Reapply filtering to reset the list
+    }
+
+
+
+</script>
+
+
+<!-- CSS -->
+<style>
+
+    body {
+        user-select: none; /* Prevents selecting text */
+        cursor: default; /* Ensures no text cursor */
+    }
+
+    input, textarea, select {
+        user-select: auto; /* Allows text selection in form fields */
+        cursor: text; /* Enables text cursor in input fields */
+    }
+
+
+
+
+    /* General Styling */
+    .table-header {
+        background: linear-gradient(90deg, #007bff, #00c6ff);
+        color: white;
+        text-align: center;
+    }
+
+    .elegant-table {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .teacher-row:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+
+    .teacher-row:nth-child(odd) {
+        background-color: #e9ecef;
+    }
+
+    .teacher-row:hover {
+        background-color: #d4edda;
+        transition: 0.3s;
+    }
+
+    .filter-container {
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .elegant-input, .elegant-dropdown {
+        border-radius: 8px;
+        border: 1px solid #aaa;
+        font-size: 16px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .pagination .active .page-link {
+        background: #007bff;
+        color: white;
+    }
+
+    .btn {
+        transition: 0.3s ease-in-out;
+    }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+    #notificationContainer {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1050;
+        width: 50%;
+        font-size: 16px;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    #resetFilters {
+        height: 38px;
+        font-weight: 500;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .btn-light-blue {
+        background: #e3f2fd; /* Light blue background */
+        color: #007bff; /* Text color */
+        border: 1px solid #007bff;
+        font-weight: 500;
+        padding: 8px 12px;
+        border-radius: 8px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-light-blue:hover {
+            background: #007bff; /* Darker blue on hover */
+            color: white;
+            transform: scale(1.05);
+        }
+
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    }
+
+
+
+</style>

@@ -1,0 +1,186 @@
+﻿
+@{
+    ViewBag.Title = "TimeTable";
+}
+
+
+<div class="content">
+    <div class="d-md-flex d-block align-items-center justify-content-between mb-3">
+        <div class="my-auto mb-2">
+            <h3 class="page-title mb-1">Time Table</h3>
+            <nav>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item">
+                        <a href="index.html">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        Academic
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">Time Table</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="d-flex my-xl-auto right-content align-items-center flex-wrap">
+            <div class="pe-1 mb-2">
+                <a href="#" class="btn btn-outline-light bg-white btn-icon me-1" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Refresh" data-bs-original-title="Refresh">
+                    <i class="ti ti-refresh"></i>
+                </a>
+            </div>
+            <div class="pe-1 mb-2">
+                <button type="button" class="btn btn-outline-light bg-white btn-icon me-1" data-bs-toggle="tooltip" data-bs-placement="top" aria-label="Print" data-bs-original-title="Print">
+                    <i class="ti ti-printer"></i>
+                </button>
+            </div>
+            <div class="dropdown me-2 mb-2">
+                <a href="javascript:void(0);" class="dropdown-toggle btn btn-light fw-medium d-inline-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="ti ti-file-export me-2"></i>Export
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end p-3" style="">
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-2"></i>Export as PDF</a>
+                    </li>
+                    <li>
+                        <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-2"></i>Export as Excel </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="mb-2">
+                <a href="#" class="btn btn-primary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add_time_table">
+                    <i class="ti ti-square-rounded-plus me-2"></i>Add Time
+                    Table
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        @*<div class="card-header d-flex align-items-center justify-content-between flex-wrap pb-0">
+                <h4 class="mb-3">Time Table</h4>
+                <div class="d-flex align-items-center flex-wrap">
+                    <div class="dropdown mb-3 me-2">
+                        <a href="javascript:void(0);" class="btn btn-outline-light bg-white dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><i class="ti ti-filter me-2"></i>Filter</a>
+                        <div class="dropdown-menu drop-width">
+                            <form action="class-time-table.html">
+                                <div class="d-flex align-items-center border-bottom p-3">
+                                    <h4>Filter</h4>
+                                </div>
+                                <div class="p-3 pb-0 border-bottom">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="mb-3">
+                                                <label class="form-label">Class</label>
+                                                <select class="select select2-hidden-accessible" tabindex="-1" aria-hidden="true" data-select2-id="171">
+                                                    <option data-select2-id="173">Select</option>
+                                                    <option>I</option>
+                                                    <option>II</option>
+                                                    <option>III</option>
+                                                </select><span class="select2 select2-container select2-container--default" dir="ltr" data-select2-id="172" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-vj7x-container"><span class="select2-selection__rendered" id="select2-vj7x-container" role="textbox" aria-readonly="true" title="Select">Select</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mb-3">
+                                                <label class="form-label">Section</label>
+                                                <select class="select select2-hidden-accessible" tabindex="-1" aria-hidden="true" data-select2-id="177">
+                                                    <option data-select2-id="179">Select</option>
+                                                    <option>A</option>
+                                                    <option>B</option>
+                                                    <option>C</option>
+                                                </select><span class="select2 select2-container select2-container--default" dir="ltr" data-select2-id="178" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-mlas-container"><span class="select2-selection__rendered" id="select2-mlas-container" role="textbox" aria-readonly="true" title="Select">Select</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-3 d-flex align-items-center justify-content-end">
+                                    <a href="#" class="btn btn-light me-3">Reset</a>
+                                    <button type="submit" class="btn btn-primary">Apply</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+        <div class="card-body pb-0">
+            <div class="d-flex flex-nowrap overflow-auto">
+                <div class="d-flex flex-column me-4 flex-fill">
+                    <div class="mb-3">
+                        <h6>Monday</h6>
+                    </div>
+                    <div class="bg-transparent-danger rounded p-3 mb-4">
+                        <p class="d-flex align-items-center text-nowrap mb-1"><i class="ti ti-clock me-1"></i>09:00 - 09:45 AM</p>
+                        <p class="text-dark">Subject : Maths</p>
+                        <div class="bg-white rounded p-1 mt-3">
+                            <a href="teacher-details.html" class="text-muted d-flex align-items-center">
+                                @*<span class="avatar avatar-sm me-2"><img src="assets/img/teachers/teacher-07.jpg" alt="Img"></span>*@
+                                Jacquelin
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-transparent-primary rounded p-3 mb-4">
+                        <p class="d-flex align-items-center text-nowrap mb-1"><i class="ti ti-clock me-1"></i>09:45 - 10:30 AM</p>
+                        <p class="text-dark">Subject : English</p>
+                        <div class="bg-white rounded p-1 mt-3">
+                            <a href="teacher-details.html" class="text-muted d-flex align-items-center">
+                                @*<span class="avatar avatar-sm me-2"><img src="assets/img/teachers/teacher-03.jpg" alt="Img"></span>*@
+                                Hellana
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-transparent-success rounded p-3 mb-4">
+                        <p class="d-flex align-items-center text-nowrap mb-1"><i class="ti ti-clock me-1"></i>10:45 - 11:30 AM</p>
+                        <p class="text-dark">Subject : Computer</p>
+                        <div class="bg-white rounded p-1 mt-3">
+                            <a href="teacher-details.html" class="text-muted d-flex align-items-center">
+                                @*<span class="avatar avatar-sm me-2"><img src="assets/img/teachers/teacher-02.jpg" alt="Img"></span>*@
+                                Daniel
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-transparent-pending rounded p-3 mb-4">
+                        <p class="d-flex align-items-center text-nowrap mb-1"><i class="ti ti-clock me-1"></i>11:30 - 12:15 PM</p>
+                        <p class="text-dark">Subject : Spanish</p>
+                        <div class="bg-white rounded p-1 mt-3">
+                            <a href="teacher-details.html" class="text-muted d-flex align-items-center">
+                                @*<span class="avatar avatar-sm me-2"><img src="assets/img/teachers/teacher-03.jpg" alt="Img"></span>*@
+                                Erickson
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-transparent-info rounded p-3 mb-4">
+                        <p class="d-flex align-items-center text-nowrap mb-1"><i class="ti ti-clock me-1"></i>01:30 - 02:15 PM</p>
+                        <p class="text-dark">Subject : Science</p>
+                        <div class="bg-white rounded p-1 mt-3">
+                            <a href="teacher-details.html" class="text-muted d-flex align-items-center">
+                                @*<span class="avatar avatar-sm me-2"><img src="assets/img/teachers/teacher-05.jpg" alt="Img"></span>*@
+                                Morgan
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-transparent-light rounded p-3 mb-4">
+                        <p class="d-flex align-items-center text-nowrap mb-1"><i class="ti ti-clock me-1"></i>02:15 - 03:00 PM</p>
+                        <p class="text-dark">Subject : Chemistry</p>
+                        <div class="bg-white rounded p-1 mt-3">
+                            <a href="teacher-details.html" class="text-muted d-flex align-items-center">
+                                @*<span class="avatar avatar-sm me-2"><img src="assets/img/teachers/teacher-06.jpg" alt="Img"></span>*@
+                                Aaron
+                            </a>
+                        </div>
+                    </div>
+                    <div class="bg-transparent-warning rounded p-3 mb-4">
+                        <p class="d-flex align-items-center text-nowrap mb-1"><i class="ti ti-clock me-1"></i>03:15 - 04:00 PM</p>
+                        <p class="text-dark">Subject : Physics</p>
+                        <div class="bg-white rounded p-1 mt-3">
+                            <a href="teacher-details.html" class="text-muted d-flex align-items-center">
+                                @*<span class="avatar avatar-sm me-2"><img src="assets/img/teachers/teacher-01.jpg" alt="Img"></span>*@
+                                Teresa
+                            </a>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+
+        
+    </div>
+</div>
+
+

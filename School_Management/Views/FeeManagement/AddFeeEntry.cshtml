@@ -1,0 +1,49 @@
+﻿
+@model School_Management.Models.FeeEntry
+@{
+    ViewBag.Title = "Add Fee Entry";
+}
+
+<h3>@ViewBag.Title</h3>
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success">@ViewBag.Message</div>
+}
+
+@using (Html.BeginForm())
+{
+    <div class="row">
+        <div class="col-md-3">
+            <label>Student ID</label>
+            @Html.TextBoxFor(m => m.StudentId, new { @class = "form-control", placeholder = "e.g. 1001" })
+        </div>
+        <div class="col-md-3">
+            <label>Entry Mode</label>
+            @Html.DropDownListFor(m => m.EntryMode, new SelectList(ViewBag.EntryModes), "-- Select --", new { @class = "form-control" })
+        </div>
+        <div class="col-md-3">
+            <label>Fee Month</label>
+            @Html.DropDownListFor(m => m.FeeMonth, new SelectList(ViewBag.Months), "-- Select --", new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <label>Fee Type</label>
+            @Html.TextBoxFor(m => m.FeeType, new { @class = "form-control", placeholder = "Tuition / Admission / etc." })
+        </div>
+        <div class="col-md-4">
+            <label>Amount</label>
+            @Html.TextBoxFor(m => m.Amount, new { @class = "form-control", type = "number", step = "0.01" })
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-8">
+            <label>Remarks</label>
+            @Html.TextAreaFor(m => m.Remarks, new { @class = "form-control", rows = 3 })
+        </div>
+    </div>
+
+    <button class="btn btn-primary mt-3">Save</button>
+}

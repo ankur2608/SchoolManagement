@@ -1,0 +1,153 @@
+﻿@model School_Management.Models.StuAdmission
+@{
+    ViewBag.Title = "Edit Student";
+    Layout = "~/Views/Shared/AdminDashboard.cshtml";
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Edit Student</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Students" , "Student")">Students</a></li>
+                <li class="breadcrumb-item active">Edit Student</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                @using (Html.BeginForm("EditStudent", "Student", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Student Information</span></h5>
+                        </div>
+                        <input type="hidden" name="roll_no" value="@Model.roll_no" />
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Roll Number</label>
+                                @Html.TextBoxFor(m => m.roll_no, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Student Name</label>
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                @Html.TextBox("DOB", Model.DOB?.ToString("yyyy-MM-dd"), new { @class = "form-control", type = "date" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Mobile Number</label>
+                                @Html.TextBoxFor(m => m.mobileno, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Father's Name</label>
+                                @Html.TextBoxFor(m => m.father_name, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Mother's Name</label>
+                                @Html.TextBoxFor(m => m.mother_name, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Gender</label>
+                                @Html.DropDownListFor(m => m.Gender, new SelectList(new[] { "Male", "Female", "Others" }), "Select Gender", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Category</label>
+                                @Html.TextBoxFor(m => m.Category, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                @Html.TextBoxFor(m => m.PhoneNo, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Email</label>
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Blood Group</label>
+                                @Html.TextBoxFor(m => m.blood_group, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Religion</label>
+                                @Html.TextBoxFor(m => m.Religion, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Nationality</label>
+                                @Html.TextBoxFor(m => m.Nationality, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Current Address</label>
+                                @Html.TextAreaFor(m => m.CAdd, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Current District</label>
+                                @Html.TextBoxFor(m => m.CDist, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>PIN</label>
+                                @Html.TextBoxFor(m => m.CPin, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Permanent Address</label>
+                                @Html.TextAreaFor(m => m.PAdd, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Permanent District</label>
+                                @Html.TextBoxFor(m => m.PDist, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label> PIN</label>
+                                @Html.TextBoxFor(m => m.PPin, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

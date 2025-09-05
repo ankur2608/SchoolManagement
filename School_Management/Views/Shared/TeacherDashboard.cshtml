@@ -1,0 +1,393 @@
+﻿@using System.Collections.Generic;
+@using System.Linq;
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <title>@ViewBag.Title</title>
+    <link rel="shortcut icon" href="../Content/assets/img/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../Content/assets/plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/simple-calendar/simple-calendar.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/datatables/datatables.min.css">
+    <link rel="stylesheet" href="../Content/assets/css/bootstrap-datetimepicker.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fullcalendar/fullcalendar.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/summernote/dist/summernote-bs4.css">
+    <link rel="stylesheet" href="../Content/assets/css/style.css">
+    <script src="path/to/your/script.js" defer></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+
+
+    @RenderSection("head", required: false)
+</head>
+<body>
+
+    <style>
+        .notification-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .notification-message {
+            border-bottom: 1px solid #e1e1e1;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .media-body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .noti-title {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .noti-description {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .media-footer {
+            text-align: right;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .notification-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .notification-message a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+
+
+    <div class="main-wrapper">
+        <div class="header">
+            <div class="header-left">
+                <a href="index.html" class="logo">
+                    <img src="~/Content/assets/img/lips2.png" alt="Logo" Style="width: 180px">
+                </a>
+                <a href="index.html" class="logo logo-small">
+                    <img src="~/Content/assets/img/LIPS.png" alt="Logo" width="30" height="30">
+                </a>
+            </div>
+            <a href="javascript:void(0);" id="toggle_btn">
+                <i class="fas fa-align-left"></i>
+            </a>
+            <div class="top-nav-search">
+                <form>
+                    <input type="text" class="form-control" placeholder="Search here">
+                    <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <a class="mobile_btn" id="mobile_btn">
+                <i class="fas fa-bars"></i>
+            </a>
+            <ul class="nav user-menu">
+                <li class="nav-item dropdown noti-dropdown">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <i class="far fa-bell"></i>
+                        <span class="badge badge-pill">@ViewBag.UnseenNotificationCount</span>
+                    </a>
+                    <div class="dropdown-menu notifications">
+                        <div class="topnav-dropdown-header">
+                            <span class="notification-title">Notifications</span>
+                            <a href="javascript:void(0)" class="clear-noti" onclick="clearAllNotifications()">Clear All</a>
+                        </div>
+                        <div class="noti-content">
+                            <ul class="notification-list">
+                                @if (ViewBag.Notifications != null && ((IEnumerable<School_Management.Models.NotificationViewModel>)ViewBag.Notifications).Any())
+                                {
+                                    foreach (var notice in ViewBag.Notifications)
+                                    {
+                                        bool isSeen = notice.Seen;
+                                        <li class="notification-message @((isSeen ? "seen" : "unseen")) open-notification-modal"
+                                            data-notice-id="@notice.NoticeId"
+                                            data-category="@notice.Category"
+                                            data-title="@notice.Title"
+                                            data-description="@notice.Description"
+                                            data-date="@notice.StartDate.ToString("MM/dd/yyyy")">
+
+                                            <div class="notification-header">
+                                                <!-- Close button to mark as seen -->
+                                                <button type="button" class="close" aria-label="Close" onclick="markAsSeen(@notice.NoticeId)">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+
+                                            <a href="javascript:void(0);">
+                                                <div class="media">
+                                                    <div class="media-body">
+                                                        <!-- Category and Title -->
+                                                        <p class="noti-details">
+                                                            <span class="noti-title">@notice.Category</span> - <span class="noti-title">@notice.Title</span>
+                                                        </p>
+                                                        <!-- Description -->
+                                                        <p class="noti-description">
+                                                            <span>@notice.Description</span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="media-footer">
+                                                        <span class="notification-time">@notice.StartDate.ToString("MM/dd/yyyy")</span>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                                else
+                                {
+                                    <li class="notification-message">
+                                        <p>No new notifications</p>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+
+                        <div class="topnav-dropdown-footer">
+                            <a href="#">View all Notifications</a>
+                        </div>
+                    </div>
+                </li>
+
+
+
+                <li class="nav-item dropdown has-arrow user-info">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <span class="user-img">
+                            <img class="rounded-circle" src="@ViewBag.TeacherPhoto" width="31" alt="User Image">
+                        </span>
+                        <span class="user-name">
+                            @{
+                                string userName = Session["UserName"] != null ? Session["UserName"].ToString() : "Guest";
+                            }
+                            @userName
+                        </span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="user-text text-center">
+                            <p class="text-muted mb-0" style="font-size: 16px; font-weight: bold;">Role: @Session["UserRole"]</p>
+                        </div>
+                        <a class="dropdown-item" href="@Url.Action("TeacherProfile","Teacher")">My Profile</a>
+                        <a class="dropdown-item" href="@Url.Action("Logout","Home")">Logout</a>
+                    </div>
+                </li>
+
+            </ul>
+
+
+            <script>
+                $(document).ready(function () {
+                    $(".open-notification-modal").click(function () {
+                        var noticeId = $(this).data("notice-id");
+                        var category = $(this).data("category");
+                        var title = $(this).data("title");
+                        var description = $(this).data("description");
+                        var date = $(this).data("date");
+
+                        $("#modalCategory").text(category);
+                        $("#modalTitle").text(title);
+                        $("#modalDescription").text(description);
+                        $("#modalDate").text(date);
+
+                        $("#markAsSeenBtn").attr("onclick", "markAsSeen(" + noticeId + ")");
+
+                        $("#notificationModal").modal("show");
+                    });
+
+                    $("#markAsSeenBtn").click(function () {
+                        var noticeId = $(this).attr("onclick").match(/\d+/)[0];
+                        markAsSeen(noticeId);
+                        $("#notificationModal").modal("hide");
+                    });
+                });
+
+            </script>
+            <script>
+function markAsSeen(noticeId) {
+    $.ajax({
+        url: '@Url.Action("MarkAsSeen", "Teacher")',
+        type: 'POST',
+        data: { NoticeId: noticeId },
+        success: function(response) {
+            if (response.success) {
+                $("li.notification-message[data-notice-id='" + noticeId + "']").remove();
+                if ($('.notification-list').children().length === 0) {
+                    $('.notification-list').append('<li class="notification-message"><p>No new notifications</p></li>');
+                }
+            } else {
+                alert('Failed to mark as seen.');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('AJAX Error: ', status, error);
+            alert('Error: ' + error);
+        }
+    });
+}
+
+function clearAllNotifications() {
+    $.ajax({
+        url: '@Url.Action("ClearAllNotifications", "Teacher")',
+        type: 'POST',
+        success: function(response) {
+            if (response.success) {
+                $(".notification-list").empty();
+                $('.notification-list').append('<li class="notification-message"><p>No new notifications</p></li>');
+            } else {
+                alert('Failed to clear notifications.');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('AJAX Error: ', status, error);
+            alert('Error: ' + error);
+        }
+    });
+}
+
+            </script>
+        </div>
+
+
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-inner">
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul class="sidebar-menu list-unstyled mb-0">
+                        @if (ViewBag.AssignedMenus != null)
+                        {
+                            foreach (var item in ViewBag.AssignedMenus)
+                            {
+                                <li class="nav-item">
+                                    <a href="@item.Url" class="nav-link">
+                                        <i class="fa-solid fa-circle-dot me-2 sidebar-icon"></i>
+                                        <span class="sidebar-text">@item.display_name</span>
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                let menuItems = document.querySelectorAll(".category-toggle");
+                menuItems.forEach(item => {
+                    item.addEventListener("click", function () {
+                        let submenu = this.nextElementSibling;
+                        if (submenu) {
+                            submenu.classList.toggle("active");
+                        }
+                    });
+                });
+            });
+        </script>
+
+        <style>
+            .submenu-list {
+                display: none;
+                list-style: none;
+                padding-left: 20px;
+            }
+
+                .submenu-list.active {
+                    display: block;
+                }
+
+            .menu-arrow {
+                float: right;
+            }
+        </style>
+
+
+
+        <div class="page-wrapper">
+            <div class="content container-fluid">
+
+                <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title" id="notificationModalLabel">Notification Details</h5>
+                                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <h4><strong>Title:</strong> <span id="modalTitle"></span></h4>
+                                <h5><strong>Category:</strong> <span id="modalCategory"></span></h5>
+                                <h6><strong>Description:</strong> <span id="modalDescription"></span></h6>
+                                <p class="text-muted"><i class="far fa-calendar-alt"></i> <span id="modalDate"></span></p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-info" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-danger" id="markAsSeenBtn">Mark as Seen</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                @RenderBody()
+
+            </div>
+            <footer>
+                <p>Copyright © 2025 TTSPL.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+    <script src="../Content/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="../Content/assets/js/popper.min.js"></script>
+    <script src="../Content/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="../Content/assets/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/apexcharts.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/chart-data.js"></script>
+    <script src="../Content/assets/plugins/simple-calendar/jquery.simple-calendar.js"></script>
+    <script src="../Content/assets/js/calander.js"></script>
+    <script src="../Content/assets/plugins/datatables/datatables.min.js"></script>
+    <script src="../Content/assets/js/circle-progress.min.js"></script>
+    <script src="../Content/assets/js/moment.min.js"></script>
+    <script src="../Content/assets/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="../Content/assets/js/jquery-ui.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/fullcalendar.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/jquery.fullcalendar.js"></script>
+    <script src="../Content/assets/plugins/summernote/dist/summernote-bs4.min.js"></script>
+    <script src="../Content/assets/js/script.js"></script>
+
+
+</body>
+</html>
+
+<style>
+    body {
+        user-select: none;
+        cursor: default;
+    }
+
+    input, textarea, select {
+        user-select: auto;
+        cursor: text;
+    }
+</style>

@@ -1,0 +1,67 @@
+﻿@model List<School_Management.Models.SyllabusViewModel>
+
+@{
+    ViewBag.Title = "Syllabus";
+    Layout = "~/Views/Shared/StudentDashboard.cshtml";
+}
+
+<div class="container mt-2">
+    <div class="card p-2">
+        <h4 class="mb-4 pro-bg-primary text-white p-2">Syllabus</h4>
+
+        @foreach (var item in Model)
+        {
+            <div class="card mb-3 p-3" style="background-color: rgb(40 52 71 / 6%) !important;">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5><strong>@item.SubjectName</strong></h5>
+                    </div>
+                    <div class="col-md-6 text-md-right">
+                        <p><i class="far fa-clock"></i> Updated On: @(item.CreateDate?.ToString("dd-MMM-yyyy hh:mm tt"))</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <p>@item.BookName ( @item.AuthorName )</p>
+                    </div>
+                </div>
+                <hr />
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p><i class="fas fa-file"></i> File Size: @(item.UploadedFile != null ? GetFileSize(item.UploadedFile) : "N/A")</p>
+                    </div>
+                    <div class="col-md-6 text-md-right">
+                        <a href="~/UploadedSyllabus/@item.UploadedFile" class="btn btn-secondary" target="_blank">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <a href="~/UploadedSyllabus/@item.UploadedFile" class="btn btn-secondary" download>
+                            <i class="fas fa-download"></i> Download
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+@functions {
+    public string GetFileSize(string filePath)
+    {
+        try
+        {
+            string fullPath = Server.MapPath("~/UploadedSyllabus/" + filePath); // Corrected Folder Path
+
+            if (System.IO.File.Exists(fullPath))
+            {
+                long length = new System.IO.FileInfo(fullPath).Length;
+                return (length / 1024.0).ToString("0.0") + " KB"; // Convert to KB
+            }
+        }
+        catch (Exception ex)
+        {
+            return "Error: " + ex.Message; // Debugging ke liye
+        }
+        return "N/A";
+    }
+}

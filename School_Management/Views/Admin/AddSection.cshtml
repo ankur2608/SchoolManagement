@@ -1,0 +1,156 @@
+﻿@model School_Management.Models.AddSection
+
+@{
+    ViewBag.Title = "AddSection";
+
+}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <!-- Button to Open Modal -->
+            <div class="form-group text-right">
+                <button type="button" class="btn btn-info mb-3" data-bs-toggle="modal" data-bs-target="#addSectionModal">
+                    <i class="fas fa-plus"></i> Add Section
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="card shadow-lg">
+        <!-- Card Header -->
+        <div class="card-header bg-info text-white text-center py-3">
+            <h2 class="mb-0" style="font-family: 'Arial', sans-serif; font-size: 28px;">
+                Manage Sections
+            </h2>
+        </div>
+        <div class="card-body p-4">
+
+
+
+            <!-- Search Form -->
+            <form method="post" action="@Url.Action("SearchSection", "Admin")" class="w-100">
+                <div class="row g-3 align-items-end">
+                    <div class="col-12 col-md-4">
+                        <input type="text" name="className" class="form-control" placeholder="Enter class name" value="@ViewBag.ClassName" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <input type="text" name="searchTerm" class="form-control mt-1" placeholder="Enter section name" value="@ViewBag.SearchTerm" />
+                    </div>
+                    <div class="col-12 col-md-4 mt-2">
+                        <button type="submit" class="btn btn-info w-100">Search</button>
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(ViewBag.Message))
+                {
+                    <div class="font-weight-bold text-danger text-center mt-3">@ViewBag.Message</div>
+                }
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Add Section -->
+<div class="modal fade" id="addSectionModal" tabindex="-1" aria-labelledby="addSectionModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h5 class="modal-title" id="addSectionModalLabel" style="color:white;">Add New Section</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addSectionForm" method="post" action="@Url.Action("AddSection", "Admin")">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label><b>Class Name</b></label>
+                        @Html.DropDownListFor(model => model.ClassId, (IEnumerable<SelectListItem>)ViewBag.ClassList, "Select Class", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.ClassId, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="mb-3">
+                        <label><b>Section Name</b></label>
+                        @Html.EditorFor(model => model.SectionName, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter section name" } })
+                        @Html.ValidationMessageFor(model => model.SectionName, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Add Section</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS (if not already included) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="container-fluid mt-4">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered">
+            <thead class="bg-dark text-light">
+                <tr>
+                    <th>Section Id</th>
+                    <th>Section Name</th>
+                    <th>Class Id</th>
+                    <th>Class Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.SectionList != null && ViewBag.SectionList.Count > 0)
+                {
+                    foreach (var item in ViewBag.SectionList)
+                    {
+                        <tr>
+                            <td>@item.SectionId</td>
+                            <td>@item.SectionName</td>
+                            <td>@item.ClassId</td>
+                            <td>@item.ClassName</td>
+                            <td>
+                                <form method="post" action="@Url.Action("DeleteSection", "Admin")" onsubmit="return confirm('Are you sure you want to delete this section?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.SectionId" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center">No Section found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <ul class="pagination">
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("AddSection", "Admin", new { page = ViewBag.CurrentPage - 1 })">Previous</a>
+                </li>
+            }
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("AddSection", "Admin", new { page = i })">@i</a>
+                </li>
+            }
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("AddSection", "Admin", new { page = ViewBag.CurrentPage + 1 })">Next</a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

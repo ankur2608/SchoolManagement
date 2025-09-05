@@ -1,0 +1,172 @@
+﻿@model School_Management.Models.TchngStfDetail
+
+@{
+    ViewBag.Title = "Teacher Details";
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="row">
+
+        <div class="col-md-12">
+            <a href="javascript:history.back()" class="btn btn-outline-primary shadow-sm" title="Go Back">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h3 class="page-title">Teacher Details</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Teachers","Teacher")">Staff</a></li>
+                <li class="breadcrumb-item active">Teacher Details</li>
+            </ul>
+        </div>
+    </div>
+
+
+</div>
+
+<!-- Tab Navigation -->
+<div class="card shadow">
+    <div class="card-body">
+        <ul class="nav nav-tabs" id="teacherDetailsTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="personal-details-tab" data-toggle="tab" href="#personal-details" role="tab" aria-controls="personal-details" aria-selected="true">Personal Details</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="work-summary-tab" data-toggle="tab" href="#work-summary" role="tab" aria-controls="work-summary" aria-selected="false">Work Summary</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="attendance-tab" data-toggle="tab" href="#attendance" role="tab" aria-controls="attendance" aria-selected="false">Attendance</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="salary-tab" data-toggle="tab" href="#salary" role="tab" aria-controls="salary" aria-selected="false">Salary</a>
+            </li>
+        </ul>
+        <div class="tab-content mt-4" id="teacherDetailsTabContent">
+
+            <!-- Personal Details Tab -->
+            <div class="tab-pane fade show active" id="personal-details" role="tabpanel" aria-labelledby="personal-details-tab">
+                <div class="row">
+                    <div class="col-lg-3 col-md-4 text-center">
+                        <div class="profile-img-container shadow">
+                            <img src="@(!string.IsNullOrEmpty(Model.photo_path) ? Url.Content(Model.photo_path) : Url.Content("~/Content/assets/img/default-user.png"))"
+                                 class="rounded-circle profile-img" alt="Teacher Image">
+                            <h4 class="mt-3">@Model.name</h4>
+                            <p class="text-muted">Designation: @Model.present_designation</p>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Section -->
+                    <div class="col-lg-9 col-md-8">
+                        <div class="row metrics">
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="metric-box shadow-sm">
+                                    <h6>Workload</h6>
+                                    <p>15 Classes</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="metric-box shadow-sm">
+                                    <h6>Attendance</h6>
+                                    <p>96%</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="metric-box shadow-sm">
+                                    <h6>Leaves</h6>
+                                    <p>3 Days</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="metric-box shadow-sm">
+                                    <h6>Advance</h6>
+                                    <p class="text-success">₹5,000</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Details -->
+                <div class="row mt-5 shadow-sm p-4 rounded bg-white">
+                    <div class="col-md-12">
+                        <h4 class="section-title">Personal Details</h4>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <p><strong>Gender:</strong> @Model.gender</p>
+                                <p><strong>Date of Birth:</strong> @(Model.dob?.ToString("dd-MM-yyyy") ?? "Not Available")</p>
+                                <p><strong>Qualification:</strong> @Model.qualification</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p><strong>Email:</strong> <a href="mailto:@Model.email">@Model.email</a></p>
+                                <p><strong>Contact:</strong> @Model.mobileno</p>
+                                <p><strong>Date Of Joining:</strong> @(Model.dateofappoint?.ToString("dd-MM-yyyy") ?? "Not Available")</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p><strong>Designation:</strong> @Model.present_designation</p>
+                                @*@<p><strong>UAN Number:</strong> </p>  @Model.UanNo@*@
+                                <p><strong>Address:</strong> @Model.address</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Work Summary Tab -->
+            <div class="tab-pane fade" id="work-summary" role="tabpanel" aria-labelledby="work-summary-tab">
+                <h5>Work Summary Data Here</h5>
+            </div>
+
+            <!-- Attendance Tab -->
+            <div class="tab-pane fade" id="attendance" role="tabpanel" aria-labelledby="attendance-tab">
+                <h5>Attendance Data Here</h5>
+            </div>
+
+            <!-- Salary Tab -->
+            <div class="tab-pane fade" id="salary" role="tabpanel" aria-labelledby="salary-tab">
+                <h5>Salary Details Here</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .shadow {
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+    }
+
+    .profile-img {
+        width: 120px;
+        height: 120px;
+        border: 3px solid #007bff;
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: #007bff;
+    }
+
+    .nav-tabs .nav-link {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+        .nav-tabs .nav-link.active {
+            background-color: #007bff;
+            color: #fff !important;
+        }
+
+    .metrics .metric-box {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>

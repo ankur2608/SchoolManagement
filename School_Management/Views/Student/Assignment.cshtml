@@ -1,0 +1,153 @@
+﻿@model IEnumerable<School_Management.Models.AssignmentViewModel>
+
+@{
+    ViewBag.Title = "Assignment";
+    Layout = "~/Views/Shared/StudentDashboard.cshtml";
+}
+
+<div class="card p-2">
+    <h4 class="mb-4 pro-bg-primary text-white p-2">Assignment</h4>
+    <div class="row">
+        <!-- Sidebar for Subject Filtering -->
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="@Url.Action("Assignment")" class="list-group-item list-group-item-action @(string.IsNullOrEmpty(Request.QueryString["subject"]) ? "active" : "")">
+                    All Subjects
+                </a>
+                @if (ViewBag.StudentSubjects != null && ((List<string>)ViewBag.StudentSubjects).Any())
+                {
+                    foreach (var subject in ViewBag.StudentSubjects as List<string>)
+                    {
+                        <a href="@Url.Action("Assignment", new { subject = subject })" class="list-group-item list-group-item-action @(Request.QueryString["subject"] == subject ? "active" : "")">
+                            @subject
+                        </a>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted p-2">No subjects available</p>
+                }
+            </div>
+        </div>
+
+        <!-- Assignment List -->
+        <div class="col-md-9">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+            }
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-warning">No assignments available.</div>
+            }
+            else
+            {
+                <div class="assignment-list">
+                    @foreach (var item in Model)
+                    {
+                        <div class="card mb-3">
+                            <div class="card-body" style="background-color: rgb(40 52 71 / 6%) !important;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="card-title">@item.Type</h5>
+                                    <!-- Plus (+) Icon to Open Modal -->
+                                    <a href="#" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#uploadModal_@item.AssignmentId">
+                                        <i class="fas fa-plus"></i>
+                                    </a>
+                                </div>
+                                <p class="card-text">@item.Tittle</p>
+                                <hr />
+                                <div class="d-flex justify-content-between">
+                                    <p><strong>Assignment Date:</strong> @(item.CreateDate?.ToString("dd-MMM-yyyy"))</p>
+                                    <p><strong>Submit Date:</strong> @(item.UploadDate?.ToString("dd-MMM-yyyy"))</p>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <div class="text-md-left">
+                                        <a href="~/UploadedFiles/@item.Document" class="btn btn-secondary" target="_blank">
+                                            <i class="fas fa-eye"></i> View
+                                        </a>
+                                        <a href="~/UploadedFiles/@item.Document" class="btn btn-secondary" download>
+                                            <i class="fas fa-download"></i> Download
+                                        </a>
+                                    </div>
+                                    <div class="text-right">
+                                        <button class="btn btn-primary" data-toggle="modal" data-target="#viewModal_@item.AssignmentId">
+                                            View Submitted Report
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Modal for File Upload -->
+                        <div class="modal fade" id="uploadModal_@item.AssignmentId" tabindex="-1" role="dialog" aria-labelledby="uploadModalLabel_@item.AssignmentId" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="uploadModalLabel_@item.AssignmentId">Upload Assignment</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form method="post" enctype="multipart/form-data" action="@Url.Action("UploadAssignment", "Student")">
+                                            <input type="hidden" name="AssignmentId" value="@item.AssignmentId" />
+                                            <div class="form-group">
+                                                <label for="file">Select File:</label>
+                                                <input type="file" class="form-control" name="file" required />
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                <button type="submit" class="btn btn-primary">Upload</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End of Modal -->
+                        <!-- Modal for Viewing Submitted Report -->
+                        <div class="modal fade" id="viewModal_@item.AssignmentId" tabindex="-1" role="dialog" aria-labelledby="viewModalLabel_@item.AssignmentId" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="viewModalLabel_@item.AssignmentId">View Submitted Report</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        @if (!string.IsNullOrEmpty(item.Doc1))
+                                        {
+                                            <p><strong>Document 1:</strong> <a href="~/UploadedFiles/@item.Doc1" target="_blank">View</a></p>
+                                        }
+                                        @if (!string.IsNullOrEmpty(item.Doc2))
+                                        {
+                                            <p><strong>Document 2:</strong> <a href="~/UploadedFiles/@item.Doc2" target="_blank">View</a></p>
+                                        }
+                                        @if (!string.IsNullOrEmpty(item.Doc3))
+                                        {
+                                            <p><strong>Document 3:</strong> <a href="~/UploadedFiles/@item.Doc3" target="_blank">View</a></p>
+                                        }
+                                        @if (string.IsNullOrEmpty(item.Doc1) && string.IsNullOrEmpty(item.Doc2) && string.IsNullOrEmpty(item.Doc3))
+                                        {
+                                            <p>No submission found for this assignment.</p>
+                                        }
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,265 @@
+﻿
+@{
+    ViewBag.Title = "RapidReturn";
+    Layout = "~/Views/Shared/LibraryDashboard.cshtml";
+}
+
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white text-center rounded-top" style="background: linear-gradient(145deg, #1e3c72, #2a5298); border-radius: 15px 15px 0 0; box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1); padding: 15px 15px;">
+            <h3 class="font-weight-bold display-4" style="text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5); letter-spacing: 2px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 30px;">
+                RAPID RETURN
+            </h3>
+        </div>
+
+        <div class="card-body">
+            <div class="row mb-4">
+                <!-- Class Dropdown -->
+                <div class="col-md-3">
+                    <label for="ClassName" class="form-label">Class</label>
+                    @Html.DropDownList("ClassName", (SelectList)ViewBag.ClassList, "Select Class",
+                        new { @class = "form-control", required = "required", onchange = "getSections(this)" })
+                </div>
+
+                <!-- Section Dropdown -->
+                <div class="col-md-3">
+                    <label for="Section" class="form-label">Section</label>
+                    <select asp-for="Section" class="form-control shadow-sm" id="section" name="section" required>
+                        <option value="">Select Section</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="returnDate" class="form-label">Return Date</label>
+                    <input type="date" id="returnDate" class="form-control" required />
+                </div>
+
+                <!-- Search Button -->
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="button" class="btn btn-info w-100" onclick="searchStudents()">Go</button>
+                </div>
+            </div>
+
+            <!-- Student List Table -->
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll" /> Select All</th>
+                            <th>Name</th>
+                            <th>Roll Number</th>
+                            <th>Book Name</th>
+                            <th>Issue Date</th>
+                            <th>Return Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <!-- Student rows will be populated here -->
+                    </tbody>
+                </table>
+
+                <style>
+                    .table-bordered {
+                        border: 2px solid #007bff;
+                    }
+
+                        .table-bordered th, .table-bordered td {
+                            border: 1px solid #007bff;
+                        }
+
+                        .table-bordered th {
+                            background-color: #4B0082;
+                            color: white;
+                        }
+
+                        .table-bordered td {
+                            color: #555;
+                        }
+
+                        .table-bordered tbody tr:nth-child(odd) {
+                            background-color: #F0FFFF;
+                        }
+
+                        .table-bordered tbody tr:nth-child(even) {
+                            background-color: #00FFFF; /* Blue background for even rows */
+                            color: white; /* White text on blue rows */
+                        }
+
+                        .table-bordered tbody tr:hover {
+                            background-color: #FFD700;
+                            cursor: pointer;
+                        }
+
+                        .table-bordered tbody tr.selected {
+                            background-color: #e0e0e0;
+                        }
+                </style>
+
+                <!-- Return Button -->
+                <div class="col-md-12 text-center mt-4">
+                    <button type="button" class="btn btn-success" id="returnButton">Return</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+    window.onload = function () {
+        var today = new Date().toISOString().split('T')[0];
+        document.getElementById('returnDate').value = today;
+
+    }
+
+    function convertTimestampToDate(timestamp) {
+        // Extract the timestamp from the string (remove "/Date(" and ")/")
+        var timestampValue = timestamp.replace("/Date(", "").replace(")/", "");
+        var date = new Date(parseInt(timestampValue)); // Convert to Date object
+
+        // Format the date to yyyy-mm-dd
+        var year = date.getFullYear();
+        var month = (date.getMonth() + 1).toString().padStart(2, '0'); // Month is 0-indexed
+        var day = date.getDate().toString().padStart(2, '0');
+
+        return `${year}-${month}-${day}`;
+    }
+
+    // Handle the "Go" button click to search students
+   function searchStudents() {
+    var classId = $('#ClassName').val();
+    var sectionId = $('#section').val();
+
+    if (!classId || !sectionId) {
+        alert("Please select both Class and Section.");
+        return;
+    }
+
+    $.ajax({
+        url: '@Url.Action("GetStudentsByClassAndSectionForReturn", "Library")',
+        type: 'POST',
+        data: { className: $('#ClassName option:selected').text(), sectionName: $('#section option:selected').text() },
+        success: function (data) {
+            var studentTableBody = $('#studentTableBody');
+            studentTableBody.empty();  // Clear previous data
+
+            $.each(data, function (index, student) {
+                var IssueDate = convertTimestampToDate(student.Issue_Date);  // Convert Issue Date
+                var dueDate = convertTimestampToDate(student.Due_Date);  // Convert Due Date
+
+                studentTableBody.append(`
+                    <tr>
+                        <td><input type="checkbox" class="studentCheckbox" data-bookid="${student.Book_Id}" /></td>
+                        <td>${student.Name}</td>
+                        <td>${student.RollNo}</td>
+                        <td data-bookid="${student.Book_Id}">${student.Book}</td>
+                        <td>${(IssueDate)}</td>
+                        <td>${(dueDate)}</td>
+                    </tr>
+                `);
+            });
+        },
+        error: function (xhr, status, error) {
+            alert("An error occurred while fetching the student details.");
+        }
+    });
+}
+
+
+    $('#selectAll').click(function () {
+        // If the "Select All" checkbox is checked
+        if ($(this).prop('checked')) {
+            // Check all student checkboxes
+            $('.studentCheckbox').prop('checked', true);
+        } else {
+            // Uncheck all student checkboxes
+            $('.studentCheckbox').prop('checked', false);
+        }
+    });
+
+    // Handle individual student checkbox changes (if needed)
+    $(document).on('click', '.studentCheckbox', function () {
+        // If any student checkbox is unchecked, uncheck the "Select All" checkbox
+        if ($('.studentCheckbox:checked').length !== $('.studentCheckbox').length) {
+            $('#selectAll').prop('checked', false);
+        } else {
+            // If all student checkboxes are checked, check the "Select All" checkbox
+            $('#selectAll').prop('checked', true);
+        }
+    });
+
+  $('#returnButton').click(function () {
+    var selectedStudentReturns = [];
+    var returnDate = $('#returnDate').val();
+
+    if (!returnDate) {
+        alert("Please select a return date.");
+        return;
+    }
+
+    // Collect the selected students' data for returning
+    $('input:checkbox.studentCheckbox:checked').each(function () {
+        var studentRow = $(this).closest('tr');
+        var studentReturn = {
+            Name: studentRow.find('td:nth-child(2)').text(), // Student Name
+            RollNo: studentRow.find('td:nth-child(3)').text(), // Roll Number
+            BookId: $(this).data('bookid'), // Get BookId from the checkbox's data attribute
+            IssueDate: new Date(studentRow.find('td:nth-child(5)').text()).toISOString(), // Issue Date (convert to ISO string)
+            Return_Date: returnDate // User-selected return date
+        };
+        selectedStudentReturns.push(studentReturn);
+    });
+
+    if (selectedStudentReturns.length === 0) {
+        alert("Please select at least one student to return the book.");
+        return;
+    }
+
+    // Send the selected student data to the BulkReturn action in the controller
+    $.ajax({
+        url: '@Url.Action("BulkReturn", "Library")',
+        type: 'POST',
+        contentType: 'application/json', // Send data as JSON
+        data: JSON.stringify({
+            studentBookReturns: selectedStudentReturns
+        }),
+        success: function (data) {
+            if (data.success) {
+                alert(data.message);
+                location.reload(); // Reload the page to refresh the student list and reset the form
+            } else {
+                alert(data.message);
+            }
+        },
+        error: function (xhr, status, error) {
+            alert("An error occurred while processing the return.");
+        }
+    });
+});
+
+</script>
+
+<script>
+
+   function getSections(dropdown) {
+     var className = dropdown.options[dropdown.selectedIndex].text;  // Get the selected ClassName
+     $.ajax({
+         url: '@Url.Action("GetSectionsByClassName", "Library")',
+         type: 'POST',
+         data: { className: className },
+         success: function (data) {
+             var sectionDropdown = $('#section');
+             sectionDropdown.empty();
+             sectionDropdown.append('<option value="">Select Section</option>');
+             $.each(data, function (index, section) {
+                 sectionDropdown.append('<option value="' + section.SectionId + '">' + section.SectionName + '</option>');
+             });
+         }
+     });
+ }
+</script>
+
+
+

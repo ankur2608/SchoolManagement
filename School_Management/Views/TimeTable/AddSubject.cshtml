@@ -1,0 +1,153 @@
+﻿@model School_Management.Models.subjectmaster
+
+@{
+    ViewBag.Title = "Add Subject";
+    Layout = "~/Views/Shared/TimeTableDashboard.cshtml";
+}
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white text-center" style="background: teal;">
+            <h5 class="mb-0" style="font-weight: bold;">  @ViewBag.Title</h5>
+        </div>
+        <div class="card-body p-4">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @using (Html.BeginForm("AddSubject", "TimeTable", FormMethod.Post))
+            {
+                <div class="row">
+
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Class</label>
+                            <select id="ClassDropdown" name="Class" class="form-control">
+                                <option value="" disabled selected>Select Class</option>
+                                @if (ViewBag.ClassList != null)
+                                {
+                                    foreach (var item in ViewBag.ClassList)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                }
+                                else
+                                {
+                                    <option value="">No Classes Available</option>
+                                }
+
+                            </select>
+                        </div>
+
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>PType</label>
+                            <select id="SubjectDrpdown" name="ptype" class=" form-control">
+                                <option value="" disabled selected>Select Subject</option>
+                                <option value="Theory">Theory</option>
+                                <option value="Lab">Lab</option>
+
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Subject Name</label>
+                            <input type="text" class="form-control" name="subjectName">
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Subject Code</label>
+                            <input type="text" class="form-control" name="SubjectCode">
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Abbreviation</label>
+                            <input type="text" class="form-control" name="Abbreviation">
+                        </div>
+                    </div>
+
+
+
+                    <div class="col-12 text-center card-footer">
+                        <button type="submit" class="btn btn btn-outline-success">
+                            Submit
+                            <i class="fas fa-save"></i>
+                        </button>
+
+                        <button type="button" class="btn btn-outline-info px-4 py-2" style="font-weight: bold;" onclick="viewResources()">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+
+                        <button type="button" class="btn btn-outline-warning px-4 py-2" style="font-weight: bold;" onclick="window.print()">
+                            <i class="fas fa-print"></i> Print
+                        </button>
+
+                        <button type="reset" class="btn btn-outline-danger px-4 py-2" style="font-weight: bold;">
+                            <i class="fas fa-times"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script>
+   
+        function validateForm(event) {
+        var isValid = true;
+
+        var classDropdown = document.getElementById("ClassDropdown");
+        var subjectDropdown = document.getElementById("SubjectDrpdown");
+        var subjectName = document.getElementsByName("subjectName")[0];
+        var subjectCode = document.getElementsByName("SubjectCode")[0];
+        var abbreviation = document.getElementsByName("Abbreviation")[0];
+
+        if (classDropdown.value === "") {
+            alert("Please select a class.");
+        isValid = false;
+        }
+
+        if (subjectDropdown.value === "") {
+            alert("Please select a subject type.");
+        isValid = false;
+        }
+
+        if (subjectName.value.trim() === "") {
+            alert("Please enter subject name.");
+        isValid = false;
+        }
+
+        if (subjectCode.value.trim() === "") {
+            alert("Please enter subject code.");
+        isValid = false;
+        }
+
+        if (abbreviation.value.trim() === "") {
+            alert("Please enter abbreviation.");
+        isValid = false;
+        }
+
+        if (!isValid) {
+            event.preventDefault();
+        }
+    }
+
+
+</script>

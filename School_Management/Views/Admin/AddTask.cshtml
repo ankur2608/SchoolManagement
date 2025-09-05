@@ -1,0 +1,60 @@
+﻿@model School_Management.Models.AddTask
+
+@{
+    ViewBag.Title = "AddTask";
+}
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white text-center" style="background: teal;">
+            <h5 class="mb-0" style="font-weight: bold;"> <i class="fas fa-add"></i>&nbsp; Add New Task</h5>
+        </div>
+
+        <div class="card-body p-4">
+
+
+            @using (Html.BeginForm("AddTask", "Admin", FormMethod.Post))
+            {
+                if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @Html.AntiForgeryToken()
+        <div class="row g-4">
+            <div class="col-md-6 mb-3">
+                <div class="form-group">
+                    <label for="Role" class="form-label" style="font-weight: 600;">Select Roll</label>
+                    @Html.DropDownListFor(m => m.Role, ViewBag.Roles as SelectList, "-- Select roll --",
+                    new { @class = "form-control form-control-sm shadow-sm", required = "required" })
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="Task" class="form-label">Name of Menu</label>
+                @Html.TextBoxFor(m => m.Task, new { @class = "form-control", placeholder = "Enter menu name", required = "required" })
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="UrlNavigation" class="form-label">Task Url (Navigation)</label>
+                @Html.TextBoxFor(m => m.UrlNavigation, new { @class = "form-control", placeholder = "Enter task URL", required = "required" })
+            </div>
+
+            <div class="col-md-6 mb-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-success px-2 py-1" style="font-weight: bold;">Submit</button>
+            </div>
+
+
+        </div>
+            }
+        </div>
+    </div>
+</div>

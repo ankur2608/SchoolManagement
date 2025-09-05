@@ -1,0 +1,196 @@
+﻿
+@model School_Management.Models.FDefVehicleDetail
+
+<div id="contentSection" class="partial-container" data-url="../FeeManagement/VehicleDetails">
+
+    <div class="container mt-2">
+        <div class="card shadow-lg border-0">
+            <div class="card-header text-white text-center" style="background: teal;">
+                <h5 class="mb-0" style="font-weight: bold;"> <i class="fas fa-car"></i>&nbsp; Define Vehicle Details</h5>
+            </div>
+
+            <div class="card-body p-4">
+
+
+                @using (Html.BeginForm("VehicleDetails", "FeeManagement", FormMethod.Post))
+                {
+                    if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @Html.AntiForgeryToken()
+            <div class="row g-4">
+                <div class="col-md-3"></div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.RadioButtonFor(m => m.OwnerType, "School", new { @checked = "checked" }) Vehicle Owner School
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        @Html.RadioButtonFor(m => m.OwnerType, "Vendor") Vendor
+                    </div>
+                </div>
+                <div class="col-md-2"></div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="VehicleType" class="form-label" style="font-weight: 600;">Vehicle Type</label>
+                        @Html.DropDownListFor(m => m.VehicleType, ViewBag.Vehicles as SelectList, "-- Select Vehicle --", new { @class = "form-control form-control-sm shadow-sm", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="VehicleName" class="form-label" style="font-weight: 600;">Vehicle Name</label>
+                        @Html.TextBox("VehicleName", null, new { @class = "form-control form-control-sm shadow-sm", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="VehicleRegNo" class="form-label" style="font-weight: 600;">Vehicle Reg. No.</label>
+                        @Html.TextBox("VehicleRegNo", null, new { @class = "form-control form-control-sm shadow-sm", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="DriverName" class="form-label" style="font-weight: 600;">Driver Name</label>
+                        @Html.TextBox("DriverName", null, new { @class = "form-control form-control-sm shadow-sm", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="DriverMobNo" class="form-label" style="font-weight: 600;">Driver Mobile No.</label>
+                        @Html.TextBox("DriverMobNo", null, new
+                        {
+                            @class = "form-control form-control-sm shadow-sm",
+                       @type = "text",
+                       @maxlength = "10",
+                       @oninput = "this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);",
+                            required = "required"
+                        })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="GPSNo" class="form-label" style="font-weight: 600;">GPS No.</label>
+                        @Html.TextBox("GPSNo", null, new { @class = "form-control form-control-sm shadow-sm", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="RegDate" class="form-label" style="font-weight: 600;">Registration Date</label>
+                        @Html.TextBox("RegDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="RegDueDate" class="form-label" style="font-weight: 600;">Registration Due Date</label>
+                        @Html.TextBox("RegDueDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="FitnessDate" class="form-label" style="font-weight: 600;">Fitness Date</label>
+                        @Html.TextBox("FitnessDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="FitnessDueDate" class="form-label" style="font-weight: 600;">Fitness Due Date</label>
+                        @Html.TextBox("FitnessDueDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="TaxDate" class="form-label" style="font-weight: 600;">Tax Date</label>
+                        @Html.TextBox("TaxDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="TaxDueDate" class="form-label" style="font-weight: 600;">Tax Due Date</label>
+                        @Html.TextBox("TaxDueDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="PollutionDate" class="form-label" style="font-weight: 600;">Pollution Date</label>
+                        @Html.TextBox("PollutionDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="PollutionDueDate" class="form-label" style="font-weight: 600;">Pollution Due Date</label>
+                        @Html.TextBox("PollutionDueDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="PermitDate" class="form-label" style="font-weight: 600;">Permit Date</label>
+                        @Html.TextBox("PermitDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="PermitDueDate" class="form-label" style="font-weight: 600;">Permit Due Date</label>
+                        @Html.TextBox("PermitDueDate", null, new { @class = "form-control form-control-sm shadow-sm", type = "date", required = "required" })
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="VendorType" class="form-label" style="font-weight: 600;">Vendor</label>
+                        @Html.DropDownListFor(m => m.VendorType, new List<SelectListItem>
+                        {
+                            new SelectListItem {  Text = "Stationery" },
+                            new SelectListItem {  Text = "Electronics" },
+                            new SelectListItem {  Text = "Furniture" },
+                            new SelectListItem {  Text = "Lab Equipment" },
+                            new SelectListItem {  Text = "Sports Equipment" },
+                            new SelectListItem {  Text = "N/A" }
+                        }, "-- Select Vendor --", new { @class = "form-control form-control-sm shadow-sm", required = "required" })
+                    </div>
+                </div>
+
+                <div class="col-12 text-center">
+                    <br />
+                    <button type="submit" class="btn btn-outline-success px-2 py-1 btn-sm " style="font-weight: bold; ">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+
+                    <button type="button" class="btn btn-outline-info px-2 py-1 btn-sm" style="font-weight: bold;" onclick="viewSubCategories()">
+                        <i class="fas fa-eye"></i> View
+                    </button>
+
+                    <button type="button" class="btn btn-outline-warning px-2 py-1 btn-sm" style="font-weight: bold;" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+
+                    <button type="reset" class="btn btn-outline-danger px-2 py-1 btn-sm" style="font-weight: bold;">
+                        <i class="fas fa-times"></i> Reset
+                    </button>
+                </div>
+
+                <script>
+                    function viewItems() {
+                        window.location.href = '@Url.Action("ViewItem", "FeeManagement")';
+                    }
+                </script>
+
+
+            </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,639 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <title>@ViewBag.Title</title>
+    <link rel="shortcut icon" href="../Content/assets/img/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../Content/assets/plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/simple-calendar/simple-calendar.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/datatables/datatables.min.css">
+    <link rel="stylesheet" href="../Content/assets/css/bootstrap-datetimepicker.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fullcalendar/fullcalendar.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/summernote/dist/summernote-bs4.css">
+    <link rel="stylesheet" href="../Content/assets/css/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    @RenderSection("head", required: false)
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="header">
+            <div class="header-left">
+                <a href="" class="logo">
+                    <img src="../Content/assets/img/logo.png" alt="Logo">
+                </a>
+                <a href="" class="logo logo-small">
+                    <img src="../Content/assets/img/logo-small.png" alt="Logo" width="30" height="30">
+                </a>
+            </div>
+            <a href="javascript:void(0);" id="toggle_btn">
+                <i class="fas fa-align-left"></i>
+            </a>
+            <div class="top-nav-search">
+                <form>
+                    <input type="text" class="form-control" placeholder="Search here">
+                    <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <a class="mobile_btn" id="mobile_btn">
+                <i class="fas fa-bars"></i>
+            </a>
+            <ul class="nav user-menu">
+
+
+                <li class="nav-item dropdown">
+                    <a href="#" class="dropdown-toggle nav-link d-flex align-items-center" data-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-th-large mr-1"></i>
+                        <span class="font-weight-semibold">Dashboards</span>
+                        <i class="fas ml-1 small text-muted"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in rounded border-0 p-2" style="min-width: 250px;">
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Admin")">
+                            <i class="fas fa-chart-line text-primary mr-2"></i> Admin Dashboard
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Timetable")">
+                            <i class="fas fa-calendar-alt text-success mr-2"></i> TimeTable
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Stock")">
+                            <i class="fas fa-boxes text-warning mr-2"></i> Stock
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","AdmissionManager")">
+                            <i class="fas fa-user-plus text-info mr-2"></i> Admission Manager
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded py-2 px-3 hover-bg" href="@Url.Action("Dashboard","FeeManagement")">
+                            <i class="fas fa-money-bill-wave text-danger mr-2"></i> Travel Management
+                        </a>
+                    </div>
+                </li>
+
+
+                <li class="nav-item dropdown noti-dropdown">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <i class="far fa-bell"></i> <span class="badge badge-pill">3</span>
+                    </a>
+                    <div class="dropdown-menu notifications">
+                        <div class="topnav-dropdown-header">
+                            <span class="notification-title">Notifications</span>
+                            <a href="javascript:void(0)" class="clear-noti"> Clear All </a>
+                        </div>
+                        <div class="noti-content">
+                            <ul class="notification-list">
+                                <li class="notification-message">
+                                    <a href="#">
+                                        <div class="media">
+                                            <span class="avatar avatar-sm">
+                                                <img class="avatar-img rounded-circle" alt="User Image" src="../Content/assets/img/profiles/avatar-02.jpg">
+                                            </span>
+                                            <div class="media-body">
+                                                <p class="noti-details"><span class="noti-title">Carlson Tech</span> has approved <span class="noti-title">your estimate</span></p>
+                                                <p class="noti-time"><span class="notification-time">4 mins ago</span></p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="notification-message">
+                                    <a href="#">
+                                        <div class="media">
+                                            <span class="avatar avatar-sm">
+                                                <img class="avatar-img rounded-circle" alt="User Image" src="../Content/assets/img/profiles/avatar-11.jpg">
+                                            </span>
+                                            <div class="media-body">
+                                                <p class="noti-details"><span class="noti-title">International Software Inc</span> has sent you a invoice in the amount of <span class="noti-title">$218</span></p>
+                                                <p class="noti-time"><span class="notification-time">6 mins ago</span></p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="notification-message">
+                                    <a href="#">
+                                        <div class="media">
+                                            <span class="avatar avatar-sm">
+                                                <img class="avatar-img rounded-circle" alt="User Image" src="../Content/assets/img/profiles/avatar-17.jpg">
+                                            </span>
+                                            <div class="media-body">
+                                                <p class="noti-details"><span class="noti-title">John Hendry</span> sent a cancellation request <span class="noti-title">Apple iPhone XR</span></p>
+                                                <p class="noti-time"><span class="notification-time">8 mins ago</span></p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="notification-message">
+                                    <a href="#">
+                                        <div class="media">
+                                            <span class="avatar avatar-sm">
+                                                <img class="avatar-img rounded-circle" alt="User Image" src="../Content/assets/img/profiles/avatar-13.jpg">
+                                            </span>
+                                            <div class="media-body">
+                                                <p class="noti-details"><span class="noti-title">Mercury Software Inc</span> added a new product <span class="noti-title">Apple MacBook Pro</span></p>
+                                                <p class="noti-time"><span class="notification-time">12 mins ago</span></p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="topnav-dropdown-footer">
+                            <a href="#">View all Notifications</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown has-arrow">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <span class="user-img"><img class="rounded-circle" src="@ViewBag.StudentPhoto" width="40" height="40" alt="Ryan Taylor"></span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="user-header">
+                            <div class="avatar avatar-sm">
+                                @if (!string.IsNullOrEmpty(ViewBag.StudentPhoto))
+                                {
+                                    <img src="@ViewBag.StudentPhoto" alt="User Image" class="avatar-img rounded-circle" />
+                                }
+                                else
+                                {
+                                    <img src="~/Content/assets/img/profiles/default-avatar.jpg" alt="User Image" class="avatar-img rounded-circle" />
+                                }
+                            </div>
+                            <div class="user-text">
+                                <h6>
+                                    @if (!string.IsNullOrEmpty(ViewBag.UserName))
+                                    {
+                                        @ViewBag.UserName
+                                    }
+                                    else
+                                    {
+                                        <span>Guest</span>
+                                    }
+                                </h6>
+                                <p class="text-muted mb-0">
+                                    @if (Session["UserId"] != null)
+                                    {
+                                        @Session["UserId"]
+                                    }
+                                    else
+                                    {
+                                        <span>User ID</span>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                        <a class="dropdown-item" href="@Url.Action("StudentProfile","Student")">My Profile</a>
+                        <a class="dropdown-item" href="@Url.Action("Logout","Home")">Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-inner slimscroll">
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul class="sidebar-menu">
+                    </ul>
+
+                    <ul>
+                        <li class="menu-title"><span>Stock-Manager DashBoard</span></li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-globe"></i> <span>Global Masters</span> <span class="menu-arrow"></span></a>
+                            <ul class="submenu-list">
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefCategory", "Stock")">Define Item Category</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefSubCategory","Stock")">Define Items Sub Category</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefUnit","Stock")">Define Unit</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefItem","Stock")">Define Item</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Define Brand Name</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefSection","Stock")">Define Stock Section</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefCostCenter","Stock")">Define Stock Cost Center</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefStatusMaster","Stock")">Define Item Status Master</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefAllocationMaster","Stock")">Define Allocation Master</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefVerificationMaster","Stock")">Define Verification Title Master</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-cog"></i> <span>Master Settings</span> <span class="menu-arrow"></span></a>
+                            <ul class="submenu-list">
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("ChangeYear", "Stock")">Change Academic Year</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("StockMasterSetting","Stock")">Stock Master Setting</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("BarcodeAndUID","Stock")">Barcode & Item UID Settings</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("Notification","Stock")">Notification Scheduler</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("StockReminderDetail","Stock")">Set Stock Reminder Details</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-user-cog"></i> <span>Stock</span> <span class="menu-arrow"></span></a>
+                            <ul class="submenu-list">
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefCategory", "Stock")">Asset Opening Entry</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefSubCategory","Stock")">Opening Qty</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefUnit","Stock")">Requisition Order</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefItem","Stock")">Pruchase Return Entry</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Stock In Entry</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Stock Bill Entry</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Stock Issue</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Multiple Stock Issue</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Stock Return</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Stock Return Item Wise</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Stock Destroy</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Stock Repair</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Stock Receive</a></li>
+                                <li class="submenu">
+                                    <a href="#"><span>Assets Verification</span> <span class="menu-arrow"></span></a>
+                                    <ul class="submenu-list">
+                                        <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefCategory", "Stock")">Item Details Entry</a></li>
+                                        <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefSubCategory","Stock")">Update Item Details Entry</a></li>
+                                        <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Verification Item Details</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Item Entry</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-chart-line"></i> <span>Reports</span> <span class="menu-arrow"></span></a>
+                            <ul class="submenu-list">
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefCategory", "Stock")">Stock Opening Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefSubCategory","Stock")">Purchase Order Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefUnit","Stock")">Stock In Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefItem","Stock")">Stock Bill Entry Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefBrandName","Stock")">Employee Return Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefCategory", "Stock")">Stock Issue Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefSubCategory","Stock")">Other Return Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefUnit","Stock")">Stock Section and Cost Center Wise</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefItem","Stock")">Stock Ledger Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefCategory", "Stock")">Cumulative Stock Statement Value Wise</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefSubCategory","Stock")">Active Stock Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefUnit","Stock")">Max Stock Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefItem","Stock")">Min Stock Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefCategory", "Stock")">Challan Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefSubCategory","Stock")">Item Master Report</a></li>
+                                <li><a href="#" class="loadPartialView" data-url="@Url.Action("DefUnit","Stock")">Purchase Return Report</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="page-wrapper">
+            <div class="content container-fluid">
+
+                <!-- ✅ 1. Full Page Content -->
+                <div id="fullPageContent">
+                    @RenderBody()
+                </div>
+
+                <!-- ✅ 2. Partial View AJAX Load Karne Ke Liye -->
+                <div id="contentSection" style="display:none;">
+                    <!-- Tabs Wrapper with Better Navigation Icons -->
+                    <div class="tabs-wrapper">
+                        <div class="scroll-btn left-btn">&#171;</div>  <!-- « Left Button -->
+                        <div class="tabs-container">
+                            <ul class="nav nav-tabs" id="dynamicTabs" role="tablist">
+                            </ul>
+                        </div>
+                        <div class="scroll-btn right-btn">&#187;</div>  <!-- » Right Button -->
+                    </div>
+
+                    <div id="tabContent" class="tab-content">
+                    </div>
+                </div>
+
+
+            </div>
+            <footer>
+                <p>Copyright © 2025 TTSPL . All Rights Reserved.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="../Content/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="../Content/assets/js/popper.min.js"></script>
+    <script src="../Content/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="../Content/assets/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/apexcharts.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/chart-data.js"></script>
+    <script src="../Content/assets/plugins/simple-calendar/jquery.simple-calendar.js"></script>
+    <script src="../Content/assets/js/calander.js"></script>
+    <script src="../Content/assets/plugins/datatables/datatables.min.js"></script>
+    <script src="../Content/assets/js/circle-progress.min.js"></script>
+    <script src="../Content/assets/js/moment.min.js"></script>
+    <script src="../Content/assets/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="../Content/assets/js/jquery-ui.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/fullcalendar.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/jquery.fullcalendar.js"></script>
+    <script src="../Content/assets/plugins/summernote/dist/summernote-bs4.min.js"></script>
+    <script src="../Content/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="../Content/assets/js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="../Scripts/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            var $tabsContainer = $(".tabs-container");
+
+            $(".left-btn").click(function () {
+                $tabsContainer.animate({ scrollLeft: "-=150px" }, 300);
+            });
+
+            $(".right-btn").click(function () {
+                $tabsContainer.animate({ scrollLeft: "+=150px" }, 300);
+            });
+
+            function scrollToActiveTab() {
+                var $activeTab = $(".nav-tabs .active");
+                if ($activeTab.length) {
+                    var tabPosition = $activeTab.position().left + $tabsContainer.scrollLeft();
+                    var containerWidth = $tabsContainer.width();
+                    var tabWidth = $activeTab.outerWidth();
+
+                    if (tabPosition + tabWidth > containerWidth || tabPosition < $tabsContainer.scrollLeft()) {
+                        $tabsContainer.animate({ scrollLeft: tabPosition - containerWidth / 2 }, 400);
+                    }
+                }
+            }
+
+            $(document).on("click", ".nav-link", function () {
+                setTimeout(scrollToActiveTab, 200);
+            });
+
+            $(document).on("click", ".loadPartialView", function () {
+                setTimeout(scrollToActiveTab, 400);
+            });
+
+            $(".submenu-list").on("click", ".loadPartialView", function (e) {
+                e.preventDefault();
+                var url = $(this).data("url");
+                var viewName = $(this).text();
+
+                var tabId = 'tab-' + viewName.replace(/\s+/g, '-').toLowerCase();
+                var tabContentId = 'content-' + tabId;
+
+                if ($('#' + tabId).length === 0) {
+                    $('#dynamicTabs').append(
+                        '<li class="nav-item" role="presentation">' +
+                        '<a class="nav-link" id="' + tabId + '" data-bs-toggle="tab" href="#' + tabContentId + '" role="tab">' + viewName +
+                        ' <button type="button" class="close-tab" data-tab-id="' + tabId + '" style="border: none; background: none; color: #999; font-size: 20px;">&times;</button>' +
+                        '</a>' +
+                        '</li>'
+                    );
+                    $('#tabContent').append(
+                        '<div class="tab-pane fade" id="' + tabContentId + '" role="tabpanel"></div>'
+                    );
+                }
+
+                $('.tab-pane').removeClass('show active');
+                $('#' + tabContentId).addClass('show active');
+
+                $.get(url, function (data) {
+                    $('#' + tabContentId).html(data);
+                });
+
+                $(".nav-link").removeClass("active");
+                $('#' + tabId).addClass("active");
+
+                $("#contentSection").show();
+
+                $("#fullPageContent").hide();
+
+                window.history.replaceState({}, '', 'Dashboard');
+
+            });
+
+            $(document).on("click", ".close-tab", function (e) {
+                e.stopPropagation();
+                var tabId = $(this).data("tab-id");
+                var $tabToClose = $('#' + tabId).parent();
+                var $nextTab = $tabToClose.next().find('.nav-link');
+                var $prevTab = $tabToClose.prev().find('.nav-link');
+
+                $tabToClose.remove();
+                $('#' + 'content-' + tabId).remove();
+
+                if ($nextTab.length) {
+                    $nextTab.addClass("active");
+                    var nextContentId = 'content-' + $nextTab.attr('id');
+                    $('#' + nextContentId).addClass("show active");
+                }
+                else if ($prevTab.length) {
+                    $prevTab.addClass("active");
+                    var prevContentId = 'content-' + $prevTab.attr('id');
+                    $('#' + prevContentId).addClass("show active");
+                }
+                else {
+                    $("#contentSection").hide();
+                    $("#fullPageContent").show();
+                }
+            });
+
+            $(document).on('click', '.nav-link', function (e) {
+                e.preventDefault();
+                var tabId = $(this).attr('id');
+                var contentId = 'content-' + tabId;
+
+
+                $(".nav-link").removeClass("active");
+                $(".tab-pane").removeClass("show active");
+
+                $(this).addClass("active");
+                $("#" + contentId).addClass("show active");
+            });
+
+
+            $("a:not(.loadPartialView)").click(function () {
+                $("#contentSection").hide();
+                $("#fullPageContent").show();
+            });
+
+            $(document).on("submit", "form", function (e) {
+                e.preventDefault();
+                var form = $(this);
+                var activeTabId = $(".nav-link.active").attr('id');
+                var activeContentId = 'content-' + activeTabId;
+                $.ajax({
+                    type: form.attr("method"),
+                    url: form.attr("action"),
+                    data: form.serialize(),
+                    success: function (response) {
+                        $("#" + activeContentId).html(response);
+
+                        $("#" + activeTabId).addClass("active");
+                        $("#" + activeContentId).addClass("show active");
+
+                        setTimeout(function () {
+                            $("form")[0].reset();
+                        }, 100);
+                    }
+                });
+            });
+
+            $(document).on("click", "button[type='reset']", function () {
+                $("form")[0].reset();
+            });
+
+            $(document).ready(function () {
+                $('[data-bs-toggle="tooltip"]').tooltip();
+            });
+        });
+    </script>
+
+
+
+
+
+
+</body>
+</html>
+
+<style>
+    .tabs-wrapper {
+        display: flex;
+        align-items: center;
+        position: relative;
+        background: #f8f9fa;
+        /*        padding: 5px 0;*/
+        /*        border-bottom: 2px solid #ddd;*/
+    }
+
+    .tabs-container {
+        overflow-x: auto;
+        white-space: nowrap;
+        flex-grow: 1;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+    .nav-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+    }
+
+    .scroll-btn {
+        background: white;
+        color: black;
+        padding: 5px 5px;
+        font-size: 25px;
+        cursor: pointer;
+        border-radius: 2px;
+        transition: 0.3s;
+        user-select: none;
+    }
+
+        .scroll-btn:hover {
+            background: #0056b3;
+        }
+
+    /* Sidebar Menu Styling */
+    .sidebar-menu {
+        list-style: none;
+        padding: 0;
+    }
+
+        .sidebar-menu li {
+            margin: 8px 0;
+        }
+
+            /* Default Style */
+            .sidebar-menu li a {
+                display: flex;
+                align-items: center;
+                padding: 12px 18px;
+                font-size: 16px;
+                font-weight: 600;
+                color: #ffffff;
+                border-radius: 8px;
+                text-decoration: none;
+                background: linear-gradient(90deg, #1a1a2e, #16213e);
+                transition: all 0.3s ease-in-out;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+                position: relative;
+                overflow: hidden;
+            }
+
+                /* Add Icon Styling */
+                .sidebar-menu li a i {
+                    font-size: 20px;
+                    margin-right: 12px;
+                    color: #ffcc70;
+                    transition: transform 0.3s ease, color 0.3s;
+                }
+
+                /* Hover Effects */
+                .sidebar-menu li a:hover {
+                    background: linear-gradient(90deg, #0f3460, #533483);
+                    transform: translateX(5px);
+                    box-shadow: 0 4px 15px rgba(83, 52, 131, 0.4);
+                }
+
+                    .sidebar-menu li a:hover i {
+                        transform: scale(1.1);
+                        color: #ffcc70;
+                    }
+
+                /* Active Link Styling */
+                .sidebar-menu li a.active {
+                    background: linear-gradient(90deg, #533483, #e94560);
+                    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.5);
+                }
+
+                /* Glowing Edge Effect */
+                .sidebar-menu li a::before {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 5px;
+                    bottom: 0;
+                    left: 0;
+                    background: linear-gradient(90deg, #ffcc70, #e94560);
+                    transform: scaleX(0);
+                    transition: transform 0.3s ease-in-out;
+                }
+
+                .sidebar-menu li a:hover::before {
+                    transform: scaleX(1);
+                }
+
+    .sidebar {
+        background-color: #f7f7fa;
+        border-right: 1px solid #ececf5;
+        bottom: 0;
+        left: 0;
+        margin-top: 0;
+        position: fixed;
+        top: 60px;
+        transition: all 0.2s ease-in-out 0s;
+/*        width: 250px;*/
+        z-index: 1001;
+    }
+
+/*    .header .header-left {
+        width: 250px;
+    }
+
+    .page-wrapper {
+        margin-left: 239px;
+        padding-bottom: 20px;
+    }*/
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .main-wrapper {
+        flex: 1;
+    }
+
+    footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+</style>

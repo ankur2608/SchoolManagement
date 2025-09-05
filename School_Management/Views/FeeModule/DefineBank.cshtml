@@ -1,0 +1,331 @@
+﻿@model School_Management.Models.BankDetail
+@{
+    ViewBag.Title = "Define Bank";
+}
+<!-- ✅ STYLES -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" rel="stylesheet" />
+
+<!-- ✅ SCRIPTS (Order matters!) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    .form-section {
+        max-width: 900px;
+        margin: auto;
+        padding: 2rem;
+        background-color: #f9f9f9;
+        border-radius: 16px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-title {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-weight: bold;
+        color: #0d6efd;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .btn {
+        min-width: 100px;
+    }
+
+    .border-danger {
+        border: 2px solid red !important;
+    }
+
+    .field-validation-error {
+        color: red;
+        font-size: 0.9rem;
+        margin-bottom: 0.3rem;
+    }
+</style>
+
+@if (ViewBag.Message != null)
+{
+    string toastClass = ViewBag.MessageType == "success" ? "bg-success" : "bg-danger";
+    <div class="toast show text-white @toastClass position-fixed top-0 end-0 m-3" role="alert">
+        <div class="toast-header text-white @toastClass">
+            <strong class="me-auto">@ViewBag.MessageType?.ToString().ToUpper()</strong>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">@ViewBag.Message</div>
+    </div>
+}
+
+<div class="form-section">
+    <h3 class="form-title">Define Bank</h3>
+    @using (Html.BeginForm("DefineBank", "FeeModule", FormMethod.Post, new { id = "defineBankForm" }))
+    {
+        @Html.AntiForgeryToken()
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.BankName)
+                @Html.ValidationMessageFor(m => m.BankName)
+                @Html.TextBoxFor(m => m.BankName, new { @class = "form-control required-field", id = "BankName" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.AccountNumber)
+                @Html.ValidationMessageFor(m => m.AccountNumber)
+                @Html.TextBoxFor(m => m.AccountNumber, new { @class = "form-control required-field", id = "AccountNumber", maxlength = 12, oninput = "this.value=this.value.replace(/[^0-9]/g,'');" })
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Mobile)
+                @Html.ValidationMessageFor(m => m.Mobile)
+                @Html.TextBoxFor(m => m.Mobile, new { @class = "form-control required-field", id = "Mobile", maxlength = 10, oninput = "this.value=this.value.replace(/[^0-9]/g,'');" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Address)
+                @Html.ValidationMessageFor(m => m.Address)
+                @Html.TextBoxFor(m => m.Address, new { @class = "form-control required-field", id = "Address" })
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.IFSCCode)
+                @Html.ValidationMessageFor(m => m.IFSCCode)
+                @Html.TextBoxFor(m => m.IFSCCode, new { @class = "form-control required-field", id = "IFSCCode" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.BSRCode)
+                @Html.ValidationMessageFor(m => m.BSRCode)
+                @Html.TextBoxFor(m => m.BSRCode, new { @class = "form-control required-field", id = "BSRCode" })
+            </div>
+        </div>
+        <div class="mb-3 form-check">
+            @Html.CheckBoxFor(m => m.IsSchool, new { @class = "form-check-input", id = "IsSchool" })
+            <label class="form-check-label" for="IsSchool">Is School</label>
+        </div>
+        <div class="action-buttons mb-4">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <button type="reset" class="btn btn-warning">Reset</button>
+        </div>
+    }
+    <div class="action-buttons">
+        <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#bankListModal">View Banks</button>
+    </div>
+</div>
+
+<div class="modal fade" id="bankListModal" tabindex="-1" aria-labelledby="bankListModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Bank List</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered table-hover table-striped" id="bankDataTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Bank Name</th>
+                            <th>Account No.</th>
+                            <th>Mobile</th>
+                            <th>Address</th>
+                            <th>IFSC</th>
+                            @*<th>BSR</th>
+                                <th>Is School</th>*@
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bankListBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;"></div>
+
+<script>
+    function showToast(message, type = 'success') {
+        const bg = type === 'error' ? 'bg-danger' : 'bg-success';
+        const icon = type === 'error' ? '❌' : '✅';
+        const toastHTML = `
+            <div class="toast align-items-center text-white ${bg} border-0 mb-2" role="alert">
+                <div class="d-flex">
+                    <div class="toast-body">${icon} ${message}</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>`;
+        const $container = $('.toast-container');
+        const $toast = $(toastHTML);
+        $container.append($toast);
+        new bootstrap.Toast($toast[0]).show();
+    }
+
+    function loadBankList() {
+        $.ajax({
+            url: '@Url.Action("GetAllBanks", "FeeModule")',
+            method: 'GET',
+            success: function (banks) {
+                const tbody = $('#bankListBody').empty();
+                banks.forEach(b => {
+                    tbody.append(`
+                        <tr data-id="${b.BankId}">
+                            <td contenteditable="true" data-field="BankName">${b.BankName}</td>
+                            <td contenteditable="true" data-field="AccountNumber">${b.AccountNumber}</td>
+                            <td contenteditable="true" data-field="Mobile">${b.Mobile}</td>
+                            <td contenteditable="true" data-field="Address">${b.Address}</td>
+                            <td contenteditable="true" data-field="IFSCCode">${b.IFSCCode}</td>
+                            <td>
+                                <button class="btn btn-sm btn-primary  me-1">💾</button>@*saveBankBtn*@
+                                <button class="btn btn-sm btn-danger deleteBankBtn">🗑️</button>
+                            </td>
+                        </tr>
+                    `);
+                });
+
+                if ($.fn.DataTable.isDataTable('#bankDataTable')) {
+                    $('#bankDataTable').DataTable().destroy();
+                }
+
+                $('#bankDataTable').DataTable({
+                    dom: 'Bfrtip',
+                    buttons: ['excelHtml5', 'print']
+                });
+            },
+            error: () => showToast("Failed to load banks.", 'error')
+        });
+    }
+
+    $('#defineBankForm').on('submit', function (e) {
+        let hasError = false;
+        $('.required-field').removeClass('border-danger');
+
+        const mobile = $('#Mobile').val().trim();
+        const account = $('#AccountNumber').val().trim();
+
+        $('.field-validation-error').text(''); // Clear previous errors
+
+        $('.required-field').each(function () {
+            if (!$(this).val().trim()) {
+                $(this).addClass('border-danger');
+                hasError = true;
+            }
+        });
+
+        if (!/^\d{10}$/.test(mobile)) {
+            $('#Mobile').addClass('border-danger');
+            showToast("Mobile number must be exactly 10 digits.", 'error');
+            hasError = true;
+        }
+
+        if (!/^\d{12}$/.test(account)) {
+            $('#AccountNumber').addClass('border-danger');
+            showToast("Account number must be exactly 12 digits.", 'error');
+            hasError = true;
+        }
+
+        if (hasError) {
+            e.preventDefault();
+            showToast("Please correct the highlighted fields.", 'error');
+        }
+    });
+
+    $(document).ready(function () {
+        // Force numeric input
+        $('#Mobile, #AccountNumber').on('input', function () {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        $('#bankListModal').on('shown.bs.modal', loadBankList);
+
+        $(document).on('click', '.saveBankBtn', function () {
+            const row = $(this).closest('tr');
+            const id = row.data('id');
+            const data = { BankId: id };
+            let hasError = false;
+
+            row.find('[contenteditable]').removeClass('border-danger');
+
+            row.find('[contenteditable]').each(function () {
+                const field = $(this).data('field');
+                const value = $(this).text().trim();
+                data[field] = value;
+
+                if (["BankName", "AccountNumber", "IFSCCode", "BSRCode"].includes(field) && !value) {
+                    $(this).addClass('border-danger');
+                    hasError = true;
+                }
+
+                if (field === 'Mobile' && value && !/^[0-9]{10}$/.test(value)) {
+                    $(this).addClass('border-danger');
+                    hasError = true;
+                    showToast("Mobile number must be 10 digits.", 'error');
+                }
+            });
+
+            const currentName = data['BankName'].toLowerCase();
+            let isDuplicate = false;
+            $('#bankListBody tr').each(function () {
+                const name = $(this).find('[data-field="BankName"]').text().trim().toLowerCase();
+                const otherId = $(this).data('id');
+                if (name === currentName && otherId !== id) {
+                    isDuplicate = true;
+                    return false;
+                }
+            });
+
+            if (isDuplicate) {
+                showToast("Duplicate bank name found.", 'error');
+                row.find('[data-field="BankName"]').addClass('border-danger');
+                return;
+            }
+
+            data.IsSchool = row.find('.isSchoolCheck').is(':checked');
+
+            if (hasError) {
+                showToast("Please fill all required fields.", 'error');
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("UpdateBank", "FeeModule")',
+                method: 'POST',
+                data: data,
+                success: function (res) {
+                    if (res.success) showToast("Bank updated.");
+                    else showToast("Update failed.", 'error');
+                },
+                error: () => showToast("Error saving bank.", 'error')
+            });
+        });
+
+        $(document).on('click', '.deleteBankBtn', function () {
+            if (!confirm("Are you sure you want to delete this bank?")) return;
+            const row = $(this).closest('tr');
+            const id = row.data('id');
+
+            $.ajax({
+                url: '@Url.Action("DeleteBank", "FeeModule")',
+                type: 'POST',
+                data: { id: id },
+                success: function (res) {
+                    if (res.success) {
+                        row.remove();
+                        showToast(res.message || "Bank deleted.");
+                    } else {
+                        showToast("Could not delete bank.", 'error');
+                    }
+                },
+                error: () => showToast("Deletion failed.", 'error')
+            });
+        });
+    });
+</script>
+

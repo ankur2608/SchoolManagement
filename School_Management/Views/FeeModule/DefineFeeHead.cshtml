@@ -1,0 +1,90 @@
+﻿
+@model School_Management.Models.FeeHead
+
+@{
+    ViewBag.Title = "Define Fee Head";
+    var headTypes = new[] { "Monthly", "One-time", "Exam", "Other" };
+    var categoryTypes = new[] { "Tuition", "Admission", "Transport", "Hostel" };
+    var ledgerOptions = new[] { "Main Ledger", "Scholarship Ledger", "Misc" };
+
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+@if (ViewBag.Message != null)
+{
+    string toastClass = ViewBag.MessageType == "success" ? "bg-success" : "bg-danger";
+    <div class="toast show text-white @toastClass position-fixed top-0 end-0 m-3" role="alert">
+        <div class="toast-header text-white @toastClass">
+            <strong class="me-auto">@ViewBag.MessageType?.ToString().ToUpper()</strong>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">@ViewBag.Message</div>
+    </div>
+}
+
+<h3 class="mb-4">Define Fee Head</h3>
+
+@using (Html.BeginForm("DefineFeeHead", "FeeModule", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.HeadName)
+            @Html.TextBoxFor(m => m.HeadName, new { @class = "form-control" })
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.HeadPrintName)
+            @Html.TextBoxFor(m => m.HeadPrintName, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.HeadType)
+            @Html.DropDownListFor(m => m.HeadType, new SelectList(headTypes), "Please Select", new { @class = "form-control" })
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.PriorityNumber)
+            @Html.TextBoxFor(m => m.PriorityNumber, new { @class = "form-control", type = "number" })
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.CategoryType)
+            @Html.DropDownListFor(m => m.CategoryType, new SelectList(categoryTypes), "Please Select", new { @class = "form-control" })
+        </div>
+
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.AccountLedger)
+            @Html.DropDownListFor(m => m.AccountLedger, new SelectList(ledgerOptions), "Select", new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="form-check">
+                @Html.CheckBoxFor(m => m.ShowInCertificate, new { @class = "form-check-input", id = "showCert" })
+                <label class="form-check-label" for="showCert">Show in Certificate</label>
+            </div>
+            <div class="form-check">
+                @Html.CheckBoxFor(m => m.FeeRefundable, new { @class = "form-check-input", id = "feeRefund" })
+                <label class="form-check-label" for="feeRefund">Fee Refundable</label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            @Html.LabelFor(m => m.TallyLedgerName)
+            @Html.TextBoxFor(m => m.TallyLedgerName, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="text-end">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="reset" class="btn btn-warning">Reset</button>
+    </div>
+}
+
+

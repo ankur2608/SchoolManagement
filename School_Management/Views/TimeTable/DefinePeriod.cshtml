@@ -1,0 +1,81 @@
+﻿@model IEnumerable<School_Management.Models.PeriodTimeSetting>
+
+@{
+    ViewBag.Title = "Define Period Time";
+    Layout = "~/Views/Shared/TimeTableDashboard.cshtml";
+}
+
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white text-center" style="background: maroon;">
+            <h5 class="mb-0" style="font-weight: bold;">  @ViewBag.Title</h5>
+        </div>
+        <div class="card-body">
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success text-center">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger text-center">
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <form method="post" action="@Url.Action("SavePeriodTime", "TimeTable")">
+                <p class="text-center text-danger"><strong>Note:</strong> Please enter the time in <strong>'7:00 AM - 8:00 AM'</strong> format. Any other format will be considered invalid.</p>
+
+                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-striped table-bordered">
+                        <thead class="thead-dark" style="position: sticky; top: 0; background: #007bff; z-index: 1000;">
+                            <tr class="bg-primary text-white">
+                                <th style="width: 10%;">S.No</th>
+                                <th style="width: 10%;">Period</th>
+                                <th style="width: 80%;">Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 1; i <= 8; i++)
+                            {
+                                var timeSlot = Model.FirstOrDefault(x => x.Period == i)?.Time ?? "";
+                                <tr class="text-center">
+                                    <td>@i</td>
+                                    <td>
+                                        <input type="hidden" name="Period" value="@i" />
+                                        @i
+                                    </td>
+                                    <td>
+                                        <input type="text" name="Time" value="@timeSlot" class="form-control timepicker" placeholder="Enter Time">
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <br />
+                <div class="form-group text-center">
+                    <button type="submit" class="btn btn-outline-success" onclick="return validateTimeFormat()">Save Period Time</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>function validateTimeFormat() {
+        let timeInputs = document.getElementsByName("Time");
+        let timePattern = /^([1-9]|1[0-2]):[0-5][0-9] (AM|PM) - ([1-9]|1[0-2]):[0-5][0-9] (AM|PM)$/;
+
+        for (let i = 0; i < timeInputs.length; i++) {
+            let timeValue = timeInputs[i].value.trim();
+            if (timeValue !== "" && !timePattern.test(timeValue)) {
+                alert("Invalid time format! Please enter in '7:00 AM - 8:00 AM' format.");
+                return false;
+            }
+        }
+        return true;
+    }</script>

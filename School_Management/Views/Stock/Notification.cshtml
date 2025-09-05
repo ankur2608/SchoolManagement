@@ -1,0 +1,98 @@
+﻿
+@model School_Management.Models.StockNotification
+
+<div id="contentSection" class="partial-container" data-url="../StockManager/Notification">
+
+    <div class="container mt-2">
+        <div class="card shadow-lg border-0">
+            <div class="card-header text-white text-center" style="background: teal;">
+                <h5 class="mb-0" style="font-weight: bold;"> <i class="fas fa-sitemap"></i>&nbsp; Notification Scheduler</h5>
+            </div>
+
+
+
+            <div class="card-body p-4">
+
+
+                @using (Html.BeginForm("Notification", "Stock", FormMethod.Post))
+                {
+                    if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @Html.AntiForgeryToken()
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="NotificationType" class="form-label" style="font-weight: 600;">Notification For</label>
+                                @Html.DropDownListFor(m => m.NotificationType, new List<SelectListItem>
+        {
+            new SelectListItem {  Text = "Stationery - Stock update needed" },
+            new SelectListItem {  Text = "Electronics - Low quantity" },
+            new SelectListItem {  Text = "Furniture - Reorder" },
+            new SelectListItem {  Text = "Lab Equipment - Out of stock" },
+            new SelectListItem {  Text = "Sports Equipment - Restock required" },
+            new SelectListItem {  Text = "N/A" }
+        }, "-- Select Stock Notification --", new { @class = "form-control shadow-sm", required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="FReminder" class="form-label" style="font-weight: 600;">1st Reminder to be sent before (Days)</label>
+                                @Html.TextBox("FReminder", null, new { @class = "form-control shadow-sm" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="SReminder" class="form-label" style="font-weight: 600;">2nd Reminder to be sent before (Days)</label>
+                                @Html.TextBox("SReminder", null, new { @class = "form-control shadow-sm" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="TReminder" class="form-label" style="font-weight: 600;">3rd Reminder to be sent before (Days)</label>
+                                @Html.TextBox("TReminder", null, new { @class = "form-control shadow-sm" })
+                            </div>
+                        </div>
+
+
+                        <div class="col-12 text-center">
+                            <br />
+                            <button type="submit" class="btn btn-outline-success px-2 py-1 btn-sm " style="font-weight: bold; ">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+
+                            <button type="button" class="btn btn-outline-info px-2 py-1 btn-sm" style="font-weight: bold;" onclick="viewNotification()">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+
+                            <button type="reset" class="btn btn-outline-danger px-2 py-1 btn-sm" style="font-weight: bold;">
+                                <i class="fas fa-times"></i> Reset
+                            </button>
+                        </div>
+
+                        <script>
+                    function viewItems() {
+                        window.location.href = '@Url.Action("viewNotification", "Stock")';
+                    }
+                        </script>
+
+
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,96 @@
+﻿@model School_Management.Models.Library
+@{
+    ViewBag.Title = "Add Book";
+
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Add Book</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Library", "Admin")" >Library</a></li>
+                <li class="breadcrumb-item active">Add Book</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+
+                @using (Html.BeginForm("AddBookDetails", "Admin", FormMethod.Post))
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Book Details</span></h5>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Book Name</label>
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Author</label>
+                                @Html.TextBoxFor(m => m.Author, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Quantity</label>
+                                @Html.TextBoxFor(m => m.quantity, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        @*<div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label>Department</label>
+                                    @Html.TextBoxFor(m => m.Department, new { @class = "form-control" })
+                                </div>
+                          </div>*@
+
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label for="ClassId" class="form-label" style="font-weight: 600;">Class</label>
+                            @Html.DropDownList("ClassId", (SelectList)ViewBag.ClassList, "Select a Class", new { @class = "form-control", required = "required" })
+                        </div>
+                    </div>    
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Type</label>
+                                @Html.DropDownListFor(m => m.Type, new SelectList(new[] { "Book", "Magazine", "Journal" }), "Select Type", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Status</label>
+                                @Html.DropDownListFor(m => m.Status, new SelectList(new[] { "In Stock", "Out of Stock" }), "Select Status", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

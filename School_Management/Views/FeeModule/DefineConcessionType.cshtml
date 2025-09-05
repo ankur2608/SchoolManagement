@@ -1,0 +1,108 @@
+﻿@{
+    ViewBag.Title = "Define Concession Type";
+}
+
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <h3 class="mb-4"><i class="fas fa-tags"></i> Define Concession Type</h3>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-success">@ViewBag.Message</div>
+    }
+
+    <form method="post">
+        <div class="form-group row">
+            <label class="col-sm-2 col-form-label font-weight-bold">Concession Type</label>
+            <div class="col-sm-6">
+                <input type="text" name="ConcessionName" id="ConcessionName" class="form-control" placeholder="Enter concession type" required />
+            </div>
+        </div>
+
+        <div class="form-group mt-3">
+            <button type="button" class="btn btn-info" data-toggle="modal" data-target="#concessionModal" onclick="loadConcessions()">
+                <i class="fas fa-eye"></i> View Types
+            </button>
+            <button type="reset" class="btn btn-warning"><i class="fas fa-undo"></i> Reset</button>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
+        </div>
+    </form>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="concessionModal" tabindex="-1" aria-labelledby="concessionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="concessionModalLabel"><i class="fas fa-list"></i> Existing Concession Types</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="concessiontypeList">
+                <div class="text-center text-muted">Loading...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<script>
+    function loadConcessions() {
+        $.get("/FeeModule/ViewConcessionTypes")
+            .done(function (html) {
+                $("#concessiontypeList").html(html);
+            })
+            .fail(function (xhr, status, error) {
+                console.error("Error loading concession types:", error);
+                toastr.error("Failed to load concession types.");
+                $("#concessiontypeList").html('<div class="text-danger">Error loading concession types.</div>');
+            });
+    }
+
+    toastr.options = {
+        closeButton: true,
+        progressBar: true,
+        positionClass: "toast-top-right",
+        timeOut: "2500"
+    };
+
+    $(function () {
+        @if (TempData["ToastError"] != null)
+        {
+            <text>toastr.error('@TempData["ToastError"]');</text>
+        }
+        @if (TempData["ToastSuccess"] != null)
+        {
+            <text>toastr.success('@TempData["ToastSuccess"]');</text>
+        }
+    });
+    $(document).on('click', '.delete-concession', function () {
+        const id = $(this).data('id');
+
+        if (!confirm("Are you sure you want to delete this concession type?")) {
+            return;
+        }
+
+        $.post('/FeeModule/DeleteConcessionType', { id: id })
+            .done(function (res) {
+                if (res.success) {
+                    toastr.success(res.message);
+                    loadConcessions(); // Refresh modal content
+                } else {
+                    toastr.error(res.message);
+                }
+            })
+            .fail(function () {
+                toastr.error("Error deleting concession type.");
+            });
+    });
+
+</script>

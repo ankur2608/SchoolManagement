@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\TTSPL\\Projects\\School_Management\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|d:\\ttspl\\projects\\school_management\\school_management\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|solutionrelative:school_management\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|d:\\ttspl\\projects\\school_management\\school_management\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|solutionrelative:school_management\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Views\\Home\\Login.cshtml",
+              "RelativeDocumentMoniker": "School_Management\\Views\\Home\\Login.cshtml",
+              "ToolTip": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Views\\Home\\Login.cshtml",
+              "RelativeToolTip": "School_Management\\Views\\Home\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-05T18:41:16.471Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Web.config",
+              "RelativeDocumentMoniker": "School_Management\\Web.config",
+              "ToolTip": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Web.config",
+              "RelativeToolTip": "School_Management\\Web.config",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAAAIkAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-09-05T18:36:24.438Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

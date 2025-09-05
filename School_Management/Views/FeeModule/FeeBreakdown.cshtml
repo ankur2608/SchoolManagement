@@ -1,0 +1,22 @@
+﻿
+@model School_Management.Models.StudentFeeMapping
+
+@{
+    ViewBag.Title = "FeeBreakdown";
+}
+<h4>📊 Fee Structure Breakdown</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Head</th><th>Amount</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Tuition Fee</td><td>₹@Model.TuitionFee</td></tr>
+        <tr><td>Transport</td><td>₹@Model.TransportFee</td></tr>
+        <tr><td>Hostel</td><td>₹@Model.HostelFee</td></tr>
+        <tr><td>Lab</td><td>₹@Model.LabFee</td></tr>
+        <tr><td>Others</td><td>₹@Model.MiscFee</td></tr>
+        <tr class="table-primary"><td><strong>Total</strong></td><td><strong>₹@Model.TotalFee</strong></td></tr>
+    </tbody>
+</table>
+
+

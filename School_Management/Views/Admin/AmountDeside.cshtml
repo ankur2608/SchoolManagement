@@ -1,0 +1,50 @@
+﻿@model School_Management.Models.AmountDeside
+
+@{
+    ViewBag.Title = "AmountDeside";
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Amount Deside</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("AmountDeside","Admin")">Amount</a></li>
+                <li class="breadcrumb-item active">Amount Deside</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                @using (Html.BeginForm("AmountDeside", "Admin", FormMethod.Post))
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Payment Head</span></h5>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Payment Type</label>
+                                @Html.DropDownListFor(m => m.paytype, (IEnumerable<SelectListItem>)ViewBag.PayHeads, "Select Pay Type", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Amount</label>
+                                @Html.TextBoxFor(m => m.amount, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 ">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

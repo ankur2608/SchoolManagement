@@ -1,0 +1,86 @@
+﻿@model School_Management.Models.OthrStfdetail
+
+@{
+    ViewBag.Title = "Edit Non-Teaching Staff";
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Edit Non-Teaching Staff</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="non-teaching-staff.html">Edit-Teaching Staff</a></li>
+                <li class="breadcrumb-item active">Edit Non-Teaching Staff</li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                @using (Html.BeginForm("EditNonTeachingStaff", "Teacher", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                <div class="row">
+                    <div class="col-12">
+                        <h5 class="form-title"><span>Edit Non-Teaching Staff Information</span></h5>
+                    </div>
+                    <input type="hidden" value="@Model.StaffId" name="StaffId" />
+                    @*<div class="col-12 col-sm-6">
+            <div class="form-group">
+                <label>Staff ID</label>
+                @Html.TextBoxFor(m => m.StaffId, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>*@
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Name</label>
+                            @Html.TextBoxFor(m => m.name, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            @Html.DropDownListFor( m => m.gender,new SelectList( new[] { "Male", "Female", "Others" },Model.gender ), "Select Gender", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Father's Name</label>
+                            @Html.TextBoxFor(m => m.father_name, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Joining Date</label>
+                            @Html.TextBoxFor(m => m.appoint_date, new { @class = "form-control", type = "date", Value = Model.appoint_date.HasValue ? Model.appoint_date.Value.ToString("yyyy-MM-dd") : "" })
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Designation</label>
+                            @Html.TextBoxFor(m => m.designation, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Department</label>
+                            @Html.TextBoxFor(m => m.dept_name, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            @Html.TextBoxFor(m => m.mobileno, new { @class = "form-control", @type = "tel", @maxlength = "10", @oninput = "this.value = this.value.replace(/[^0-9]/g, '')" })
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Update Staff</button>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

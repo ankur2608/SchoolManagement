@@ -1,0 +1,2461 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="SchoolManagementModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="AcademicYear">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AcademicYearName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AcademicYearSetting">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AcademicYear" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="FinancialYear" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SchoolName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AddClass">
+    <Key>
+      <PropertyRef Name="ClassId" />
+    </Key>
+    <Property Name="ClassId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ClassName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="FeeMasters" Relationship="SchoolManagementModel.FK__FeeMaster__Class__51851410" FromRole="AddClass" ToRole="FeeMaster" />
+  </EntityType>
+  <EntityType Name="AddSection">
+    <Key>
+      <PropertyRef Name="SectionId" />
+    </Key>
+    <Property Name="SectionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SectionName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ClassId" Type="Int32" />
+    <Property Name="ClassName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="WorkingDays_PW" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Periods_PD" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Recess1_PW" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Recess2_PW" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="WingName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="FeeMasters" Relationship="SchoolManagementModel.FK__FeeMaster__Secti__52793849" FromRole="AddSection" ToRole="FeeMaster" />
+  </EntityType>
+  <EntityType Name="AddTotalFee">
+    <Key>
+      <PropertyRef Name="TotalFeeId" />
+    </Key>
+    <Property Name="TotalFeeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="FeeType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MonthlyFee" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="YearlyFee" Type="Decimal" Precision="21" Scale="2" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="Deleted" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="AddWing">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="WingName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Alert">
+    <Key>
+      <PropertyRef Name="AlertId" />
+    </Key>
+    <Property Name="AlertId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Category" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Recipients" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Body" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="AlertTime" Type="DateTime" Precision="3" />
+    <Property Name="Upload" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Allocation">
+    <Key>
+      <PropertyRef Name="AllocationId" />
+    </Key>
+    <Property Name="AllocationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="roll_no" Type="Int32" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MobileNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="AllocationType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Delete" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="AmountDeside">
+    <Key>
+      <PropertyRef Name="amountid" />
+    </Key>
+    <Property Name="amountid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="paytype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="amount" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Assignment">
+    <Key>
+      <PropertyRef Name="AssignmentId" />
+    </Key>
+    <Property Name="AssignmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Class" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="Section" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="TeacherId" Type="Int32" />
+    <Property Name="Session" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="Type" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Subject" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SubjectName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Tittle" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="MultiSubmit" Type="Boolean" />
+    <Property Name="Document" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="UploadDate" Type="DateTime" Precision="0" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="BarcodeSetting">
+    <Key>
+      <PropertyRef Name="BarcodeId" />
+    </Key>
+    <Property Name="BarcodeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Automatic" Type="Boolean" Nullable="false" />
+    <Property Name="Manual" Type="Boolean" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="BookIssue">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Section" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="RollNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Book_Id" Type="Int32" />
+    <Property Name="Issue_Date" Type="DateTime" Precision="0" />
+    <Property Name="Due_Date" Type="DateTime" Precision="0" />
+    <Property Name="Return_Date" Type="DateTime" Precision="0" />
+    <Property Name="is_Reissued" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Is_Returned" Type="Boolean" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Caste">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CasteName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="SubCastes" Relationship="Self.FK__SubCaste__CasteI__093F5D4E" FromRole="Caste" ToRole="SubCaste" />
+  </EntityType>
+  <EntityType Name="Category">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CategoryName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="IsDefault" Type="Boolean" Nullable="false" />
+    <Property Name="createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Circular">
+    <Key>
+      <PropertyRef Name="CircularId" />
+    </Key>
+    <Property Name="CircularId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="date" Type="DateTime" Precision="0" />
+    <Property Name="Attachment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="session" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+    <Property Name="IsExpired" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Club">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ClubName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Committee">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CommitteeType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Designation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MemberType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ActiveStatus" Type="Boolean" Nullable="false" />
+    <Property Name="StaffName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="FromDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="ToDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Createdate" Type="DateTime" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefAllocationMaster">
+    <Key>
+      <PropertyRef Name="AllocationMasterId" />
+    </Key>
+    <Property Name="AllocationMasterId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AllocationMaster" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefBrandName">
+    <Key>
+      <PropertyRef Name="BrandId" />
+    </Key>
+    <Property Name="BrandId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BrandName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefCategory">
+    <Key>
+      <PropertyRef Name="CategoryId" />
+    </Key>
+    <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefineResource">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Resource" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefItem">
+    <Key>
+      <PropertyRef Name="ItemId" />
+    </Key>
+    <Property Name="ItemId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CategoryId" Type="Int32" Nullable="false" />
+    <Property Name="SubCategoryId" Type="Int32" Nullable="false" />
+    <Property Name="UnitId" Type="Int32" Nullable="false" />
+    <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MinQty" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MaxQty" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReorderQty" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsFixedAsset" Type="Boolean" Nullable="false" />
+    <Property Name="ToVerified" Type="Boolean" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefItemStatusMaster">
+    <Key>
+      <PropertyRef Name="ItemStatusMasterId" />
+    </Key>
+    <Property Name="ItemStatusMasterId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ItemStatusMaster" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefStockCostCenter">
+    <Key>
+      <PropertyRef Name="StockCostCenterId" />
+    </Key>
+    <Property Name="StockCostCenterId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CostCenterName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefStockSection">
+    <Key>
+      <PropertyRef Name="StockSectionId" />
+    </Key>
+    <Property Name="StockSectionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SectionName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefStream">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StreamName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefUnit">
+    <Key>
+      <PropertyRef Name="UnitId" />
+    </Key>
+    <Property Name="UnitId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UnitName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ShortName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefVerificationMaster">
+    <Key>
+      <PropertyRef Name="VerificationId" />
+    </Key>
+    <Property Name="VerificationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="VerificationTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DiscountFee">
+    <Key>
+      <PropertyRef Name="DiscountId" />
+    </Key>
+    <Property Name="DiscountId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="roll_no" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Year" Type="Int32" />
+    <Property Name="Section" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Discount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="AfterDiscount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="DueMonth" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TotalPay" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Deleted" Type="Boolean" />
+    <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="LateFee" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PaidDate" Type="DateTime" Precision="3" />
+    <Property Name="LateFeeDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Enquiry">
+    <Key>
+      <PropertyRef Name="EnquiryId" />
+    </Key>
+    <Property Name="EnquiryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Session" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="EnquiryDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="ReferenceRemark" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="StudentName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DOB" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="AdmissionInClass" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="LastSchool" Type="String" MaxLength="55" FixedLength="false" Unicode="true" />
+    <Property Name="ReasonForLeaving" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="GuardianName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="GuardianAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ContactNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="ContactPerson" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="FatherName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="FatherMobile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="FatherEmail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MotherName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MotherMobile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="MotherEmail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="StudentAddress" Type="String" MaxLength="75" FixedLength="false" Unicode="true" />
+    <Property Name="HowDidYouKnow" Type="String" MaxLength="55" FixedLength="false" Unicode="true" />
+    <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="FeeStructureClass" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="EnquiryFollowUp">
+    <Key>
+      <PropertyRef Name="FollowUpId" />
+    </Key>
+    <Property Name="FollowUpId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="EnquiryNo" Type="Int32" Nullable="false" />
+    <Property Name="StudentName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="FatherName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ContactNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="FatherMobile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="MotherMobile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Source" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Reasons" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Counsellor" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="EnquiryType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="FollowUpDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="FollowUpRemark" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="EnquiryStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModeDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ExamType">
+    <Key>
+      <PropertyRef Name="ExamTypeId" />
+    </Key>
+    <Property Name="ExamTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ExamName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MaximumMarks" Type="Int32" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="FDefTrnsprtGrp">
+    <Key>
+      <PropertyRef Name="TrnsprtGrpId" />
+    </Key>
+    <Property Name="TrnsprtGrpId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DistanceName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DistanceAmount" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DistanceFrom" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DistanceTo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FDefTrnsprtMedium">
+    <Key>
+      <PropertyRef Name="TrnsprtMediumId" />
+    </Key>
+    <Property Name="TrnsprtMediumId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TrnsprtMedium" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FDefVehicleDetail">
+    <Key>
+      <PropertyRef Name="VehicleDetailsId" />
+    </Key>
+    <Property Name="VehicleDetailsId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OwnerType" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="VehicleType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="VehicleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="VehicleRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DriverName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DriverMobNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="GPSNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="RegDate" Type="DateTime" Precision="0" />
+    <Property Name="RegDueDate" Type="DateTime" Precision="0" />
+    <Property Name="FitnessDate" Type="DateTime" Precision="0" />
+    <Property Name="FitnessDueDate" Type="DateTime" Precision="0" />
+    <Property Name="TaxDate" Type="DateTime" Precision="0" />
+    <Property Name="TaxDueDate" Type="DateTime" Precision="0" />
+    <Property Name="PollutionDate" Type="DateTime" Precision="0" />
+    <Property Name="PollutionDueDate" Type="DateTime" Precision="0" />
+    <Property Name="PermitDate" Type="DateTime" Precision="0" />
+    <Property Name="PermitDueDate" Type="DateTime" Precision="0" />
+    <Property Name="VendorType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FDefVehicleRoute">
+    <Key>
+      <PropertyRef Name="VehicleRouteId" />
+    </Key>
+    <Property Name="VehicleRouteId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RouteNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="InchargeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="InchargeMobNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeCollection">
+    <Key>
+      <PropertyRef Name="FeeId" />
+    </Key>
+    <Property Name="FeeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Year" Type="Int32" Nullable="false" />
+    <Property Name="roll_no" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Section" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DueMonth" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="LateFee" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="TotalPay" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="RemainingFee" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+    <Property Name="Status" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Discount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="AfterDiscount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="Remark" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeType">
+    <Key>
+      <PropertyRef Name="FeeTypeId" />
+    </Key>
+    <Property Name="FeeTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Deleted" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="FinancialYear">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FinancialYearName" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="House">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="HouseName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Language">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LanguageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LeaveRequest">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TeacherId" Type="Int32" Nullable="false" />
+    <Property Name="TeacherName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TeacherEmail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Reason" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="RequestDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="HasAttachment" Type="Boolean" Nullable="false" />
+    <Property Name="DocPath" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Days" Type="Int32" />
+    <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Library">
+    <Key>
+      <PropertyRef Name="BookId" />
+    </Key>
+    <Property Name="BookId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Author" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
+    <Property Name="Language" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Department" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Type" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="quantity" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LibraryBook">
+    <Key>
+      <PropertyRef Name="BookId" />
+    </Key>
+    <Property Name="BookId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Type" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="Category" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Barcode" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Author" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Publisher" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="quantity" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="StorageHint" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="CoverPhoto" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="ISBN10" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="ISBN13" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="AccessionNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="AccessionDate" Type="DateTime" Precision="0" />
+    <Property Name="TotalPages" Type="Int32" />
+    <Property Name="YearOfPublication" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="OnlineURL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Remarks" Type="String" MaxLength="120" FixedLength="false" Unicode="true" />
+    <Property Name="Issuable" Type="Boolean" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="LibraryMaster">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LibraryId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="roll_no" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="Section" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="MeetingDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CommitteeType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MeetingDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="NumberOfMembers" Type="Int32" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="NewsEvent">
+    <Key>
+      <PropertyRef Name="EventId" />
+    </Key>
+    <Property Name="EventId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Type" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Document" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="FromDate" Type="DateTime" Precision="0" />
+    <Property Name="ToDate" Type="DateTime" Precision="0" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Notice">
+    <Key>
+      <PropertyRef Name="NoticeId" />
+    </Key>
+    <Property Name="NoticeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Category" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="CreatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ModifiedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Visible" Type="Boolean" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="OfflineFeeCollection">
+    <Key>
+      <PropertyRef Name="offlineid" />
+    </Key>
+    <Property Name="offlineid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="payhead" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="paytype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="payamount" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="transactionid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="paydate" Type="DateTime" Precision="0" />
+    <Property Name="collection" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="OpenTchrAttendance">
+    <Key>
+      <PropertyRef Name="aid" />
+    </Key>
+    <Property Name="aid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="attendancedate" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="isopen" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="OptionalSubject">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SubjectName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ParentsStatu">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StatusName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PayHead">
+    <Key>
+      <PropertyRef Name="paymentid" />
+    </Key>
+    <Property Name="paymentid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="paytype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PeriodTimeSetting">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Period" Type="Int32" />
+    <Property Name="Time" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Principal">
+    <Key>
+      <PropertyRef Name="principalid" />
+    </Key>
+    <Property Name="principalid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="authname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="iddeleted" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Profession">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProfessionName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ProspectusRegistrationSetting">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SchoolID" Type="Int32" Nullable="false" />
+    <Property Name="RegistrationNoType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="RecNoStart" Type="Int32" Nullable="false" />
+    <Property Name="Prefix" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="StartFrom" Type="Int32" Nullable="false" />
+    <Property Name="LeadZero" Type="Int32" Nullable="false" />
+    <Property Name="Suffix" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Reason">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ReasonName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Religion">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ReligionName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Remark">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RemarkName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Roll">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RollId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="UserRoll" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="plevel" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="StateDist">
+    <Key>
+      <PropertyRef Name="SNo" />
+    </Key>
+    <Property Name="SNo" Type="Int32" Nullable="false" />
+    <Property Name="StateCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="StateName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DistCode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DistName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StationaryDetail">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StationaryName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+    <Property Name="PostAccountID" Type="Int32" />
+    <Property Name="SchoolID" Type="Int32" Nullable="false" />
+    <Property Name="SessionID" Type="String" MaxLength="6" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StockMasterSetting">
+    <Key>
+      <PropertyRef Name="StockMasterId" />
+    </Key>
+    <Property Name="StockMasterId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="HideOption" Type="Boolean" Nullable="false" />
+    <Property Name="VATTotal" Type="Boolean" Nullable="false" />
+    <Property Name="ShowRemark" Type="Boolean" Nullable="false" />
+    <Property Name="SendItemSortage" Type="Boolean" Nullable="false" />
+    <Property Name="SendApprochingSortage" Type="Boolean" Nullable="false" />
+    <Property Name="SendMaxLimit" Type="Boolean" Nullable="false" />
+    <Property Name="EnableIssue" Type="Boolean" Nullable="false" />
+    <Property Name="EnableBillReport" Type="Boolean" Nullable="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+    <Property Name="NotificationTime" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StockNotification">
+    <Key>
+      <PropertyRef Name="NotificationId" />
+    </Key>
+    <Property Name="NotificationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NotificationType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="FReminder" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SReminder" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TReminder" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StuAssignment">
+    <Key>
+      <PropertyRef Name="StuAssignmentId" />
+    </Key>
+    <Property Name="StuAssignmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AssignmentId" Type="Int32" />
+    <Property Name="Roll_no" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Class" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Section" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Session" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TeacherId" Type="Int32" Nullable="false" />
+    <Property Name="SubjectId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Doc1" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Doc2" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Doc3" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="UploadDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StuAttendance">
+    <Key>
+      <PropertyRef Name="SNo" />
+    </Key>
+    <Property Name="SNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="RollNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Section" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="Day" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Month" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Year" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Atndncecount" Type="Int32" Nullable="false" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Session" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StudentClassification">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ClassificationName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StudentEnquiry">
+    <Key>
+      <PropertyRef Name="EnquiryID" />
+    </Key>
+    <Property Name="EnquiryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ClassInterested" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Message" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Deleted" Type="Boolean" />
+    <Property Name="Session" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="AdmissionTaken" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StudentMark">
+    <Key>
+      <PropertyRef Name="MarksId" />
+    </Key>
+    <Property Name="MarksId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TeacherId" Type="Int32" />
+    <Property Name="RollNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="Section" Type="String" MaxLength="1" FixedLength="false" Unicode="true" />
+    <Property Name="ExamType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SubjectID" Type="Int32" />
+    <Property Name="MarksObtained" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MaximumMarks" Type="Int32" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StuDocument">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RollNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="AdmissionID" Type="Int32" />
+    <Property Name="Photo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Signature" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="GuardianPhoto" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Marksheet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="BirthCertificate" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Domicile" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="TransferCertificate" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="extraCurricular" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StuLeave">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StudentId" Type="Int32" Nullable="false" />
+    <Property Name="StudentName" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Section" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="RollNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="LeaveType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Days" Type="Int32" Nullable="false" />
+    <Property Name="Reason" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="DocPath" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="HasAttachment" Type="Boolean" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="RequestDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SubCaste">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CasteID" Type="Int32" Nullable="false" />
+    <Property Name="SubCasteName" Type="String" MaxLength="25" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="Caste" Relationship="Self.FK__SubCaste__CasteI__093F5D4E" FromRole="SubCaste" ToRole="Caste" />
+  </EntityType>
+  <EntityType Name="subjectmaster">
+    <Key>
+      <PropertyRef Name="SubjectID" />
+    </Key>
+    <Property Name="SubjectID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="subjectname" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="createtime" Type="DateTime" Precision="3" />
+    <Property Name="ptype" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+    <Property Name="session" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="SubjectCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Abbreviation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="tbl_aboutschool_Messages">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="title" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="image_path" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Boolean" Nullable="false" />
+    <Property Name="createdAT" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="user_type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="message" Type="String" MaxLength="55" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="tbl_academic_docs">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="detail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="file_path" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Boolean" />
+    <Property Name="createdAT" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="tbl_Appointment">
+    <Key>
+      <PropertyRef Name="AppointmentID" />
+    </Key>
+    <Property Name="AppointmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Phone" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Session" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Deleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_curriculum">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="title" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="description" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+    <Property Name="keywords" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Boolean" />
+    <Property Name="createdAT" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="tbl_faculty">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="qualification" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="dob" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="sequence" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Boolean" />
+    <Property Name="createdAT" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" />
+    <Property Name="department" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="tbl_faculty_vacancy">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Contact" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Cv_Path" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Is_Faculty" Type="Boolean" />
+    <Property Name="Is_Administration" Type="Boolean" />
+    <Property Name="Created_Date" Type="DateTime" Precision="3" />
+    <Property Name="Modified_Date" Type="DateTime" Precision="3" />
+    <Property Name="Is_Deleted" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="tbl_gallery">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="title" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="category" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+    <Property Name="path" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="status" Type="Boolean" Nullable="false" />
+    <Property Name="createdAT" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_infra">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="title" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="description" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+    <Property Name="image_path" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="sequence" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Boolean" />
+    <Property Name="createdAT" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="tbl_infra_category">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="title" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="description" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+    <Property Name="keywords" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Boolean" />
+    <Property Name="createdAT" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="tbl_press_release">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="title" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="category" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+    <Property Name="path" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="status" Type="Boolean" Nullable="false" />
+    <Property Name="createdAT" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_slider">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="title" Type="String" MaxLength="80" FixedLength="false" Unicode="true" />
+    <Property Name="description" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="image_path" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="status" Type="Boolean" Nullable="false" />
+    <Property Name="createdAT" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_stuBday">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="dob" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="batch" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+    <Property Name="image_path" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Boolean" Nullable="false" />
+    <Property Name="createdAT" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_testimonial">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="rating" Type="String" MaxLength="2" FixedLength="false" Unicode="true" />
+    <Property Name="comment" Type="String" MaxLength="550" FixedLength="false" Unicode="true" />
+    <Property Name="image_path" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Boolean" />
+    <Property Name="createdAT" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="tbl_toppers">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="marks" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="batch" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="image_path" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Boolean" Nullable="false" />
+    <Property Name="createdAT" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TCCaste">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CasteName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TchngStfDetail">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="father_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="dob" Type="DateTime" Precision="0" />
+    <Property Name="gender" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="mobileno" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+    <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="dateofappoint" Type="DateTime" Precision="0" />
+    <Property Name="CanSubstitute" Type="Boolean" />
+    <Property Name="qualification" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="teach_exprnc" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="subj_alott" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="address" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="pan" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="aadhar" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="category" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="city" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="state" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="pincode" Type="String" MaxLength="8" FixedLength="false" Unicode="true" />
+    <Property Name="country" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="photo_path" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="sign_path" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="confirmadmin" Type="Boolean" />
+    <Property Name="present_designation" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="appoint_nature" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="department" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="teacher_code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="local_address" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="council_rgstrnmbr" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="visitor_verification" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="visit3" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="visit4" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="college_code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Salary" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TchrAttendanceMaster">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="tid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="tname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="day" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="month" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="year" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="total" Type="Int32" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TchrDoc">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="teacherid" Type="Int32" />
+    <Property Name="doctype" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="docimg" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="createdate" Type="DateTime" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="TeacherAssignment">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Tid" Type="Int32" Nullable="false" />
+    <Property Name="T_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SubjectID" Type="Int32" />
+    <Property Name="Class" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="section" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="is_classteacher" Type="Boolean" Nullable="false" />
+    <Property Name="is_subjecttchr" Type="Boolean" Nullable="false" />
+    <Property Name="is_sbstitute" Type="Boolean" Nullable="false" />
+    <Property Name="assigned_date" Type="DateTime" Precision="3" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDelete" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TeacherAttendance">
+    <Key>
+      <PropertyRef Name="TAttId" />
+    </Key>
+    <Property Name="TAttId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TeacherID" Type="Int32" Nullable="false" />
+    <Property Name="Day" Type="Int32" Nullable="false" />
+    <Property Name="Month" Type="Int32" Nullable="false" />
+    <Property Name="Year" Type="Int32" Nullable="false" />
+    <Property Name="Status" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+    <Property Name="Session" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TimeTable">
+    <Key>
+      <PropertyRef Name="TimeTableId" />
+    </Key>
+    <Property Name="TimeTableId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ClassId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Section" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="SubjectId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TeacherId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Day" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="Period" Type="Int32" />
+    <Property Name="StartTime" Type="DateTime" Precision="3" />
+    <Property Name="EndTime" Type="DateTime" Precision="3" />
+    <Property Name="Session" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDelete" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Transport">
+    <Key>
+      <PropertyRef Name="TransportId" />
+    </Key>
+    <Property Name="TransportId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Route" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="VehicleNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Driver" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="LicenseNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ContactNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+    <Property Name="DriverAddress" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="TravelAgency">
+    <Key>
+      <PropertyRef Name="TravelAgencyId" />
+    </Key>
+    <Property Name="TravelAgencyId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ContactNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="UIDSetting">
+    <Key>
+      <PropertyRef Name="UIDId" />
+    </Key>
+    <Property Name="UIDId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Automatic" Type="Boolean" Nullable="false" />
+    <Property Name="Manual" Type="Boolean" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="UserMenuAssignment">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="RollId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PageMenuIds" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="AssignedOn" Type="DateTime" Precision="3" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="PageMenuId" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="UserNotification">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="Int32" Nullable="false" />
+    <Property Name="Role" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="NoticeId" Type="Int32" Nullable="false" />
+    <Property Name="Seen" Type="Boolean" Nullable="false" />
+    <Property Name="SeenDate" Type="DateTime" Precision="3" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="VehicleType">
+    <Key>
+      <PropertyRef Name="VehicleTypeId" />
+    </Key>
+    <Property Name="VehicleTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Wing">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="WingName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="DefSubCategory">
+    <Key>
+      <PropertyRef Name="SubCategoryId" />
+      <PropertyRef Name="CreateDate" />
+      <PropertyRef Name="Del" />
+    </Key>
+    <Property Name="SubCategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CategoryId" Type="Int32" />
+    <Property Name="SubCategory" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="MenuAssign">
+    <Key>
+      <PropertyRef Name="UserId" />
+      <PropertyRef Name="assignedpage" />
+      <PropertyRef Name="createtime" />
+      <PropertyRef Name="isdeleted" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="assignedpage" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="createtime" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="isdeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StateAndDistrict">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="statecode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+    <Property Name="statename" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="distcode" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+    <Property Name="distname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="tbl_student">
+    <Key>
+      <PropertyRef Name="sno" />
+    </Key>
+    <Property Name="admission_no" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="roll_no" Type="Double" />
+    <Property Name="first_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="last_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="gender" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="date_of_birth" Type="DateTime" Precision="3" />
+    <Property Name="category" Type="Double" />
+    <Property Name="religion" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="caste" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="mobile_no" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="admission_date" Type="DateTime" Precision="3" />
+    <Property Name="blood_group" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="student_house" Type="Double" />
+    <Property Name="height" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="weight" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="measurement_date" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="father_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="father_phone" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="father_occupation" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="mother_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="mother_phone" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="mother_occupation" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="guardian_is" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="guardian_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="guardian_relation" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="guardian_email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="guardian_phone" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="guardian_occupation" Type="Double" />
+    <Property Name="guardian_address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="current_address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="permanent_address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="bank_account_no" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="bank_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="ifsc_code" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="national_identification_no" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="local_identification_no" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="rte" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="previous_school" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="note" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+  </EntityType>
+  <Association Name="FK__SubCaste__CasteI__093F5D4E">
+    <End Role="Caste" Type="Self.Caste" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="SubCaste" Type="Self.SubCaste" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Caste">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="SubCaste">
+        <PropertyRef Name="CasteID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="SchoolManagementEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="AcademicYears" EntityType="Self.AcademicYear" />
+    <EntitySet Name="AcademicYearSettings" EntityType="Self.AcademicYearSetting" />
+    <EntitySet Name="AddClasses" EntityType="Self.AddClass" />
+    <EntitySet Name="AddSections" EntityType="Self.AddSection" />
+    <EntitySet Name="AddTotalFees" EntityType="Self.AddTotalFee" />
+    <EntitySet Name="AddWings" EntityType="Self.AddWing" />
+    <EntitySet Name="Alerts" EntityType="Self.Alert" />
+    <EntitySet Name="Allocations" EntityType="Self.Allocation" />
+    <EntitySet Name="AmountDesides" EntityType="Self.AmountDeside" />
+    <EntitySet Name="Assignments" EntityType="Self.Assignment" />
+    <EntitySet Name="BarcodeSettings" EntityType="Self.BarcodeSetting" />
+    <EntitySet Name="BookIssues" EntityType="Self.BookIssue" />
+    <EntitySet Name="Castes" EntityType="Self.Caste" />
+    <EntitySet Name="Categories" EntityType="Self.Category" />
+    <EntitySet Name="Circulars" EntityType="Self.Circular" />
+    <EntitySet Name="Clubs" EntityType="Self.Club" />
+    <EntitySet Name="Committees" EntityType="Self.Committee" />
+    <EntitySet Name="DefAllocationMasters" EntityType="Self.DefAllocationMaster" />
+    <EntitySet Name="DefBrandNames" EntityType="Self.DefBrandName" />
+    <EntitySet Name="DefCategories" EntityType="Self.DefCategory" />
+    <EntitySet Name="DefineResources" EntityType="Self.DefineResource" />
+    <EntitySet Name="DefItems" EntityType="Self.DefItem" />
+    <EntitySet Name="DefItemStatusMasters" EntityType="Self.DefItemStatusMaster" />
+    <EntitySet Name="DefStockCostCenters" EntityType="Self.DefStockCostCenter" />
+    <EntitySet Name="DefStockSections" EntityType="Self.DefStockSection" />
+    <EntitySet Name="DefStreams" EntityType="Self.DefStream" />
+    <EntitySet Name="DefUnits" EntityType="Self.DefUnit" />
+    <EntitySet Name="DefVerificationMasters" EntityType="Self.DefVerificationMaster" />
+    <EntitySet Name="DiscountFees" EntityType="Self.DiscountFee" />
+    <EntitySet Name="Enquiries" EntityType="Self.Enquiry" />
+    <EntitySet Name="EnquiryFollowUps" EntityType="Self.EnquiryFollowUp" />
+    <EntitySet Name="ExamTypes" EntityType="Self.ExamType" />
+    <EntitySet Name="FDefTrnsprtGrps" EntityType="Self.FDefTrnsprtGrp" />
+    <EntitySet Name="FDefTrnsprtMediums" EntityType="Self.FDefTrnsprtMedium" />
+    <EntitySet Name="FDefVehicleDetails" EntityType="Self.FDefVehicleDetail" />
+    <EntitySet Name="FDefVehicleRoutes" EntityType="Self.FDefVehicleRoute" />
+    <EntitySet Name="FeeCollections" EntityType="Self.FeeCollection" />
+    <EntitySet Name="FeeTypes" EntityType="Self.FeeType" />
+    <EntitySet Name="FinancialYears" EntityType="Self.FinancialYear" />
+    <EntitySet Name="Houses" EntityType="Self.House" />
+    <EntitySet Name="Languages" EntityType="Self.Language" />
+    <EntitySet Name="LeaveRequests" EntityType="Self.LeaveRequest" />
+    <EntitySet Name="Libraries" EntityType="Self.Library" />
+    <EntitySet Name="LibraryBooks" EntityType="Self.LibraryBook" />
+    <EntitySet Name="LibraryMasters" EntityType="Self.LibraryMaster" />
+    <EntitySet Name="MeetingDetails" EntityType="Self.MeetingDetail" />
+    <EntitySet Name="NewsEvents" EntityType="Self.NewsEvent" />
+    <EntitySet Name="Notices" EntityType="Self.Notice" />
+    <EntitySet Name="OfflineFeeCollections" EntityType="Self.OfflineFeeCollection" />
+    <EntitySet Name="OpenTchrAttendances" EntityType="Self.OpenTchrAttendance" />
+    <EntitySet Name="OptionalSubjects" EntityType="Self.OptionalSubject" />
+    <EntitySet Name="ParentsStatus" EntityType="Self.ParentsStatu" />
+    <EntitySet Name="PayHeads" EntityType="Self.PayHead" />
+    <EntitySet Name="PeriodTimeSettings" EntityType="Self.PeriodTimeSetting" />
+    <EntitySet Name="Principals" EntityType="Self.Principal" />
+    <EntitySet Name="Professions" EntityType="Self.Profession" />
+    <EntitySet Name="ProspectusRegistrationSettings" EntityType="Self.ProspectusRegistrationSetting" />
+    <EntitySet Name="Reasons" EntityType="Self.Reason" />
+    <EntitySet Name="Religions" EntityType="Self.Religion" />
+    <EntitySet Name="Remarks" EntityType="Self.Remark" />
+    <EntitySet Name="Rolls" EntityType="Self.Roll" />
+    <EntitySet Name="StateDists" EntityType="Self.StateDist" />
+    <EntitySet Name="StationaryDetails" EntityType="Self.StationaryDetail" />
+    <EntitySet Name="StockMasterSettings" EntityType="Self.StockMasterSetting" />
+    <EntitySet Name="StockNotifications" EntityType="Self.StockNotification" />
+    <EntitySet Name="StuAssignments" EntityType="Self.StuAssignment" />
+    <EntitySet Name="StuAttendances" EntityType="Self.StuAttendance" />
+    <EntitySet Name="StudentClassifications" EntityType="Self.StudentClassification" />
+    <EntitySet Name="StudentEnquiries" EntityType="Self.StudentEnquiry" />
+    <EntitySet Name="StudentMarks" EntityType="Self.StudentMark" />
+    <EntitySet Name="StuDocuments" EntityType="Self.StuDocument" />
+    <EntitySet Name="StuLeaves" EntityType="Self.StuLeave" />
+    <EntitySet Name="SubCastes" EntityType="Self.SubCaste" />
+    <EntitySet Name="subjectmasters" EntityType="Self.subjectmaster" />
+    <EntitySet Name="tbl_aboutschool_Messages" EntityType="Self.tbl_aboutschool_Messages" />
+    <EntitySet Name="tbl_academic_docs" EntityType="Self.tbl_academic_docs" />
+    <EntitySet Name="tbl_Appointment" EntityType="Self.tbl_Appointment" />
+    <EntitySet Name="tbl_curriculum" EntityType="Self.tbl_curriculum" />
+    <EntitySet Name="tbl_faculty" EntityType="Self.tbl_faculty" />
+    <EntitySet Name="tbl_faculty_vacancy" EntityType="Self.tbl_faculty_vacancy" />
+    <EntitySet Name="tbl_gallery" EntityType="Self.tbl_gallery" />
+    <EntitySet Name="tbl_infra" EntityType="Self.tbl_infra" />
+    <EntitySet Name="tbl_infra_category" EntityType="Self.tbl_infra_category" />
+    <EntitySet Name="tbl_press_release" EntityType="Self.tbl_press_release" />
+    <EntitySet Name="tbl_slider" EntityType="Self.tbl_slider" />
+    <EntitySet Name="tbl_stuBday" EntityType="Self.tbl_stuBday" />
+    <EntitySet Name="tbl_testimonial" EntityType="Self.tbl_testimonial" />
+    <EntitySet Name="tbl_toppers" EntityType="Self.tbl_toppers" />
+    <EntitySet Name="TCCastes" EntityType="Self.TCCaste" />
+    <EntitySet Name="TchngStfDetails" EntityType="Self.TchngStfDetail" />
+    <EntitySet Name="TchrAttendanceMasters" EntityType="Self.TchrAttendanceMaster" />
+    <EntitySet Name="TchrDocs" EntityType="Self.TchrDoc" />
+    <EntitySet Name="TeacherAssignments" EntityType="Self.TeacherAssignment" />
+    <EntitySet Name="TeacherAttendances" EntityType="Self.TeacherAttendance" />
+    <EntitySet Name="TimeTables" EntityType="Self.TimeTable" />
+    <EntitySet Name="Transports" EntityType="Self.Transport" />
+    <EntitySet Name="TravelAgencies" EntityType="Self.TravelAgency" />
+    <EntitySet Name="UIDSettings" EntityType="Self.UIDSetting" />
+    <EntitySet Name="UserMenuAssignments" EntityType="Self.UserMenuAssignment" />
+    <EntitySet Name="UserNotifications" EntityType="Self.UserNotification" />
+    <EntitySet Name="VehicleTypes" EntityType="Self.VehicleType" />
+    <EntitySet Name="Wings" EntityType="Self.Wing" />
+    <EntitySet Name="DefSubCategories" EntityType="Self.DefSubCategory" />
+    <EntitySet Name="MenuAssigns" EntityType="Self.MenuAssign" />
+    <EntitySet Name="StateAndDistricts" EntityType="Self.StateAndDistrict" />
+    <EntitySet Name="tbl_student" EntityType="Self.tbl_student" />
+    <AssociationSet Name="FK__SubCaste__CasteI__093F5D4E" Association="Self.FK__SubCaste__CasteI__093F5D4E">
+      <End Role="Caste" EntitySet="Castes" />
+      <End Role="SubCaste" EntitySet="SubCastes" />
+    </AssociationSet>
+    <EntitySet Name="Classes" EntityType="SchoolManagementModel.Class" />
+    <EntitySet Name="ClassSectionRelations" EntityType="SchoolManagementModel.ClassSectionRelation" />
+    <EntitySet Name="Sections" EntityType="SchoolManagementModel.Section" />
+    <EntitySet Name="StuAdmissions" EntityType="SchoolManagementModel.StuAdmission" />
+    <EntitySet Name="Syllabus" EntityType="SchoolManagementModel.Syllabu" />
+    <EntitySet Name="tbl_academic_calendar" EntityType="SchoolManagementModel.tbl_academic_calendar" />
+    <EntitySet Name="tbl_faculty_group_photo" EntityType="SchoolManagementModel.tbl_faculty_group_photo" />
+    <EntitySet Name="tbl_fee_structure" EntityType="SchoolManagementModel.tbl_fee_structure" />
+    <EntitySet Name="tbl_userGiven_reviews" EntityType="SchoolManagementModel.tbl_userGiven_reviews" />
+    <EntitySet Name="Logins" EntityType="SchoolManagementModel.Login" />
+    <EntitySet Name="OthrStfdetails" EntityType="SchoolManagementModel.OthrStfdetail" />
+    <EntitySet Name="AssignPages" EntityType="SchoolManagementModel.AssignPage" />
+    <EntitySet Name="PageMenus" EntityType="SchoolManagementModel.PageMenu" />
+    <EntitySet Name="SMSPages" EntityType="SchoolManagementModel.SMSPage" />
+    <AssociationSet Name="FK_AssignPages_AssignPages" Association="SchoolManagementModel.FK_AssignPages_AssignPages">
+      <End Role="SMSPage" EntitySet="SMSPages" />
+      <End Role="AssignPage" EntitySet="AssignPages" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SMSPages_SMSPages1" Association="SchoolManagementModel.FK_SMSPages_SMSPages1">
+      <End Role="SMSPage" EntitySet="SMSPages" />
+      <End Role="SMSPage1" EntitySet="SMSPages" />
+    </AssociationSet>
+    <EntitySet Name="LoginLogs" EntityType="SchoolManagementModel.LoginLog" />
+    <EntitySet Name="FeeEntries" EntityType="SchoolManagementModel.FeeEntry" />
+    <EntitySet Name="BankDetails" EntityType="SchoolManagementModel.BankDetail" />
+    <EntitySet Name="DefFeeTypes" EntityType="SchoolManagementModel.DefFeeType" />
+    <EntitySet Name="FeeAccounts" EntityType="SchoolManagementModel.FeeAccount" />
+    <EntitySet Name="FeeGroupFeeHeadMappings" EntityType="SchoolManagementModel.FeeGroupFeeHeadMapping" />
+    <EntitySet Name="FeeGroups" EntityType="SchoolManagementModel.FeeGroup" />
+    <EntitySet Name="FeeHeads" EntityType="SchoolManagementModel.FeeHead" />
+    <EntitySet Name="FeeInstallments" EntityType="SchoolManagementModel.FeeInstallment" />
+    <EntitySet Name="FeePostAccounts" EntityType="SchoolManagementModel.FeePostAccount" />
+    <EntitySet Name="FeeGroupAmountMappings" EntityType="SchoolManagementModel.FeeGroupAmountMapping" />
+    <EntitySet Name="FeeConcessions" EntityType="SchoolManagementModel.FeeConcession" />
+    <EntitySet Name="ConcessionFeeHeadMappings" EntityType="SchoolManagementModel.ConcessionFeeHeadMapping" />
+    <EntitySet Name="FeeHeadConcessions" EntityType="SchoolManagementModel.FeeHeadConcession" />
+    <AssociationSet Name="FK__Concessio__Conce__320C68B7" Association="SchoolManagementModel.FK__Concessio__Conce__320C68B7">
+      <End Role="FeeConcession" EntitySet="FeeConcessions" />
+      <End Role="ConcessionFeeHeadMapping" EntitySet="ConcessionFeeHeadMappings" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Concessio__FeeHe__33008CF0" Association="SchoolManagementModel.FK__Concessio__FeeHe__33008CF0">
+      <End Role="FeeHead" EntitySet="FeeHeads" />
+      <End Role="ConcessionFeeHeadMapping" EntitySet="ConcessionFeeHeadMappings" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeHeadCo__Conce__2E3BD7D3" Association="SchoolManagementModel.FK__FeeHeadCo__Conce__2E3BD7D3">
+      <End Role="FeeConcession" EntitySet="FeeConcessions" />
+      <End Role="FeeHeadConcession" EntitySet="FeeHeadConcessions" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeHeadCo__FeeHe__2F2FFC0C" Association="SchoolManagementModel.FK__FeeHeadCo__FeeHe__2F2FFC0C">
+      <End Role="FeeHead" EntitySet="FeeHeads" />
+      <End Role="FeeHeadConcession" EntitySet="FeeHeadConcessions" />
+    </AssociationSet>
+    <EntitySet Name="FeeConcessionTypes" EntityType="SchoolManagementModel.FeeConcessionType" />
+    <EntitySet Name="FeeMasters" EntityType="SchoolManagementModel.FeeMaster" />
+    <AssociationSet Name="FK__FeeMaster__Class__51851410" Association="SchoolManagementModel.FK__FeeMaster__Class__51851410">
+      <End Role="AddClass" EntitySet="AddClasses" />
+      <End Role="FeeMaster" EntitySet="FeeMasters" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeMaster__Secti__52793849" Association="SchoolManagementModel.FK__FeeMaster__Secti__52793849">
+      <End Role="AddSection" EntitySet="AddSections" />
+      <End Role="FeeMaster" EntitySet="FeeMasters" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeMaster__BankI__536D5C82" Association="SchoolManagementModel.FK__FeeMaster__BankI__536D5C82">
+      <End Role="BankDetail" EntitySet="BankDetails" />
+      <End Role="FeeMaster" EntitySet="FeeMasters" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeMaster__Insta__546180BB" Association="SchoolManagementModel.FK__FeeMaster__Insta__546180BB">
+      <End Role="FeeInstallment" EntitySet="FeeInstallments" />
+      <End Role="FeeMaster" EntitySet="FeeMasters" />
+    </AssociationSet>
+    <EntitySet Name="StudentFeeMappings" EntityType="SchoolManagementModel.StudentFeeMapping" />
+    <AssociationSet Name="FK_StudentFeeMapping_FeeHead" Association="SchoolManagementModel.FK_StudentFeeMapping_FeeHead">
+      <End Role="FeeHead" EntitySet="FeeHeads" />
+      <End Role="StudentFeeMapping" EntitySet="StudentFeeMappings" />
+    </AssociationSet>
+    <AssociationSet Name="FK_StudentFeeMapping_Installment" Association="SchoolManagementModel.FK_StudentFeeMapping_Installment">
+      <End Role="FeeInstallment" EntitySet="FeeInstallments" />
+      <End Role="StudentFeeMapping" EntitySet="StudentFeeMappings" />
+    </AssociationSet>
+    <EntitySet Name="defineCategories" EntityType="SchoolManagementModel.defineCategory" />
+    <EntitySet Name="FeeTypeHeadMaps" EntityType="SchoolManagementModel.FeeTypeHeadMap" />
+    <AssociationSet Name="FK__FeeTypeHe__FeeTy__0BB1B5A5" Association="SchoolManagementModel.FK__FeeTypeHe__FeeTy__0BB1B5A5">
+      <End Role="DefFeeType" EntitySet="DefFeeTypes" />
+      <End Role="FeeTypeHeadMap" EntitySet="FeeTypeHeadMaps" />
+    </AssociationSet>
+    <AssociationSet Name="FK__FeeTypeHe__FeeHe__0CA5D9DE" Association="SchoolManagementModel.FK__FeeTypeHe__FeeHe__0CA5D9DE">
+      <End Role="FeeHead" EntitySet="FeeHeads" />
+      <End Role="FeeTypeHeadMap" EntitySet="FeeTypeHeadMaps" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Class">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ClassName" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="true" />
+    <Property Name="WingName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SchoolName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="OrderNumber" Type="Int32" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClassSectionRelation">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ClassID" Type="Int32" />
+    <Property Name="ClassName" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="SectionID" Type="Int32" />
+    <Property Name="SectionName" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Section">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SectionName" Type="String" Nullable="false" MaxLength="25" FixedLength="false" Unicode="true" />
+    <Property Name="OrderNumber" Type="Int32" Nullable="false" />
+    <Property Name="Createdate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Moddate" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="StuAdmission">
+    <Key>
+      <PropertyRef Name="roll_no" />
+      <PropertyRef Name="Name" />
+      <PropertyRef Name="mobileno" />
+    </Key>
+    <Property Name="sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="roll_no" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="mobileno" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="ClassRollNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DOB" Type="DateTime" Precision="0" />
+    <Property Name="age" Type="Int32" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="section" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="Class" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="father_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="mother_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="Category" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="PhoneNo" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="AadharNo" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="StudentPhoto" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="height" Type="Decimal" Precision="5" Scale="2" />
+    <Property Name="weight" Type="Decimal" Precision="5" Scale="2" />
+    <Property Name="BMI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="blood_group" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="father_occupation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="mother_occupation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="admission_date" Type="DateTime" Precision="0" />
+    <Property Name="caste" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Religion" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Nationality" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Domicile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="CAdd" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="CDist" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CState" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CCity" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="CPin" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="PAdd" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="PDist" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="PState" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="PCity" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="PPin" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="HRollNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="HObtMarks" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="HBoard" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="HPassYear" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="HPrcnt" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="HschlName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="session" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="LibraryId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsActiveStatus" Type="Boolean" Nullable="false" />
+    <Property Name="CreateTime" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="Syllabu">
+    <Key>
+      <PropertyRef Name="SyllabusID" />
+    </Key>
+    <Property Name="SyllabusID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SubjectID" Type="Int32" />
+    <Property Name="Class" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="BookName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="AuthorName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="AcademicYear" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="StartDate" Type="DateTime" Precision="0" />
+    <Property Name="EndDate" Type="DateTime" Precision="0" />
+    <Property Name="UploadedFile" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_academic_calendar">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="title" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="year" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="path" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Int32" />
+    <Property Name="createdAT" Type="DateTime" Precision="3" />
+    <Property Name="ModAt" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="tbl_faculty_group_photo">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="path" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="createdAT" Type="DateTime" Precision="3" />
+    <Property Name="ModAt" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="tbl_fee_structure">
+    <Key>
+      <PropertyRef Name="idKey" />
+    </Key>
+    <Property Name="idKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="title" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="year" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="path" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="status" Type="Int32" Nullable="false" />
+    <Property Name="createdAT" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModAt" Type="DateTime" Precision="3" />
+    <Property Name="del" Type="Int32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="tbl_userGiven_reviews">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="web_address" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Profession" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="rating" Type="Int32" Nullable="false" />
+    <Property Name="how_know_us" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="comment" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="suggestions" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="create_date" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="mod_date" Type="DateTime" Precision="3" />
+    <Property Name="is_deleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Login">
+    <Key>
+      <PropertyRef Name="SNo" />
+    </Key>
+    <Property Name="SNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="Int32" />
+    <Property Name="Role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="DOB" Type="DateTime" Precision="0" />
+    <Property Name="MobileNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+    <Property Name="Password" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="Del" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="emailId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Designation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="OthrStfdetail">
+    <Key>
+      <PropertyRef Name="StaffId" />
+    </Key>
+    <Property Name="StaffId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="father_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="mobileno" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="dob" Type="DateTime" Precision="0" />
+    <Property Name="designation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="appoint_date" Type="DateTime" Precision="0" />
+    <Property Name="gender" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="dept_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="qualification" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="experience" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="epfnum" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="staff_type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="photo_path" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="sign_path" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="visitor" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="del" Type="Boolean" Nullable="false" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="address" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="district" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="pincode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="city" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="country" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="state" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="aadhar" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="PAN" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="AssignPage">
+    <Key>
+      <PropertyRef Name="AssignId" />
+    </Key>
+    <Property Name="AssignId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="Int32" Nullable="false" />
+    <Property Name="PageId" Type="Int32" Nullable="false" />
+    <Property Name="Role" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="SMSPage" Relationship="SchoolManagementModel.FK_AssignPages_AssignPages" FromRole="AssignPage" ToRole="SMSPage" />
+  </EntityType>
+  <EntityType Name="PageMenu">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="display_name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Url" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Role" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="createtime" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="modifiedtime" Type="DateTime" Precision="3" />
+    <Property Name="isdeleted" Type="Boolean" Nullable="false" />
+    <Property Name="ParentId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsAdminMenu" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="SMSPage">
+    <Key>
+      <PropertyRef Name="PageId" />
+    </Key>
+    <Property Name="PageId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PageName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PageUser" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ActionName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ControllerName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModDate" Type="DateTime" Precision="3" />
+    <Property Name="Del" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="AssignPages" Relationship="SchoolManagementModel.FK_AssignPages_AssignPages" FromRole="SMSPage" ToRole="AssignPage" />
+    <NavigationProperty Name="SMSPages1" Relationship="SchoolManagementModel.FK_SMSPages_SMSPages1" FromRole="SMSPage" ToRole="SMSPage1" />
+    <NavigationProperty Name="SMSPage1" Relationship="SchoolManagementModel.FK_SMSPages_SMSPages1" FromRole="SMSPage1" ToRole="SMSPage" />
+  </EntityType>
+  <Association Name="FK_AssignPages_AssignPages">
+    <End Type="SchoolManagementModel.SMSPage" Role="SMSPage" Multiplicity="1" />
+    <End Type="SchoolManagementModel.AssignPage" Role="AssignPage" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SMSPage">
+        <PropertyRef Name="PageId" />
+      </Principal>
+      <Dependent Role="AssignPage">
+        <PropertyRef Name="PageId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SMSPages_SMSPages1">
+    <End Type="SchoolManagementModel.SMSPage" Role="SMSPage" Multiplicity="1" />
+    <End Type="SchoolManagementModel.SMSPage" Role="SMSPage1" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="SMSPage">
+        <PropertyRef Name="PageId" />
+      </Principal>
+      <Dependent Role="SMSPage1">
+        <PropertyRef Name="PageId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="LoginLog">
+    <Key>
+      <PropertyRef Name="LogId" />
+    </Key>
+    <Property Name="LogId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Role" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MobileNo" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+    <Property Name="LoginTimestamp" Type="DateTime" Precision="3" />
+    <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeEntry">
+    <Key>
+      <PropertyRef Name="FeeEntryId" />
+    </Key>
+    <Property Name="FeeEntryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StudentId" Type="Int32" />
+    <Property Name="EntryMode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="FeeMonth" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="FeeType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" />
+    <Property Name="Remarks" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="BankDetail">
+    <Key>
+      <PropertyRef Name="BankId" />
+    </Key>
+    <Property Name="BankId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BankName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="AccountNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Mobile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="IFSCCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="BSRCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsSchool" Type="Boolean" Nullable="false" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="FeeMasters" Relationship="SchoolManagementModel.FK__FeeMaster__BankI__536D5C82" FromRole="BankDetail" ToRole="FeeMaster" />
+  </EntityType>
+  <EntityType Name="DefFeeType">
+    <Key>
+      <PropertyRef Name="FeeTypeId" />
+    </Key>
+    <Property Name="FeeTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FeeTypeName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="PreferenceNo" Type="Int32" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="FeeTypeHeadMaps" Relationship="SchoolManagementModel.FK__FeeTypeHe__FeeTy__0BB1B5A5" FromRole="DefFeeType" ToRole="FeeTypeHeadMap" />
+  </EntityType>
+  <EntityType Name="FeeAccount">
+    <Key>
+      <PropertyRef Name="AccountId" />
+    </Key>
+    <Property Name="AccountId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AccountName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="FeeGroupFeeHeadMapping">
+    <Key>
+      <PropertyRef Name="MappingId" />
+    </Key>
+    <Property Name="MappingId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FeeGroup" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="FeeHeadId" Type="Int32" />
+    <Property Name="ScheduleType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Installment" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="FeeAccount" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="FeePostAccount" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="DefFeeType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <EntityType Name="FeeGroup">
+    <Key>
+      <PropertyRef Name="GroupId" />
+    </Key>
+    <Property Name="GroupId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="GroupName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="FeeHead">
+    <Key>
+      <PropertyRef Name="FeeHeadId" />
+    </Key>
+    <Property Name="FeeHeadId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="HeadName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="HeadPrintName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="HeadType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PriorityNumber" Type="Int32" />
+    <Property Name="CategoryType" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="AccountLedger" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="TallyLedgerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ShowInCertificate" Type="Boolean" Nullable="false" />
+    <Property Name="FeeRefundable" Type="Boolean" Nullable="false" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="ConcessionFeeHeadMappings" Relationship="SchoolManagementModel.FK__Concessio__FeeHe__33008CF0" FromRole="FeeHead" ToRole="ConcessionFeeHeadMapping" />
+    <NavigationProperty Name="FeeHeadConcessions" Relationship="SchoolManagementModel.FK__FeeHeadCo__FeeHe__2F2FFC0C" FromRole="FeeHead" ToRole="FeeHeadConcession" />
+    <NavigationProperty Name="StudentFeeMappings" Relationship="SchoolManagementModel.FK_StudentFeeMapping_FeeHead" FromRole="FeeHead" ToRole="StudentFeeMapping" />
+    <NavigationProperty Name="FeeTypeHeadMaps" Relationship="SchoolManagementModel.FK__FeeTypeHe__FeeHe__0CA5D9DE" FromRole="FeeHead" ToRole="FeeTypeHeadMap" />
+  </EntityType>
+  <EntityType Name="FeeInstallment">
+    <Key>
+      <PropertyRef Name="InstallmentId" />
+    </Key>
+    <Property Name="InstallmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="InstallmentName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="InstallmentPrintName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="PreferenceNo" Type="Int32" />
+    <Property Name="DueYear" Type="Int32" />
+    <Property Name="DueMonth" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="DueDay" Type="Int32" />
+    <Property Name="DueDate" Type="DateTime" Precision="0" />
+    <Property Name="Month" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+    <Property Name="GroupId" Type="Int32" />
+    <NavigationProperty Name="FeeMasters" Relationship="SchoolManagementModel.FK__FeeMaster__Insta__546180BB" FromRole="FeeInstallment" ToRole="FeeMaster" />
+    <NavigationProperty Name="StudentFeeMappings" Relationship="SchoolManagementModel.FK_StudentFeeMapping_Installment" FromRole="FeeInstallment" ToRole="StudentFeeMapping" />
+    <Property Name="DueOnYear" Type="Int32" />
+    <Property Name="DueOnMonth" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="DueOnDay" Type="Int32" />
+    <Property Name="DueOnDate" Type="DateTime" Precision="0" />
+  </EntityType>
+  <EntityType Name="FeePostAccount">
+    <Key>
+      <PropertyRef Name="PostAccountId" />
+    </Key>
+    <Property Name="PostAccountId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PostAccountName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="FeeGroupAmountMapping">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FeeGroup" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Installment" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="FeeHeadId" Type="Int32" />
+    <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeConcession">
+    <Key>
+      <PropertyRef Name="ConcessionId" />
+    </Key>
+    <Property Name="ConcessionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ConcessionName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ConcessionType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="ConcessionFeeHeadMappings" Relationship="SchoolManagementModel.FK__Concessio__Conce__320C68B7" FromRole="FeeConcession" ToRole="ConcessionFeeHeadMapping" />
+    <NavigationProperty Name="FeeHeadConcessions" Relationship="SchoolManagementModel.FK__FeeHeadCo__Conce__2E3BD7D3" FromRole="FeeConcession" ToRole="FeeHeadConcession" />
+  </EntityType>
+  <EntityType Name="ConcessionFeeHeadMapping">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ConcessionId" Type="Int32" Nullable="false" />
+    <Property Name="FeeHeadId" Type="Int32" Nullable="false" />
+    <Property Name="Amount" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+    <Property Name="IsPercent" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="FeeConcession" Relationship="SchoolManagementModel.FK__Concessio__Conce__320C68B7" FromRole="ConcessionFeeHeadMapping" ToRole="FeeConcession" />
+    <NavigationProperty Name="FeeHead" Relationship="SchoolManagementModel.FK__Concessio__FeeHe__33008CF0" FromRole="ConcessionFeeHeadMapping" ToRole="FeeHead" />
+    <Property Name="createdate" Type="DateTime" Precision="3" />
+    <Property Name="moddate" Type="DateTime" Precision="3" />
+    <Property Name="isdeleted" Type="Boolean" Nullable="false" />
+    <Property Name="Sno" Type="Int32" />
+  </EntityType>
+  <EntityType Name="FeeHeadConcession">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ConcessionId" Type="Int32" Nullable="false" />
+    <Property Name="Installment" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="FeeHeadId" Type="Int32" Nullable="false" />
+    <Property Name="Amount" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+    <Property Name="IsPercent" Type="Boolean" Nullable="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="FeeConcession" Relationship="SchoolManagementModel.FK__FeeHeadCo__Conce__2E3BD7D3" FromRole="FeeHeadConcession" ToRole="FeeConcession" />
+    <NavigationProperty Name="FeeHead" Relationship="SchoolManagementModel.FK__FeeHeadCo__FeeHe__2F2FFC0C" FromRole="FeeHeadConcession" ToRole="FeeHead" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <Association Name="FK__Concessio__Conce__320C68B7">
+    <End Type="SchoolManagementModel.FeeConcession" Role="FeeConcession" Multiplicity="1" />
+    <End Type="SchoolManagementModel.ConcessionFeeHeadMapping" Role="ConcessionFeeHeadMapping" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeConcession">
+        <PropertyRef Name="ConcessionId" />
+      </Principal>
+      <Dependent Role="ConcessionFeeHeadMapping">
+        <PropertyRef Name="ConcessionId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Concessio__FeeHe__33008CF0">
+    <End Type="SchoolManagementModel.FeeHead" Role="FeeHead" Multiplicity="1" />
+    <End Type="SchoolManagementModel.ConcessionFeeHeadMapping" Role="ConcessionFeeHeadMapping" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeHead">
+        <PropertyRef Name="FeeHeadId" />
+      </Principal>
+      <Dependent Role="ConcessionFeeHeadMapping">
+        <PropertyRef Name="FeeHeadId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeHeadCo__Conce__2E3BD7D3">
+    <End Type="SchoolManagementModel.FeeConcession" Role="FeeConcession" Multiplicity="1" />
+    <End Type="SchoolManagementModel.FeeHeadConcession" Role="FeeHeadConcession" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeConcession">
+        <PropertyRef Name="ConcessionId" />
+      </Principal>
+      <Dependent Role="FeeHeadConcession">
+        <PropertyRef Name="ConcessionId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeHeadCo__FeeHe__2F2FFC0C">
+    <End Type="SchoolManagementModel.FeeHead" Role="FeeHead" Multiplicity="1" />
+    <End Type="SchoolManagementModel.FeeHeadConcession" Role="FeeHeadConcession" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeHead">
+        <PropertyRef Name="FeeHeadId" />
+      </Principal>
+      <Dependent Role="FeeHeadConcession">
+        <PropertyRef Name="FeeHeadId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="FeeConcessionType">
+    <Key>
+      <PropertyRef Name="ConcessionId" />
+    </Key>
+    <Property Name="ConcessionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ConcessionName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="7" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <Property Name="ModifiedDate" Type="DateTime" Nullable="false" Precision="3" />
+  </EntityType>
+  <EntityType Name="FeeMaster">
+    <Key>
+      <PropertyRef Name="FeeId" />
+    </Key>
+    <Property Name="FeeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ClassId" Type="Int32" Nullable="false" />
+    <Property Name="SectionId" Type="Int32" Nullable="false" />
+    <Property Name="EntryMode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ReceiptDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="PayMode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="FeeType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ReceiptNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Remarks" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="BankId" Type="Int32" />
+    <Property Name="InstallmentId" Type="Int32" />
+    <Property Name="Discount" Type="Decimal" Precision="10" Scale="2" />
+    <Property Name="AdjustAdvance" Type="Boolean" />
+    <Property Name="AdjustAmount" Type="Decimal" Precision="10" Scale="2" />
+    <Property Name="ManualLateFine" Type="Decimal" Precision="10" Scale="2" />
+    <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="AddClass" Relationship="SchoolManagementModel.FK__FeeMaster__Class__51851410" FromRole="FeeMaster" ToRole="AddClass" />
+    <NavigationProperty Name="AddSection" Relationship="SchoolManagementModel.FK__FeeMaster__Secti__52793849" FromRole="FeeMaster" ToRole="AddSection" />
+    <NavigationProperty Name="BankDetail" Relationship="SchoolManagementModel.FK__FeeMaster__BankI__536D5C82" FromRole="FeeMaster" ToRole="BankDetail" />
+    <NavigationProperty Name="FeeInstallment" Relationship="SchoolManagementModel.FK__FeeMaster__Insta__546180BB" FromRole="FeeMaster" ToRole="FeeInstallment" />
+    <Property Name="Roll_No" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Amount" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+    <Property Name="PayReference" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <Association Name="FK__FeeMaster__Class__51851410">
+    <End Type="SchoolManagementModel.AddClass" Role="AddClass" Multiplicity="1" />
+    <End Type="SchoolManagementModel.FeeMaster" Role="FeeMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AddClass">
+        <PropertyRef Name="ClassId" />
+      </Principal>
+      <Dependent Role="FeeMaster">
+        <PropertyRef Name="ClassId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeMaster__Secti__52793849">
+    <End Type="SchoolManagementModel.AddSection" Role="AddSection" Multiplicity="1" />
+    <End Type="SchoolManagementModel.FeeMaster" Role="FeeMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AddSection">
+        <PropertyRef Name="SectionId" />
+      </Principal>
+      <Dependent Role="FeeMaster">
+        <PropertyRef Name="SectionId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeMaster__BankI__536D5C82">
+    <End Type="SchoolManagementModel.BankDetail" Role="BankDetail" Multiplicity="0..1" />
+    <End Type="SchoolManagementModel.FeeMaster" Role="FeeMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BankDetail">
+        <PropertyRef Name="BankId" />
+      </Principal>
+      <Dependent Role="FeeMaster">
+        <PropertyRef Name="BankId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeMaster__Insta__546180BB">
+    <End Type="SchoolManagementModel.FeeInstallment" Role="FeeInstallment" Multiplicity="0..1" />
+    <End Type="SchoolManagementModel.FeeMaster" Role="FeeMaster" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeInstallment">
+        <PropertyRef Name="InstallmentId" />
+      </Principal>
+      <Dependent Role="FeeMaster">
+        <PropertyRef Name="InstallmentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="StudentFeeMapping">
+    <Key>
+      <PropertyRef Name="MappingId" />
+    </Key>
+    <Property Name="MappingId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RollNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="FeeHeadId" Type="Int32" Nullable="false" />
+    <Property Name="InstallmentId" Type="Int32" Nullable="false" />
+    <Property Name="Amount" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+    <Property Name="IsDeleted" Type="Boolean" />
+    <Property Name="CreateDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="FeeHead" Relationship="SchoolManagementModel.FK_StudentFeeMapping_FeeHead" FromRole="StudentFeeMapping" ToRole="FeeHead" />
+    <NavigationProperty Name="FeeInstallment" Relationship="SchoolManagementModel.FK_StudentFeeMapping_Installment" FromRole="StudentFeeMapping" ToRole="FeeInstallment" />
+  </EntityType>
+  <Association Name="FK_StudentFeeMapping_FeeHead">
+    <End Type="SchoolManagementModel.FeeHead" Role="FeeHead" Multiplicity="1" />
+    <End Type="SchoolManagementModel.StudentFeeMapping" Role="StudentFeeMapping" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeHead">
+        <PropertyRef Name="FeeHeadId" />
+      </Principal>
+      <Dependent Role="StudentFeeMapping">
+        <PropertyRef Name="FeeHeadId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_StudentFeeMapping_Installment">
+    <End Type="SchoolManagementModel.FeeInstallment" Role="FeeInstallment" Multiplicity="1" />
+    <End Type="SchoolManagementModel.StudentFeeMapping" Role="StudentFeeMapping" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeInstallment">
+        <PropertyRef Name="InstallmentId" />
+      </Principal>
+      <Dependent Role="StudentFeeMapping">
+        <PropertyRef Name="InstallmentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="defineCategory">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ModifiedDate" Type="DateTime" Precision="3" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FeeTypeHeadMap">
+    <Key>
+      <PropertyRef Name="MapId" />
+    </Key>
+    <Property Name="MapId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FeeTypeId" Type="Int32" Nullable="false" />
+    <Property Name="FeeHeadId" Type="Int32" Nullable="false" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="DefFeeType" Relationship="SchoolManagementModel.FK__FeeTypeHe__FeeTy__0BB1B5A5" FromRole="FeeTypeHeadMap" ToRole="DefFeeType" />
+    <NavigationProperty Name="FeeHead" Relationship="SchoolManagementModel.FK__FeeTypeHe__FeeHe__0CA5D9DE" FromRole="FeeTypeHeadMap" ToRole="FeeHead" />
+  </EntityType>
+  <Association Name="FK__FeeTypeHe__FeeTy__0BB1B5A5">
+    <End Type="SchoolManagementModel.DefFeeType" Role="DefFeeType" Multiplicity="1" />
+    <End Type="SchoolManagementModel.FeeTypeHeadMap" Role="FeeTypeHeadMap" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DefFeeType">
+        <PropertyRef Name="FeeTypeId" />
+      </Principal>
+      <Dependent Role="FeeTypeHeadMap">
+        <PropertyRef Name="FeeTypeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__FeeTypeHe__FeeHe__0CA5D9DE">
+    <End Type="SchoolManagementModel.FeeHead" Role="FeeHead" Multiplicity="1" />
+    <End Type="SchoolManagementModel.FeeTypeHeadMap" Role="FeeTypeHeadMap" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FeeHead">
+        <PropertyRef Name="FeeHeadId" />
+      </Principal>
+      <Dependent Role="FeeTypeHeadMap">
+        <PropertyRef Name="FeeHeadId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

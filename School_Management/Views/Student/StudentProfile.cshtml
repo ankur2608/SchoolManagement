@@ -1,0 +1,281 @@
+﻿@model School_Management.Models.StuAdmission
+
+@{
+    ViewBag.Title = "Student Profile";
+    Layout = "~/Views/Shared/StudentDashboard.cshtml";
+}
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 text-center mt-lg-5">
+            <div class="profile-img-container shadow">
+                @if (Model.StudentPhoto != null)
+                {
+                    <img src="@ViewBag.StudentPhoto" class="img-fluid border border-3 border-dark" alt="Profile Picture" style="max-width: 200px; max-height: 200px;" />
+                }
+                else
+                {
+                    <img src="@Url.Content("../images/default-profile.png")" class="img-fluid rounded-circle border border-3 border-light" alt="Default Profile Picture" style="max-width: 200px; max-height: 200px;" />
+                }
+                <h4 class="mt-3">@Model.Name</h4>
+                <p class="text-muted">Class: @Model.Class</p>
+            </div>
+        </div>
+
+        <!-- Profile Picture (Left side) -->
+        @*<div class="col-md-3 d-flex justify-content-center align-items-lg-start mt-lg-5">
+                @if (Model.StudentPhoto != null)
+                {
+                    <img src="/@ViewBag.StudentPhoto" class="img-fluid border border-3 border-dark" alt="Profile Picture" style="max-width: 200px; max-height: 200px;" />
+                }
+                else
+                {
+                    <img src="@Url.Content("~/images/default-profile.png")" class="img-fluid rounded-circle border border-3 border-light" alt="Default Profile Picture" style="max-width: 200px; max-height: 200px;" />
+                }
+            </div>*@
+
+
+        <!-- Tabs Content (Right side) -->
+        <div class="col-md-9">
+
+            <!-- Tabs Navigation -->
+            <ul class="nav nav-tabs" id="profileTabs" role="tablist">
+                @*<li class="nav-item">
+                        <a class="nav-link active" id="profile-tab" data-toggle="tab" href="#profile" role="tab">Profile Picture</a>
+                    </li>*@
+                <li class="nav-item">
+                    <a class="nav-link active" id="basic-tab" data-toggle="tab" href="#basic" role="tab">Basic Details</a>
+                </li>
+                @*<li class="nav-item">
+                        <a class="nav-link" id="parent-tab" data-toggle="tab" href="#parent" role="tab">Parent Details</a>
+                    </li>*@
+                <li class="nav-item">
+                    <a class="nav-link" id="address-tab" data-toggle="tab" href="#address" role="tab">Address</a>
+                </li>
+                @*<li class="nav-item">
+                        <a class="nav-link" id="academic-tab" data-toggle="tab" href="#academic" role="tab">Academic Details</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="contact-tab" data-toggle="tab" href="#contact" role="tab">Contact Details</a>
+                    </li>*@
+            </ul>
+
+            <!-- Tabs Content -->
+            <div class="tab-content mt-3" id="profileTabsContent">
+                <!-- Profile Picture -->
+                @*<div class="tab-pane fade show active" id="profile" role="tabpanel">
+                        <div class="card shadow-lg border-primary">
+                            <div class="card-header bg-success text-white">
+                                <h4 class="mb-0">Profile Picture</h4>
+                            </div>
+                            <div class="card-body text-center">
+                                @if (Model.StudentPhoto != null)
+                                {
+                                    <img src="/@ViewBag.StudentPhoto" class="img-fluid rounded-circle" alt="Profile Picture" style="max-width: 200px; max-height: 200px;" />
+                                }
+                                else
+                                {
+                                    <img src="@Url.Content("~/images/default-profile.png")" class="img-fluid rounded-circle" alt="Default Profile Picture" style="max-width: 200px; max-height: 200px;" />
+                                }
+                            </div>
+                        </div>
+                    </div>*@
+
+                <!-- Basic Details -->
+                <div class="tab-pane fade show active" id="basic" role="tabpanel">
+                    <div class="card shadow-lg border-primary">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0">Basic Details</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Roll Number:</strong> @Model.roll_no</p>
+                                    <p><strong>Name:</strong> @Model.Name</p>
+                                    <p><strong>Class:</strong> @Model.Class</p>
+                                    <p><strong>Gender:</strong> @Model.Gender</p>
+                                    <p><strong>Father's Name:</strong> @Model.father_name</p>
+                                    <p><strong>Father's Occupation:</strong> @(string.IsNullOrEmpty(Model.father_occupation) ? "N/A" : Model.father_occupation)</p>
+                                    <p><strong>Admission Date:</strong> @(Model.admission_date?.ToString("dd-MM-yyyy"))</p>
+                                    <p><strong>Mobile Number:</strong> @Model.mobileno</p>
+                                    <p><strong>Phone Number:</strong> @Model.PhoneNo</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Date of Birth:</strong> @(Model.DOB?.ToString("dd-MM-yyyy"))</p>
+                                    <p><strong>Session:</strong> @Model.session</p>
+                                    <p><strong>Email:</strong> @Model.Email</p>
+                                    <p><strong>Section:</strong> @Model.section</p>
+                                    <p><strong>Blood Group:</strong> @Model.blood_group</p>
+                                    <p><strong>Age:</strong> @Model.age</p>
+                                    <p><strong>Mother's Name:</strong> @Model.mother_name</p>
+                                    <p><strong>Mother's Occupation:</strong> @Model.mother_occupation</p>
+                                </div>
+                            </div>
+                        </div>
+                        @*<div class="card-body">
+                                <table class="table">
+                                    <tr>
+                                        <th>Roll Number</th>
+                                        <td>@Model.roll_no</td>
+                                        <th>Admission Date</th>
+                                        <td>@(Model.admission_date?.ToString("dd-MM-yyyy"))</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Name</th>
+                                        <td>@Model.Name</td>
+                                        <th>Class</th>
+                                        <td>@Model.Class</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Gender</th>
+                                        <td>@Model.Gender</td>
+                                        <th>Date of Birth</th>
+                                        <td>@(Model.DOB?.ToString("dd-MM-yyyy"))</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Session</th>
+                                        <td>@Model.session</td>
+                                        <th>Section</th>
+                                        <td>@Model.section</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Blood Group</th>
+                                        <td>@Model.blood_group</td>
+                                        <th>Phone Number</th>
+                                        <td>@Model.PhoneNo</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Father's Name</th>
+                                        <td>@Model.father_name</td>
+                                        <th>Father's Occupation</th>
+                                        <td>@(string.IsNullOrEmpty(Model.father_occupation) ? "N/A" : Model.father_occupation)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Mother's Name</th>
+                                        <td>@Model.mother_name</td>
+                                        <th>Mother's Occupation</th>
+                                        <td>@(string.IsNullOrEmpty(Model.mother_occupation) ? "N/A" : Model.mother_occupation)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Email</th>
+                                        <td>@Model.Email</td>
+                                        <th>Mobile Number</th>
+                                        <td>@Model.mobileno</td>
+                                    </tr>
+
+                                </table>
+                            </div>*@
+                    </div>
+                </div>
+
+                <!-- Parent Details -->
+                @*<div class="tab-pane fade" id="parent" role="tabpanel">
+                        <div class="card shadow-lg border-primary">
+                            <div class="card-header bg-success text-white">
+                                <h4 class="mb-0">Parent Details</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Father's Name:</strong> @Model.father_name</p>
+                                <p><strong>Father's Occupation:</strong> @(string.IsNullOrEmpty(Model.father_occupation) ? "N/A" : Model.father_occupation)</p>
+                                <p><strong>Mother's Name:</strong> @Model.mother_name</p>
+                                <p><strong>Mother's Occupation:</strong> @Model.mother_occupation</p>
+                            </div>
+                        </div>
+                    </div>*@
+
+                <!-- Address Details -->
+                <div class="tab-pane fade" id="address" role="tabpanel">
+                    <div class="card shadow-lg border-primary">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0">Address Details</h4>
+                        </div>
+                        <div class="card-body">
+                            <h5>Current Address:</h5>
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td><strong>Address:</strong></td>
+                                    <td>@Model.CAdd</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>City:</strong></td>
+                                    <td>@Model.CCity</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>District:</strong></td>
+                                    <td>@Model.CDist</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>State:</strong></td>
+                                    <td>@Model.CState</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pin Code:</strong></td>
+                                    <td>@Model.CPin</td>
+                                </tr>
+                            </table>
+
+                            <h5>Permanent Address:</h5>
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td><strong>Address:</strong></td>
+                                    <td>@Model.PAdd</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>City:</strong></td>
+                                    <td>@Model.PCity</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>District:</strong></td>
+                                    <td>@Model.PDist</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>State:</strong></td>
+                                    <td>@Model.PState</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pin Code:</strong></td>
+                                    <td>@Model.PPin</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Academic Details -->
+                @*<div class="tab-pane fade" id="academic" role="tabpanel">
+                        <div class="card shadow-lg border-primary">
+                            <div class="card-header bg-success text-white">
+                                <h4 class="mb-0">Academic Details</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Class:</strong> @Model.Class</p>
+                                <p><strong>Section:</strong> @Model.section</p>
+                                <p><strong>Admission Date:</strong> @(Model.admission_date?.ToString("dd-MM-yyyy"))</p>
+                                <p><strong>Session:</strong> @Model.session</p>
+                            </div>
+                        </div>
+                    </div>*@
+
+                <!-- Contact Details -->
+                @*<div class="tab-pane fade" id="contact" role="tabpanel">
+                        <div class="card shadow-lg border-primary">
+                            <div class="card-header bg-success text-white">
+                                <h4 class="mb-0">Contact Details</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Mobile Number:</strong> @Model.mobileno</p>
+                                <p><strong>Phone Number:</strong> @Model.PhoneNo</p>
+                                <p><strong>Email:</strong> @Model.Email</p>
+                            </div>
+                        </div>
+                    </div>*@
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Bootstrap JS for Tabs -->
+@*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/js/bootstrap.bundle.min.js"></script>*@

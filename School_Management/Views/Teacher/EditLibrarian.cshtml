@@ -1,0 +1,118 @@
+﻿@model School_Management.Models.TchngStfDetail
+
+@{
+    ViewBag.Title = "EditLibrarian";
+}
+
+
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Edit Librarian</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="teachers.html">Librarian</a></li>
+                <li class="breadcrumb-item active">Edit Librarian</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+
+
+                @using (Html.BeginForm("EditLibrarian", "Teacher", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Edit Librarian</span></h5>
+                        </div>
+
+                        <!-- Hidden field for ID -->
+                        <input type="hidden" name="idKey" value="@Model.idKey" />
+                      
+
+
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Name</label>
+                                @Html.TextBoxFor(m => m.name, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Email</label>
+                                @Html.TextBoxFor(m => m.email, new { @class = "form-control", @type = "email" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Date of Joining</label>
+                                @Html.TextBoxFor(m => m.dateofappoint, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Gender</label>
+                                @Html.DropDownListFor(m => m.gender, new SelectList(new[] { "Male", "Female", "Others" }), "Select Gender", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                @Html.TextBoxFor(m => m.dob, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Aadhar</label>
+                                @Html.TextBoxFor(m => m.aadhar, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>PAN</label>
+                                @Html.TextBoxFor(m => m.pan, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Experience</label>
+                                @Html.TextBoxFor(m => m.teach_exprnc, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Qualification</label>
+                                @Html.TextBoxFor(m => m.qualification, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Category</label>
+                                @Html.TextBoxFor(m => m.category, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Phone NO.</label>
+                                @Html.TextBoxFor(m => m.mobileno, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <!-- Submit Button -->
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Save</button>
+                        </div>
+                    </div>
+                }
+
+
+            </div>
+        </div>
+    </div>
+</div>

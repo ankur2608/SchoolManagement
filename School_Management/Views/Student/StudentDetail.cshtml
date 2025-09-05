@@ -1,0 +1,676 @@
+﻿@model School_Management.Models.StuAdmission
+
+@{
+    ViewBag.Title = "Student Details";
+    Layout = "~/Views/Shared/AdminDashboard.cshtml";
+    var attendanceRecords = ViewBag.AttendanceRecords as List<School_Management.Models.StuAttendance>;
+
+    //var studentMarks = ViewBag.StudentMarks as List<School_Management.Models.StudentMark>;
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="page-title">Student Details</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Students","Student")">Students</a></li>
+                <li class="breadcrumb-item active">Student Details</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Student Overview Section -->
+<div class="card shadow p-3">
+    <div class="row">
+        <div class="col-md-3 text-center">
+            <img src="@(!string.IsNullOrEmpty(Model.StudentPhoto) ? Url.Content(Model.StudentPhoto.StartsWith("/") ? Model.StudentPhoto : "/" + Model.StudentPhoto) : Url.Content("../Content/assets/img/user.png"))"
+                 class="rounded-circle profile-img" alt="Student Image">
+
+            <h4 class="mt-2">@Model.Name</h4>
+            <p class="text-muted">Class: @Model.Class</p>
+        </div>
+       
+        <div class="col-md-9">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <div class="metric-box">
+                        <h6>Attendance</h6>
+                        <p>@ViewBag.AttendancePercentage%</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-box">
+                        <h6>Leaves</h6>
+                        <p>0/71</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-box">
+                        <h6>Last Exam Result</h6>
+                        <p>68.08%</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-box">
+                        <h6>Fee Dues</h6>
+                        <p class="text-success">No Dues</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-box">
+                        <h6>Library Book Issues</h6>
+                        <p>0</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-box">
+                        <h6>Assignments</h6>
+                        <p>0</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-box">
+                        <h6>Infirmary Visits</h6>
+                        <p>0</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-box">
+                        <h6>Appreciation</h6>
+                        <p>0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tab Navigation with Left Sidebar -->
+<div class="card shadow mt-4">
+    <div class="card-body">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <div class="col-md-3">
+                <div class="card shadow sidebar-card">
+                    <div class="card-body">
+                        <ul class="nav flex-column nav-pills" id="studentDetailsTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" data-bs-toggle="pill" href="#personal-details" role="tab">
+                                    <i class="fas fa-id-card"></i> Personal Details
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="pill" href="#attendance" role="tab">
+                                    <i class="fas fa-calendar-alt"></i> Attendance
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="pill" href="#academic-performance" role="tab">
+                                    <i class="fas fa-book"></i> Academic Performance
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="pill" href="#fee-details" role="tab">
+                                    <i class="fas fa-receipt"></i> Fee Details
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="pill" href="#medical-card" role="tab">
+                                    <i class="fas fa-briefcase-medical"></i> Medical Card
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="pill" href="#transport-details" role="tab">
+                                    <i class="fas fa-bus"></i> Transport Details
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Tab Content -->
+            <div class="col-md-9">
+                <div class="tab-content mt-3">
+                    <!-- Personal Details -->
+                    <div class="tab-pane fade show active" id="personal-details" role="tabpanel">
+                        <div class="card shadow p-4">
+                            <!-- Personal Details Section -->
+                            <h4 class="section-header">Personal Details</h4>
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Roll No.:</strong> @Model.roll_no</td>
+                                        <td><strong>Date of Birth:</strong> @(Model.DOB?.ToString("dd-MM-yyyy"))</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Gender:</strong> @Model.Gender</td>
+                                        <td><strong>Nationality:</strong> @Model.Nationality</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Religion:</strong> @Model.Religion</td>
+                                        <td><strong>Birth Place:</strong> ----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Caste:</strong> @Model.caste</td>
+                                        <td><strong>House:</strong> ----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Category:</strong> @Model.Category</td>
+                                        <td><strong>Parent Status:</strong> ----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Aadhar Number:</strong> ----</td>
+                                        <td><strong>Address:</strong><br /> @Model.CAdd</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>City:</strong> @Model.CCity</td>
+                                        <td><strong>District:</strong> @Model.CDist</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>State:</strong> @Model.CState</td>
+                                        <td><strong>PIN:</strong> @Model.CPin</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Father's Details Section -->
+                            <h4 class="section-header">Father's Details</h4>
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Father’s Name:</strong> @Model.father_name</td>
+                                        <td><strong>Father’s DOB:</strong> ----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Father’s Annual Income:</strong> ----</td>
+                                        <td><strong>Father’s Aadhar No.:</strong> ----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Residential Address:</strong><br /> @Model.CAdd, <br />@Model.CDist, @Model.CState, @Model.CPin</td>
+                                        <td><strong>Office Address:</strong>----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Profession :</strong>  @Model.father_occupation</td>
+                                        <td><strong>Designation:</strong>----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Contact No.:</strong> @Model.mobileno</td>
+                                        <td><strong>Email Id:</strong> @Model.Email</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Mother's Details Section -->
+                            <h4 class="section-header">Mother's Details</h4>
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Mother’s Name:</strong> @Model.mother_name</td>
+                                        <td><strong>Mother’s DOB:</strong> ----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Mother’s Annual Income:</strong> ----</td>
+                                        <td><strong>Mother’s Aadhar No.:</strong> ----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Residential Address:</strong> <br /> @Model.CAdd, <br />@Model.CDist, @Model.CState, @Model.CPin</td>
+                                        <td><strong>Office Address:</strong>----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Profession:</strong> @Model.mother_occupation</td>
+                                        <td><strong>Designation:</strong> ----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Contact No.:</strong> @Model.PhoneNo</td>
+                                        <td><strong>Email Id:</strong> ----</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Siblings Details -->
+                            <h4 class="section-header">Siblings Details</h4>
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Name:</strong> -----</td>
+                                        <td><strong>Admission No.:</strong> ----</td>
+                                        <td><strong>Class:</strong> ----</td>
+                                        <td><strong>Roll No.:</strong> ----</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Other's Details -->
+                            <h4 class="section-header">Other's Details</h4>
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Contact Person:</strong> -----</td>
+                                        <td><strong>Contact No.:</strong> ----</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Contact Email ID:</strong> -----</td>
+                                        <td><strong>Parent Anniversary date:</strong> ----</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Attendance -->
+                    <div class="tab-pane fade" id="attendance" role="tabpanel">
+                        <div class="card shadow p-4">
+                            <h6 class="text-center font-weight-bold">Total School Days: @ViewBag.TotalDays</h6>
+                            <div class="row">
+                                @* Uncomment below if you wish to display the pie chart *@
+                                @*<div class="col-md-4 text-center">
+                                        <canvas id="attendanceChart" style="max-width: 250px;"></canvas>
+                                        <ul class="list-group mt-3">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span class="badge badge-success">Present</span> <span>@ViewBag.PresentDays</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span class="badge badge-danger">Absent</span> <span>@ViewBag.AbsentDays</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span class="badge badge-primary">Leave</span> <span>@ViewBag.LeaveDays</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span class="badge badge-warning">Late</span> <span>@ViewBag.LateDays</span>
+                                            </li>
+                                        </ul>
+                                    </div>*@
+                                <!-- Attendance Table -->
+                                @{
+                                    var monthlyAttendance = ViewBag.MonthlyAttendance as List<School_Management.Models.AttendanceSummary>;
+                                }
+                                <div class="col-md-12">
+                                    <table class="table table-bordered">
+                                        <thead class="thead-dark">
+                                            <tr>
+                                                <th>Month</th>
+                                                <th>Working Days</th>
+                                                <th>Present</th>
+                                                <th>Absent</th>
+                                                <th>Leave</th>
+                                                <th>Late</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (monthlyAttendance != null && monthlyAttendance.Any())
+                                            {
+                                                foreach (var month in monthlyAttendance)
+                                                {
+                                                    <tr>
+                                                        <td><a href="#">@month.Month</a></td>
+                                                        <td>@month.WorkingDays</td>
+                                                        <td>@month.Present</td>
+                                                        <td>@month.Absent</td>
+                                                        <td>@month.Leave</td>
+                                                        <td>@month.Late</td>
+                                                    </tr>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <tr>
+                                                    <td colspan="6" class="text-center text-danger">No attendance data available.</td>
+                                                </tr>
+                                            }
+                                            <tr class="font-weight-bold">
+                                                <td>Total</td>
+                                                <td>@ViewBag.TotalDays</td>
+                                                <td>@ViewBag.PresentDays</td>
+                                                <td>@ViewBag.AbsentDays</td>
+                                                <td>@ViewBag.LeaveDays</td>
+                                                <td>@ViewBag.LateDays</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Academic Performance -->
+                    <div class="tab-pane fade" id="academic-performance" role="tabpanel">
+                        <div class="accordion shadow-lg" id="marksAccordion">
+                            @{
+                                var studentMarks = ViewBag.StudentMarks as List<School_Management.Models.StudentMarkViewModel>;
+                            }
+                            @if (studentMarks != null && studentMarks.Any())
+                            {
+                                foreach (var subject in studentMarks.GroupBy(m => m.SubjectID))
+                                {
+                                    string collapseId = "collapse" + subject.Key;
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="heading@subject.Key">
+                                            <button class="accordion-button collapsed subject-button"
+                                                    type="button"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#@collapseId"
+                                                    aria-expanded="false"
+                                                    aria-controls="@collapseId">
+                                                📘 @subject.First().SubjectName
+                                            </button>
+                                        </h2>
+                                        <div id="@collapseId" class="accordion-collapse collapse"
+                                             aria-labelledby="heading@subject.Key"
+                                             data-bs-parent="#marksAccordion">
+                                            <div class="accordion-body">
+                                                <table class="table table-striped table-hover text-center rounded shadow">
+                                                    <thead class="table-dark">
+                                                        <tr>
+                                                            <th>Exam</th>
+                                                            <th>Max Marks</th>
+                                                            <th>Marks Obtained</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach (var mark in subject)
+                                                        {
+                                                            <tr>
+                                                                <td>@mark.ExamType</td>
+                                                                <td>@mark.MaximumMarks</td>
+                                                                <td class="fw-bold text-success">@mark.MarksObtained</td>
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <p class="text-center text-danger fw-bold fs-5 mt-4">No marks available.</p>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Fee Details -->
+                    @*<div class="tab-pane fade" id="fee-details" role="tabpanel">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Installment</th>
+                                    <th>Amount</th>
+                                    <th>Paid</th>
+                                    <th>Due</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var fee in ViewBag.GroupedFees)
+                                {
+                                    <tr>
+                                        <td>@fee.Month</td>
+                                        <td>@fee.TotalAmount</td>
+                                        <td>@fee.TotalPaid</td>
+                                        <td>@fee.TotalDue</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Total</th>
+                                    <th>@ViewBag.TotalFeeAmount</th>
+                                    <th>@ViewBag.TotalFeePaid</th>
+                                    <th>@ViewBag.TotalFeeDue</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <p><strong>Total Due Remaining:</strong> @ViewBag.TotalFeeDue</p>
+                    </div>*@
+
+                    <!-- Medical Card -->
+                    <div class="tab-pane fade" id="medical-card" role="tabpanel">
+                        <p><strong>Blood Group:</strong> @Model.blood_group</p>
+                        <p><strong>Vaccinations:</strong> Completed</p>
+                        <p><strong>Allergies:</strong> None</p>
+                    </div>
+
+                    <!-- Transport Details -->
+                    <div class="tab-pane fade" id="transport-details" role="tabpanel">
+                        <p><strong>Route No:</strong> 10</p>
+                        <p><strong>Driver Name:</strong> Mr. Sharma</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Attendance Chart Script -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var ctx = document.getElementById('attendanceChart')?.getContext('2d');
+        if(ctx) {
+            var presentDays = @ViewBag.PresentDays;
+            var absentDays = @ViewBag.AbsentDays;
+            var lateDays = @ViewBag.LateDays;
+            var totalDays = @ViewBag.TotalDays;
+            var attendanceChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Present', 'Absent', 'Late'],
+                    datasets: [{
+                        data: [presentDays, absentDays, lateDays],
+                        backgroundColor: ['#28a745', '#dc3545', '#ffc107']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+        // Bootstrap 5 handles tab functionality automatically via data-bs-toggle
+    });
+</script>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .card {
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        background: #ffffff;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .sidebar-card {
+        margin-bottom: 0;
+    }
+
+    .section-header {
+        background-color: #28a745;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .table {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .table-bordered td {
+        padding: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+        .table-bordered td strong {
+            color: #333;
+        }
+
+    .bg-success {
+        background-color: #28a745 !important;
+    }
+
+    .text-white {
+        color: #ffffff !important;
+    }
+
+    .p-2 {
+        padding: 8px !important;
+    }
+
+    .rounded {
+        border-radius: 5px !important;
+    }
+
+    .mt-4 {
+        margin-top: 10px !important;
+    }
+
+    .table th {
+        background-color: #343a40;
+        color: white;
+        text-align: center;
+    }
+
+    .list-group-item {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .badge {
+        font-size: 14px;
+        padding: 8px;
+        border-radius: 5px;
+    }
+
+    .badge-success {
+        background-color: #28a745;
+    }
+
+    .badge-danger {
+        background-color: #dc3545;
+    }
+
+    .badge-primary {
+        background-color: #007bff;
+    }
+
+    .badge-warning {
+        background-color: #ffc107;
+        color: #000;
+    }
+
+    .tab-pane {
+        padding: 5px;
+    }
+
+    .metric-box {
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bold;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+    }
+
+        .metric-box:hover {
+            transform: scale(1.05);
+            background-color: #e9ecef;
+        }
+
+    .profile-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 3px solid #007bff;
+    }
+    /* Sidebar Navigation Styling */
+    .nav-pills .nav-link {
+        font-size: 14px;
+        font-weight: bold;
+        padding: 8px 12px;
+        color: #495057;
+        margin-bottom: 8px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+        .nav-pills .nav-link i {
+            background: #ffcc00; /* Sticker-like background for icon */
+            color: #fff;
+            border-radius: 50%;
+            padding: 4px;
+            margin-right: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-pills .nav-link:hover {
+            background-color: #e0e0e0;
+            color: #007bff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+            .nav-pills .nav-link:hover i {
+                background: #ffc107;
+            }
+
+        .nav-pills .nav-link.active {
+            background-color: #007bff;
+            color: #fff !important;
+        }
+
+            .nav-pills .nav-link.active i {
+                background-color: #0056b3;
+            }
+    /* Accordion and Subject Button Styling */
+    .accordion-button {
+        font-size: 18px;
+        border-radius: 5px;
+        padding: 15px;
+        transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+    }
+
+        .accordion-button:hover {
+            background-color: #0056b3 !important;
+            transform: scale(1.02);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #007bff !important;
+            color: white !important;
+        }
+
+    .subject-button {
+        width: 50%;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        background-color: #007bff !important;
+        color: white !important;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .subject-button:hover {
+            background-color: #0056b3 !important;
+            transform: scale(1.05);
+        }
+
+        .subject-button:not(.collapsed) {
+            background-color: #0056b3 !important;
+            color: white !important;
+        }
+</style>

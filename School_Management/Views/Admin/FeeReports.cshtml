@@ -1,0 +1,283 @@
+﻿@model IEnumerable<School_Management.Models.FeeCollection>
+
+@{
+    ViewBag.Title = "FeeReports";
+    Layout = "~/Views/Shared/AdminDashboard.cshtml";
+}
+
+
+<div class="container-fluid">
+    <div class="card shadow mb-4">
+        <div class="card-header bg-info text-white text-center">
+            <h3 class="mb-0 fw-bold">Fee Report List</h3>
+        </div>
+        <div class="card-body">
+            <form method="get" action="@Url.Action("FeeReports", "Admin")" class="mb-3">
+                <div class="row">
+                    <!-- Existing Class Dropdown -->
+                    <div class="col-md-4">
+                        <label for="Class">Class:</label>
+                        <select name="classId" id="Class" class="form-control" onchange="this.form.submit();">
+                            <option value="">Select Class</option>
+                            @if (ViewBag.Classes != null)
+                            {
+                                foreach (var item in (List<SelectListItem>)ViewBag.Classes)
+                                {
+                                    <option value="@item.Value" @(item.Value == Request.QueryString["classId"] ? "selected" : "")>
+                                        @item.Text
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Existing Section Dropdown -->
+                    <div class="col-md-4">
+                        <label for="Section">Section:</label>
+                        <select name="sectionId" id="Section" class="form-control" onchange="this.form.submit();">
+                            <option value="">Select Section</option>
+                            @if (ViewBag.Sections != null)
+                            {
+                                foreach (var item in (List<SelectListItem>)ViewBag.Sections)
+                                {
+                                    <option value="@item.Value" @(item.Value == Request.QueryString["sectionId"] ? "selected" : "")>
+                                        @item.Text
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Month Dropdown -->
+                    <div class="col-md-4">
+                        <label for="Month">Month:</label>
+                        <select name="month" id="Month" class="form-control" onchange="this.form.submit();">
+                            <option value="">Select Month</option>
+                            @for (int i = 1; i <= 12; i++)
+                            {
+                                var monthName = new DateTime(1, i, 1).ToString("MMMM");
+                                <option value="@monthName" @(Request.QueryString["month"] == monthName ? "selected" : "")>
+                                    @monthName
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Paid/Remaining Dropdown -->
+                    <div class="col-md-4">
+                        <label for="FeeStatus">Fee Status:</label>
+                        <select name="feeStatus" id="FeeStatus" class="form-control" onchange="this.form.submit();">
+                            <option value="">Select Fee Status</option>
+                            <option value="Paid" @(Request.QueryString["feeStatus"] == "Paid" ? "selected" : "")>Paid</option>
+                            <option value="Remaining" @(Request.QueryString["feeStatus"] == "Remaining" ? "selected" : "")>Remaining</option>
+                        </select>
+                    </div>
+
+                    <!-- Payment Method Dropdown -->
+                    <div class="col-md-4">
+                        <label for="PaymentMethod">Payment Method:</label>
+                        <select name="paymentMethod" id="PaymentMethod" class="form-control" onchange="this.form.submit();">
+                            <option value="">Select Payment Method</option>
+                            <option value="Offline" @(Request.QueryString["paymentMethod"] == "Offline" ? "selected" : "")>Offline</option>
+                            <option value="Online" @(Request.QueryString["paymentMethod"] == "Online" ? "selected" : "")>Online</option>
+                        </select>
+                    </div>
+
+                    <!-- Textbox for Roll No. or Name -->
+                    <div class="col-md-4">
+                        <label for="SearchText">Search (Roll No. or Name):</label>
+                        <div class="input-group">
+                            <input type="text" name="searchText" id="SearchText" class="form-control" placeholder="Enter Roll No. or Name" value="@Request.QueryString["searchText"]" />
+                            <div class="input-group-append">
+                                <button type="submit" class="btn btn-primary">Search</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+
+            <div class="table table-responsive w-100">
+                <table class="table table-bordered table-striped table-hover">
+                    <thead class="thead-dark">
+                        <tr style="text-align: center;">
+                            <th>S.No.</th>
+                            <th>Roll No.</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Section</th>
+                            <th>Month</th>
+                            <th>Amount</th>
+                            <th>Paid Fee</th>
+                            <th>Remaining</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int count = ViewBag.StartingIndex ?? 1;
+                            foreach (var item in Model)
+                            {
+                                <tr style="text-align: center;">
+                                    <td>@count</td>
+                                    <td>@item.roll_no</td>
+                                    <td>@item.Name</td>
+                                    <td>@item.Class</td>
+                                    <td>@item.Section</td>
+                                    <td>@item.DueMonth</td>
+                                    <td>₹ @item.Amount.ToString("N2")</td>
+                                    <td>₹ @item.TotalPay.ToString("N2")</td>
+                                    <td>₹ @item.RemainingFee.ToString("N2")</td>
+                                    <td>@item.Type</td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#feeDetailsModal"
+                                                data-id="@item.FeeId" onclick="loadFeeDetails(@item.FeeId)">
+                                            View
+                                        </button>
+                                        @*@<button class="btn btn-primary btn-sm">View</button>@*@
+                                    </td>
+                                </tr>
+                                count++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="11" class="text-center">No records found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <div class="d-flex justify-content-center">
+                    <ul class="pagination">
+                        @* Calculate Start and End for the sliding window *@
+                        @{
+                            int startPage = Math.Max(1, ViewBag.CurrentPage - 2);
+                            int endPage = Math.Min(ViewBag.TotalPages, startPage + 4);
+
+                            // Adjust the startPage if we are near the end
+                            if (endPage - startPage < 4)
+                            {
+                                startPage = Math.Max(1, endPage - 4);
+                            }
+                        }
+
+                        @* "Previous" Button *@
+                        @if (ViewBag.CurrentPage > 1)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("FeeReports", new { pageNumber = ViewBag.CurrentPage - 1, classId = Request.QueryString["classId"], sectionId = Request.QueryString["sectionId"], month = Request.QueryString["month"], feeStatus = Request.QueryString["feeStatus"], paymentMethod = Request.QueryString["paymentMethod"], searchText = Request.QueryString["searchText"] })">&laquo; Previous</a>
+                            </li>
+                        }
+
+                        @* Page Numbers *@
+                        @for (var i = startPage; i <= endPage; i++)
+                        {
+                            <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("FeeReports", new { pageNumber = i, classId = Request.QueryString["classId"], sectionId = Request.QueryString["sectionId"], month = Request.QueryString["month"], feeStatus = Request.QueryString["feeStatus"], paymentMethod = Request.QueryString["paymentMethod"], searchText = Request.QueryString["searchText"] })">@i</a>
+                            </li>
+                        }
+
+                        @* "Next" Button *@
+                        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("FeeReports", new { pageNumber = ViewBag.CurrentPage + 1, classId = Request.QueryString["classId"], sectionId = Request.QueryString["sectionId"], month = Request.QueryString["month"], feeStatus = Request.QueryString["feeStatus"], paymentMethod = Request.QueryString["paymentMethod"], searchText = Request.QueryString["searchText"] })">Next &raquo;</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+            </div>
+
+
+
+
+            <!-- Modal Structure -->
+            <div class="modal fade" id="feeDetailsModal" tabindex="-1" role="dialog" aria-labelledby="feeDetailsModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg" role="document">
+                    <div class="modal-content">
+                        <!-- Modal Header -->
+                        <div class="modal-header bg-info text-white">
+                            <h5 class="modal-title" id="feeDetailsModalLabel">Fee Details</h5>
+                            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <!-- Modal Body -->
+                        <div class="modal-body">
+                            <div class="container">
+                                <div class="row">
+                                    <!-- Left Column -->
+                                    <div class="col-md-6">
+                                        <p><strong>Roll No:</strong> <span id="rollNo"></span></p>
+                                        <p><strong>Name:</strong> <span id="name"></span></p>
+                                        <p><strong>Class:</strong> <span id="class"></span></p>
+                                        <p><strong>Section:</strong> <span id="section"></span></p>
+                                        <p><strong>Month:</strong> <span id="dueMonth"></span></p>
+                                        <p><strong>Year:</strong> <span id="year"></span></p>
+                                    </div>
+                                    <!-- Right Column -->
+                                    <div class="col-md-6">
+                                        <p><strong>Total Fee:</strong> <span id="totalFee"></span></p>
+                                        <p><strong>Paid Fee:</strong> <span id="paidFee"></span></p>
+                                        <p><strong>Remaining Fee:</strong> <span id="remainingFee"></span></p>
+                                        <p><strong>Type:</strong> <span id="type"></span></p>
+                                        <p><strong>Discount:</strong> <span id="discount"></span></p>
+                                        <p><strong>After Discount:</strong> <span id="adiscount"></span></p>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <!-- Full-width Remark Section -->
+                                    <div class="col-12">
+                                        <p><strong>Remark:</strong> <span id="remark"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Modal Footer -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Script to Load Fee Details -->
+            <script>
+                function loadFeeDetails(feeId) {
+                    // Send an AJAX request to fetch fee details by FeeId
+                    $.ajax({
+                        url: 'GetFeeDetails', // Update with your controller action
+                        type: 'GET',
+                        data: { id: feeId },
+                        success: function (data) {
+                            // Populate modal fields with fetched data
+                            $('#rollNo').text(data.RollNo || 'N/A');
+                            $('#name').text(data.Name || 'N/A');
+                            $('#class').text(data.Class || 'N/A');
+                            $('#section').text(data.Section || 'N/A');
+                            $('#dueMonth').text(data.DueMonth || 'N/A');
+                            $('#totalFee').text(data.TotalFee ? data.TotalFee.toLocaleString('en-US', { style: 'currency', currency: 'RUPEE' }) : 'N/A');
+                            $('#paidFee').text(data.PaidFee ? data.PaidFee.toLocaleString('en-US', { style: 'currency', currency: 'RUPEE' }) : 'N/A');
+                            $('#remainingFee').text(data.RemainingFee ? data.RemainingFee.toLocaleString('en-US', { style: 'currency', currency: 'RUPEE' }) : 'N/A');
+                            $('#type').text(data.Type || 'N/A');
+                            $('#year').text(data.Year || 'N/A');
+                            $('#discount').text(data.Discount ? data.Discount.toLocaleString('en-US', { style: 'currency', currency: 'RUPEE' }) : 'N/A');
+                            $('#adiscount').text(data.AfterDiscount ? data.AfterDiscount.toLocaleString('en-US', { style: 'currency', currency: 'RUPEE' }) : 'N/A');
+                            $('#remark').text(data.Remark || 'N/A');
+                        },
+                        error: function () {
+                            alert('Unable to fetch fee details. Please try again.');
+                        }
+                    });
+                }
+            </script>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+﻿
+@{
+    ViewBag.Title = "Assign Concession";
+    var feeHeads = ViewBag.FeeHeads as List<School_Management.Models.FeeHeadDTO>;
+    var concessionId = ViewBag.ConcessionId ?? 0;
+
+}
+
+<h3>Assign Concession to Fee Heads</h3>
+
+<!-- ✅ React-like Bootstrap Toast -->
+@if (ViewBag.Message != null)
+{
+    string toastClass = ViewBag.MessageType == "success" ? "bg-success" : "bg-danger";
+    <div class="toast show text-white @toastClass position-fixed top-0 end-0 m-3" role="alert">
+        <div class="toast-header text-white @toastClass">
+            <strong class="me-auto">@ViewBag.MessageType.ToString().ToUpper()</strong>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">@ViewBag.Message</div>
+    </div>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        @Html.DropDownList("concessionId", ViewBag.ConcessionList as List<SelectListItem>, "Select Concession", new { @class = "form-control", onchange = "this.form.submit();" })
+    </div>
+
+    if (feeHeads != null)
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Fee Head</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var head in feeHeads)
+                {
+                    <tr>
+                        <td>@head.FeeHeadName</td>
+                        <td>
+                            <input type="number" step="0.01" name="amount_@head.FeeHeadId" class="form-control" value="@head.Amount" />
+                        </td>
+                        <td>
+                            <select name="isPercent_@head.FeeHeadId" class="form-control">
+                                <option value="false" @(head.IsPercent ? "" : "selected")>Fixed</option>
+                                <option value="true" @(head.IsPercent ? "selected" : "")>%</option>
+                            </select>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <button type="submit" class="btn btn-primary">Save Mapping</button>
+    }
+}
+
+

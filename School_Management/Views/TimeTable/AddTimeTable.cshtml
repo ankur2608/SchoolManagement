@@ -1,0 +1,293 @@
+﻿@{
+    ViewBag.Title = "AddTimeTable";
+    Layout = "~/Views/Shared/TimeTableDashboard.cshtml";
+}
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet" />
+
+<style>
+    .table th, .table td {
+        vertical-align: middle;
+        cursor: default;
+        user-select: none;
+    }
+
+    .table input[type="time"],
+    .table select {
+        width: 100%;
+    }
+
+    .card-header {
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+        cursor: default;
+        user-select: none;
+        pointer-events: none;
+    }
+
+    .is-invalid {
+        border-color: red !important;
+    }
+
+</style>
+
+
+@{
+    if (TempData["ErrorMessage"] != null)
+    {
+        string errorMessage = TempData["ErrorMessage"].ToString();
+    }
+}
+
+
+
+<div class="container">
+    <div class="card shadow-lg">
+        <div class="card-header text-white" style="background:maroon;">
+            Add Timetable
+        </div>
+        <div class="card-body">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            <form id="timeTableForm">
+                
+                <!-- Class, Section, Day -->
+
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        @*<input type="hidden" id="SelectedClassName" name="ClassName" />*@
+
+                        <label for="ClassId" class="form-label">Class:</label>
+                        @Html.DropDownList("ClassId", (SelectList)ViewBag.ClassList, "Select Class", new { @class = "form-select form-control", required = "required", onchange = "getSections(this.value); getTeachersByClass(this.value);" })
+
+                    </div>
+                    <div class="col-md-4">
+                        <input type="hidden" id="SectionName" name="SectionName" />
+
+                        <label for="section" class="form-label">Section</label>
+                        <select class="form-select form-control shadow-sm" id="section" name="section">
+                            <option value="">Select Section</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="day" class="form-label">Day</label>
+                        <select id="day" name="Day" class="form-select" required>
+                            <option value="" disabled selected>Select Day</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 15x15 Timetable -->
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Period</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>Subject</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 1; i <= 8; i++)
+                            {
+                                var startTime = ViewBag.PeriodTimes.ContainsKey(i) ? ViewBag.PeriodTimes[i][0] : "";
+                                var endTime = ViewBag.PeriodTimes.ContainsKey(i) ? ViewBag.PeriodTimes[i][1] : "";
+
+                                <tr>
+                                    <td>Period @i</td>
+                                    <td>
+                                        <input type="text" class="form-control" name="StartTime_@i" value="@startTime" readonly />
+                                    </td>
+                                    <td>
+                                        <input type="text" class="form-control" name="EndTime_@i" value="@endTime" readonly />
+                                    </td>
+                                    <td>
+                                        <select class="form-select" name="Teacher_@i" required onchange="getSubjectForTeacher(this, @i)">
+                                            <option value="" disabled selected>Select Teacher</option>
+                                        </select>
+
+
+                                    </td>
+
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-4 form-group text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Timetable
+                    </button>
+
+                </div>
+                
+            </form>
+        </div>
+    </div>
+
+</div>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function validateTeacherConflict() {
+            var teacherPeriodMap = {};
+            var isValid = true;
+
+            $('select[name^="Teacher_"]').each(function () {
+                var teacherDropdown = $(this);
+                var teacherId = teacherDropdown.val();
+                var periodNumber = teacherDropdown.attr('name').split('_')[1];
+
+                // Clear previous validation states
+                teacherDropdown.removeClass('is-invalid');
+                teacherDropdown.closest('td').find('.error-message').remove();
+
+                if (teacherId) {
+                    // Allow teacher to be reused in same class+section (server will handle conflicts across different classes)
+                    if (!teacherPeriodMap[teacherId]) {
+                        teacherPeriodMap[teacherId] = [];
+                    }
+
+                    // Prevent duplicate assignment in the *same period* (not likely in your UI, but just in case)
+                    if (teacherPeriodMap[teacherId].includes(periodNumber)) {
+                        isValid = false;
+                        teacherDropdown.addClass('is-invalid');
+                        teacherDropdown.closest('td').append('<div class="error-message text-danger small">Teacher already assigned for this period.</div>');
+                    } else {
+                        teacherPeriodMap[teacherId].push(periodNumber);
+                    }
+                }
+            });
+
+            return isValid;
+        }
+
+        // Hook to submit and dropdown change
+        $('form').on('submit', function () {
+            return validateTeacherConflict(); // allow server to catch cross-class conflicts
+        });
+
+        $('select[name^="Teacher_"]').on('change', function () {
+            validateTeacherConflict();
+        });
+    </script>
+
+
+    <script>
+    $(document).ready(function () {
+        $('#timeTableForm').on('submit', function (e) {
+            e.preventDefault(); // prevent normal form submit
+
+            $.ajax({
+                url: '@Url.Action("AddTimeTable", "TimeTable")',
+                type: 'POST',
+                data: $(this).serialize(),
+                success: function (response) {
+                    if (response.success) {
+                        alert(response.message); // ✅ success message
+                        location.reload();       // reload page if needed
+                    } else {
+                        alert(response.message); // ❌ conflict or error
+                    }
+                },
+                error: function () {
+                    alert('❌ Something went wrong. Please try again.');
+                }
+            });
+        });
+    });
+    </script>
+
+
+
+<script>
+function getSections(classId) {
+    $.ajax({
+        url: '@Url.Action("GetSectionsByClassId1", "TimeTable")',
+        type: 'POST',
+        data: { classId: classId },
+        success: function (data) {
+            var sectionDropdown = $('#section');
+            sectionDropdown.empty();
+            sectionDropdown.append('<option value="">Select Section</option>');
+
+            $.each(data, function (index, section) {
+                sectionDropdown.append('<option value="' + section.SectionId + '">' + section.SectionName + '</option>');
+            });
+
+            sectionDropdown.on('change', function() {
+                var selectedSection = $(this).find('option:selected').text();
+                console.log("Selected Section: " + selectedSection);
+                $('#SectionName').val(selectedSection);
+            });
+
+            if (sectionDropdown.val()) {
+                var initialSection = sectionDropdown.find('option:selected').text();
+                $('#SectionName').val(initialSection);
+            }
+
+        }
+    });
+}
+
+
+function getTeachersByClass(classId) {
+    $.ajax({
+        url: '@Url.Action("GetTeachersByClassId", "TimeTable")',
+        type: 'POST',
+        data: { classId: classId },
+        success: function (data) {
+            $('select[name^="Teacher_"]').each(function () {
+                var teacherDropdown = $(this);
+                teacherDropdown.empty();
+                teacherDropdown.append('<option value="" disabled selected>Select Teacher</option>');
+
+                $.each(data, function (index, teacher) {
+                    var teacherText = teacher.TeacherName + ' - ' + teacher.SubjectName + ' (' + teacher.SubjectType + ')';
+                    teacherDropdown.append('<option value="' + teacher.TeacherId + '">' + teacherText + '</option>');
+                });
+            });
+        }
+    });
+}
+
+    </script>
+
+    <script>
+    var errorMessage = '@(TempData["ErrorMessage"] ?? string.Empty)';
+    if (errorMessage) {
+        alert(errorMessage);
+    }
+    </script>

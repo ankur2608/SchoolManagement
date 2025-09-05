@@ -1,0 +1,137 @@
+﻿@model IEnumerable<School_Management.Models.Circular>
+
+@{
+    ViewBag.Title = "Circular List";
+}
+
+<div class="container">
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <h3 class="page-title text-primary">Circular List</h3>
+        <div>
+            <a href="@Url.Action("AddCircular", "Admin")" class="btn btn-primary btn-rounded">
+                <i class="fas fa-plus"></i> Add Circular
+            </a>
+        </div>
+    </div>
+
+    <!-- Dropdown Filter -->
+    @*<div class="row filter-container justify-content-center">
+        <div class="col-md-4 col-sm-6 col-12 mb-2">
+            <form method="get" action="@Url.Action("CircularList", "Admin")">
+                <select name="selectedClass" class="form-control" onchange="this.form.submit()">
+                    <option value="">Select Class</option>
+                    @foreach (var cls in ViewBag.Classes)
+                    {
+                        <option value="@cls" @(cls == Request["selectedClass"] ? "selected" : "")>@cls</option>
+                    }
+                </select>
+            </form>
+        </div>
+    </div>*@
+
+    <!-- Circular Cards -->
+    <div class="row mt-4">
+        @foreach (var circular in Model)
+        {
+            <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                <div class="card circular-card shadow-sm border-0 position-relative">
+                    <div class="card-body">
+                        <!-- Pin Icon if Attachment Exists -->
+                        @if (!string.IsNullOrEmpty(circular.Attachment))
+                        {
+                            <i class="fas fa-thumbtack pin-icon" title="This circular contains an attachment"></i>
+                        }
+
+                        <!-- Circular Information -->
+                        <h6 class="font-weight-bold text-dark">@circular.Title</h6>
+                        <p class="mb-1"><strong>Class:</strong> @circular.Class</p>
+                        <p class="mb-1 text-muted">
+                            <strong>Date:</strong> @(circular.date.HasValue ? circular.date.Value.ToString("dd MMM yyyy") : "No Date Available")
+                        </p>
+
+                        <!-- Attachment Link (Only Visible if Attachment Exists) -->
+                        @if (!string.IsNullOrEmpty(circular.Attachment))
+                        {
+                            <a href="@Url.Action("ViewCircular", "Admin", new { id = circular.CircularId })"
+                               target="_blank"
+                               class="attachment-link">
+                                <i class="fas fa-file-alt"></i> View Document
+                            </a>
+                        }
+
+                        <form action="@Url.Action("DeleteCircular", "Admin")" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@circular.CircularId" />
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this circular?');">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- ✅ CSS Styling -->
+<style>
+    .container {
+        padding: 15px;
+    }
+
+    /* Circular Card Styling */
+    .circular-card {
+        border-radius: 15px; /* More rounded corners */
+        padding: 15px;
+        border: 1px solid #ddd;
+        background: #f8f9fa; /* Light grey background */
+        box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+        position: relative;
+    }
+
+        /* Change color slightly on hover */
+        .circular-card:hover {
+            background: #e9ecef; /* Slightly darker grey */
+            transform: translateY(-5px);
+            box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.15);
+        }
+
+    /* Pin Icon (for circulars with attachments) */
+    .pin-icon {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 18px;
+        color: red;
+        transition: transform 0.3s ease-in-out;
+        cursor: pointer;
+    }
+
+        /* Pin Icon Hover Effect */
+        .pin-icon:hover {
+            transform: rotate(-20deg) scale(1.2);
+            color: darkred;
+        }
+
+    /* View Document Button Styling */
+    .attachment-link {
+        display: inline-flex;
+        align-items: center;
+        background-color: #28a745; /* Green Button */
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+        .attachment-link:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        .attachment-link i {
+            margin-right: 6px;
+        }
+</style>

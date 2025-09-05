@@ -1,0 +1,52 @@
+﻿@model List<School_Management.Models.Section>
+
+<div class="container py-4">
+    <h3 class="text-danger mb-4">Relate Class to Sections</h3>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <form id="classSectionForm" method="post" action="@Url.Action("SaveClassSection", "AdmissionManager")" class="shadow-lg p-4 bg-white rounded">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Class</label>
+            <select class="form-select" name="ClassID">
+                <option value="">Select Class</option>
+                @foreach (var cls in ViewBag.Classes)
+                {
+                    <option value="@cls.Value">@cls.Text</option>
+                }
+            </select>
+        </div>
+
+        <!-- Corrected Table Syntax -->
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Select</th>
+                    <th>Section Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sec in ViewBag.Sections)
+                {
+                <tr>
+                    <td>
+                        <input type="checkbox" name="SectionIDs" value="@sec.ID">
+                    </td>
+                    <td>@sec.SectionName</td>  <!-- ✅ Fixed syntax -->
+                </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success px-4"><i class="fas fa-save"></i> Save</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,26 @@
+﻿@{
+    string role = HttpContext.Current?.Session?["UserRole"]?.ToString();
+    string layout = "~/Views/Shared/SidebarLayout.cshtml";
+
+    if (!string.IsNullOrEmpty(role))
+    {
+        switch (role)
+        {
+            case "Admin":
+                layout = "~/Views/Shared/AdminDashboard.cshtml"; 
+                break;
+            case "Teacher":
+                layout = "~/Views/Shared/SidebarLayout.cshtml";
+                break;
+            case "Management":
+                layout = "~/Views/Shared/SidebarLayout.cshtml";
+                break;
+            case "Student":
+                layout = "~/Views/Shared/StudentDashboard.cshtml";
+                break;
+           
+        }
+    }
+
+    Layout = layout;
+}

@@ -1,0 +1,241 @@
+﻿@model IEnumerable<School_Management.Models.SMSPage>
+
+@{
+    ViewBag.Title = "PageList";
+}
+
+<!-- Font Awesome CDN for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    h2 {
+        font-family: 'Arial', sans-serif;
+        background-color: #800080; 
+        color: white;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .btn-primary {
+        background-color: #663399; 
+        border-color: #663399;
+        border-radius: 8px;
+    }
+
+        .btn-primary:hover {
+            background-color: #4b2671; 
+            border-color: #4b2671;
+        }
+
+    #pageListTable_wrapper .dataTables_length {
+        width: 200px;
+    }
+
+    #pageListTable {
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+        #pageListTable tbody tr {
+            background-color: #f9f9f9;
+        }
+
+            #pageListTable tbody tr:hover {
+                background-color: #ffffff; 
+            }
+
+            #pageListTable tbody tr:nth-child(even) {
+                background-color: #f2f2f2; 
+            }
+
+        #pageListTable thead th {
+            background-color: #663399;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        #pageListTable td {
+            text-align: center;
+        }
+
+    .dataTables_wrapper .dataTables_length select {
+        width: 80px !important; 
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: space-around;
+    }
+
+        .action-buttons button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .action-buttons .btn-edit {
+            color: #28a745; 
+        }
+
+        .action-buttons .btn-delete {
+            color: #dc3545; 
+        }
+
+        .action-buttons button:hover {
+            opacity: 0.7;
+        }
+
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+        .pagination .paginate_button {
+            margin: 0 5px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            background-color: #663399;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+            .pagination .paginate_button:hover {
+                background-color: #4b2671;
+            }
+
+            .pagination .paginate_button.current {
+                background-color: #28a745 !important;
+            }
+
+    .dataTables_wrapper .dataTables_paginate {
+        float: none;
+    }
+</style>
+
+<h2>Page List</h2>
+
+<div class="text-right mb-3">
+    @Html.ActionLink("Add Pages", "AddPages", "Admin", null, new { @class = "btn btn-primary" })
+</div>
+@if (TempData["SuccessMP"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMP"]
+    </div>
+}
+
+<!-- Display Error Message -->
+@if (TempData["ErrorMP"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMP"]
+    </div>
+}
+<table id="pageListTable" class="display table table-striped table-bordered" style="width:100%">
+    <thead>
+        <tr>
+            <th>Page Name</th>
+            <th>Page User</th>
+            <th>View Name</th>
+            <th>Page Controller</th>
+            <th>Actions</th> <!-- New Column for Action -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PageName</td>
+                <td>@item.PageUser</td>
+                <td>@item.ActionName</td>
+                <td>@item.ControllerName</td>
+                <td class="action-buttons">
+                    <button class="btn-edit" onclick="window.location.href='@Url.Action("AddPages", "Admin", new { PageId = item.PageId })'">
+                        <i class="fas fa-edit"></i> <!-- Edit Icon -->
+                    </button>
+                    <button class="btn-delete" onclick="if(confirm('Are you sure you want to delete this page?')) window.location.href='@Url.Action("DeletePage", "Admin", new { PageId = item.PageId })'">
+                        <i class="fas fa-trash-alt"></i> <!-- Delete Icon -->
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script>
+$(document).ready(function () {
+    $('#pageListTable').DataTable({
+        "pagingType": "simple",
+        "pageLength": 10,
+        "lengthMenu": [5, 10, 25, 50, 100],
+        "searching": true,
+        "info": false,
+        "language": {
+            "paginate": {
+                "previous": "<",
+                "next": ">"
+            }
+        },
+        "dom": '<"top"lf>rt<"bottom"p><"clear">',  
+        "order": [[0, 'desc']],  // Assuming that the "CreateDate" is in the first column (index 0)
+        "drawCallback": function (settings) {
+            var api = this.api();
+            var pageInfo = api.page.info();
+            var currentPage = pageInfo.page + 1; 
+
+            var pagination = $(api.table().container()).find('.dataTables_paginate');
+            pagination.empty(); 
+
+            var firstButton = $('<button class="paginate_button first">First</button>')
+                .prop('disabled', currentPage === 1)
+                .click(function () {
+                    api.page(0).draw('page');
+                });
+
+            var prevButton = $('<button class="paginate_button previous">Previous</button>')
+                .prop('disabled', currentPage === 1)
+                .click(function () {
+                    if (currentPage > 1) api.page(currentPage - 2).draw('page');
+                });
+
+            var currentPageButton = $('<span class="paginate_button current">' + currentPage + '</span>');
+
+            var nextButton = $('<button class="paginate_button next">Next</button>')
+                .prop('disabled', currentPage === pageInfo.pages)
+                .click(function () {
+                    if (currentPage < pageInfo.pages) api.page(currentPage).draw('page');
+                });
+
+            var lastButton = $('<button class="paginate_button last">Last</button>')
+                .prop('disabled', currentPage === pageInfo.pages)
+                .click(function () {
+                    api.page(pageInfo.pages - 1).draw('page');
+                });
+
+            pagination.append(firstButton).append(prevButton).append(currentPageButton).append(nextButton).append(lastButton);
+        }
+    });
+});
+
+</script>

@@ -1,0 +1,378 @@
+﻿@model School_Management.Models.AssignMenuViewModel
+
+@{
+    ViewBag.Title = "Assign Menu";
+    Layout = "~/Views/Shared/AdminDashboard.cshtml";
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" rel="stylesheet" />
+
+<div class="container-fluid mt-5 px-3">
+    @using (Html.BeginForm("AssignMenu", "Admin", FormMethod.Post, new { @class = "needs-validation", novalidate = true }))
+    {
+        <div class="section-card bg-white shadow-lg rounded-3 p-4 mb-4 animate__animated animate__fadeInUp">
+            <h4 class="section-title fw-bold mb-4">
+                <i class="fa-solid fa-user-shield me-2"></i> Assign Menu Access
+            </h4>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold text-dark">
+                        <i class="fa-solid fa-users-gear me-2"></i> Select Role
+                    </label>
+                    @Html.DropDownListFor(m => m.SelectedRoleId, Model.Roles, "-- SELECT ROLE --", new { @class = "form-select ", id = "RoleSelect" })
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold text-dark">
+                        <i class="fa-solid fa-user me-2"></i> Select Employee
+                    </label>
+                    @Html.DropDownListFor(m => m.SelectedUserId, Model.Users, "-- SELECT EMPLOYEE --", new { @class = "form-select ", id = "UserSelect" })
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Section 2: Menu Assignment -->
+        <div class="section-card bg-white shadow-lg rounded-3 p-4 animate__animated animate__fadeInUp animate__delay-1s">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                <h5 class="section-subtitle fw-bold text-dark">
+                    <i class="fa-solid fa-list-check me-2"></i> Menu Access Control
+                </h5>
+                <input type="text" id="menuSearch" class="form-control w-50 shadow-sm rounded-pill" placeholder="🔍 Search menu..." />
+            </div>
+
+            <div class="menu-container bg-light p-4 rounded-3 shadow-sm">
+                <div id="menuList" class="tree-menu"></div>
+            </div>
+
+            <div class="mt-4 text-end">
+                <button type="submit" class="btn btn-primary btn-lg px-4 py-2 shadow-sm hover-scale">
+                    <i class="fa-solid fa-save me-2"></i> Save Assignments
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    $(function () {
+        loadMenus(null, null);
+
+        $('#RoleSelect').change(function () {
+            let roleId = $(this).val();
+            $('#UserSelect').html('<option>Loading...</option>');
+
+            $.get('/Admin/GetUserByRole', { roleId: roleId }, function (data) {
+                $('#UserSelect').empty().append('<option value="">-- SELECT EMPLOYEE --</option>');
+                $.each(data, function (i, user) {
+                    $('#UserSelect').append(`<option value="${user.Value}">${user.Text}</option>`);
+                });
+            });
+
+            loadMenus(roleId, null);
+        });
+
+        $('#UserSelect').change(function () {
+            let roleId = $('#RoleSelect').val();
+            let userId = $(this).val();
+            loadMenus(roleId, userId);
+        });
+
+        function loadMenus(roleId, userId) {
+            $('#menuList').html('<p class="text-muted">Loading menus...</p>');
+            $.get('/Admin/GetMenusByRoleUser', { roleId: roleId, userId: userId }, function (data) {
+                let tree = buildTree(data);
+                $('#menuList').html(tree);
+            });
+        }
+
+        function buildTree(data) {
+            let grouped = {};
+            let index = 0;
+            data.forEach(item => {
+                let parent = item.ParentId || 'General';
+                grouped[parent] = grouped[parent] || [];
+                grouped[parent].push(item);
+            });
+
+            let html = '<ul>';
+            Object.keys(grouped).forEach(parent => {
+                let groupId = 'group-' + parent.replace(/\s+/g, '-');
+                html += `
+                    <li>
+                        <div class="parent-label" data-target="${groupId}">
+                            <span class="toggle-icon"><i class="fa-solid fa-angle-right"></i></span>
+                            ${parent}
+                        </div>
+                        <ul id="${groupId}" class="child-menu" style="display: none;">
+                `;
+                grouped[parent].forEach(menu => {
+                    html += `
+                        <li>
+                            <input type="checkbox" class="form-check-input" name="Menus[${index}].IsChecked" value="true" ${(menu.IsSelected ? 'checked' : '')} />
+                            <input type="hidden" name="Menus[${index}].MenuId" value="${menu.MenuId}" />
+                            <input type="hidden" name="Menus[${index}].DisplayName" value="${menu.DisplayName}" />
+                            <label>${menu.DisplayName}</label>
+                        </li>`;
+                    index++;
+                });
+                html += '</ul></li>';
+            });
+            html += '</ul>';
+            return html;
+        }
+
+        $(document).on('click', '.parent-label', function () {
+            let target = $(this).data('target');
+            const child = $('#' + target);
+            const icon = $(this).find('i');
+
+            if (child.is(':visible')) {
+                child.stop(true, true).slideUp(200);
+                icon.removeClass('fa-angle-down').addClass('fa-angle-right');
+            } else {
+                child.stop(true, true).slideDown(200);
+                icon.removeClass('fa-angle-right').addClass('fa-angle-down');
+            }
+        });
+
+
+        $('#menuSearch').on('input', function () {
+            let search = $(this).val().toLowerCase();
+            $('#menuList li').each(function () {
+                let label = $(this).find('label').text().toLowerCase();
+                $(this).toggle(label.includes(search));
+            });
+        });
+    });
+</script>
+
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+    }
+
+    .section-card {
+        border: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: slideUp 0.5s ease-out;
+    }
+
+        .section-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+    .section-title {
+        font-size: 1.8rem;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 0.5px;
+        position: relative;
+        padding-bottom: 8px;
+    }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 2px;
+        }
+
+    .section-subtitle {
+        font-size: 1.3rem;
+        color: #1e293b;
+        position: relative;
+        padding-bottom: 6px;
+    }
+
+        .section-subtitle::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #3b82f6;
+            border-radius: 2px;
+        }
+
+    .form-select, .form-control {
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        padding: 12px;
+        transition: all 0.3s ease;
+        background: #fff;
+    }
+
+        .form-select:focus, .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+
+    .tree-menu ul {
+        list-style-type: none;
+        padding-left: 1.5rem;
+        margin: 0;
+    }
+
+    .tree-menu strong {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+    .parent-label {
+        cursor: pointer;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        color: #3b82f6;
+        padding: 12px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        background: linear-gradient(90deg, #eff6ff, #dbeafe);
+        margin-bottom: 8px;
+    }
+
+        .parent-label:hover {
+            background: linear-gradient(90deg, #dbeafe, #bfdbfe);
+            transform: translateX(5px);
+        }
+
+    .toggle-icon {
+        width: 24px;
+        display: inline-block;
+        transition: transform 0.3s ease;
+        margin-right: 10px;
+        color: #3b82f6;
+    }
+
+    .tree-menu label {
+        font-weight: 500;
+        margin-left: 12px;
+        color: #1e293b;
+    }
+
+    .form-check-input {
+        appearance: none;
+        width: 1.3rem;
+        height: 1.3rem;
+        border-radius: 50%;
+        border: 2px solid #3b82f6;
+        background-color: #fff;
+        cursor: pointer;
+        position: relative;
+        display: inline-block;
+        vertical-align: middle;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .form-check-input:checked {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.00039 10.8008L3.20039 8.00078L2.26672 8.93445L6.00039 12.6681L14.0004 4.66812L13.0667 3.73445L6.00039 10.8008Z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 60% 60%;
+        }
+
+        .form-check-input:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+        }
+
+    .child-menu li {
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+    }
+
+        .child-menu li:hover {
+            background-color: #f1f5f9;
+            transform: translateX(3px);
+        }
+
+    .btn-primary {
+        border-radius: 10px;
+        font-weight: 500;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        border: none;
+        padding: 12px 24px;
+        transition: all 0.3s ease;
+    }
+
+    .hover-scale:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu-container {
+        max-height: 400px;
+        overflow-y: auto;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #f9fafb;
+    }
+
+        .menu-container::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .menu-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .menu-container::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+            .menu-container::-webkit-scrollbar-thumb:hover {
+                background: #2563eb;
+            }
+
+    @@media (max-width: 768px) {
+        .form-control,
+        .form-select,
+        #menuSearch {
+            width: 100% !important;
+        }
+
+        .d-flex.justify-content-between {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn-lg {
+            width: 100%;
+        }
+    }
+</style>

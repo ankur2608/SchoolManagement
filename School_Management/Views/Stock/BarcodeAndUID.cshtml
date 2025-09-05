@@ -1,0 +1,94 @@
+﻿@model School_Management.Models.BarcodeUIDViewModel
+
+
+
+<div id="contentSection" class="partial-container" data-url="../StockManager/BarcodeAndUID">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    <div class="container mt-2">
+        <div class="card shadow-lg border-0">
+            <div class="card-header text-white text-center" style="background: teal;">
+                <h5 class="mb-0" style="font-weight: bold;"> <i class="fas fa-barcode"></i>&nbsp; Barcode Setting</h5>
+            </div>
+
+            <div class="card-body p-4">
+                @using (Html.BeginForm("BarcodeSetting", "Stock", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="form-group form-check">
+                                @Html.CheckBoxFor(m => m.BarcodeSetting.Automatic, new { @class = "form-check-input", value = "true" })
+                                <label class="form-check-label" for="BarcodeSetting_Automatic">Is Fixed Asset</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group form-check">
+                                @Html.CheckBoxFor(m => m.BarcodeSetting.Manual, new { @class = "form-check-input", value = "true" })
+                                <label class="form-check-label" for="BarcodeSetting_Manual">To be Verified</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-outline-success px-2 py-1 btn-sm">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-2">
+        <div class="card shadow-lg border-0">
+            <div class="card-header text-white text-center" style="background: teal;">
+                <h5 class="mb-0" style="font-weight: bold;"> <i class="fas fa-tags"></i>&nbsp; Item UID Setting</h5>
+            </div>
+
+            <div class="card-body p-4">
+                @using (Html.BeginForm("ItemUIDSetting", "Stock", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="form-group form-check">
+                                @Html.CheckBoxFor(m => m.UIDSetting.Automatic, new { @class = "form-check-input", value = "true" })
+                                <label class="form-check-label" for="UIDSetting_Automatic">Is Fixed Asset</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="form-group form-check">
+                                @Html.CheckBoxFor(m => m.UIDSetting.Manual, new { @class = "form-check-input", value = "true" })
+                                <label class="form-check-label" for="UIDSetting_Manual">To be Verified</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-outline-success px-2 py-1 btn-sm">
+                                <i class="fas fa-save"></i> Save
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+

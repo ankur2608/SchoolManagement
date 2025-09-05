@@ -1,0 +1,29 @@
+﻿@model List<School_Management.Models.SubCaste>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">No sub-castes available.</div>
+}
+else
+{
+    <table class="table table-bordered mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Sub-Caste Name</th>
+                <th>Caste Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@item.SubCasteName</td>
+                    <td>@item.Caste.CasteName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

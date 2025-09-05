@@ -1,0 +1,73 @@
+﻿@model School_Management.Models.NewsEvent
+
+@{
+    ViewBag.Title = "Add New Event";
+}
+
+
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-info text-white text-center py-4">
+            <h3 class="mb-0" style="font-weight: bold;">@ViewBag.Title</h3>
+            <p class="mb-0" style="font-size: 14px;">Fill out the form below to @ViewBag.Title</p>
+        </div>
+        <div class="card-body p-3">
+            @using (Html.BeginForm("NewsEvent", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                <div class="row g-4">
+                    <!-- Event Type -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="Title" class="form-label" style="font-weight: 600;">Event Title</label>
+                            @Html.TextBoxFor(m => m.Title, new { @class = "form-control shadow-sm", placeholder = "Enter event title" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="Type" class="form-label" style="font-weight: 600;">Event Type</label>
+                            @Html.TextBoxFor(m => m.Type, new { @class = "form-control shadow-sm", placeholder = "Enter event type" })
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label for="Description" class="form-label" style="font-weight: 600;">Description</label>
+                            @Html.TextAreaFor(m => m.Description, new { @class = "form-control shadow-sm", rows = 5, placeholder = "Enter detailed description" })
+                        </div>
+                    </div>
+
+                    <!-- From Date -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="FromDate" class="form-label" style="font-weight: 600;">From Date</label>
+                            @Html.TextBoxFor(m => m.FromDate, new { @class = "form-control shadow-sm", type = "date" })
+                        </div>
+                    </div>
+
+                    <!-- To Date -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="ToDate" class="form-label" style="font-weight: 600;">To Date</label>
+                            @Html.TextBoxFor(m => m.ToDate, new { @class = "form-control shadow-sm", type = "date" })
+                        </div>
+                    </div>
+
+                    <!-- Document Upload -->
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label for="Document" class="form-label" style="font-weight: 600;">Upload Document</label>
+                            @Html.TextBoxFor(m => m.Document, new { @class = "form-control shadow-sm", type = "file" })
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-primary px-5 py-2" style="border-radius: 25px; font-weight: bold;">@ViewBag.Title</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

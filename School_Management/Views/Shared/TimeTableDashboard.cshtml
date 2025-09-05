@@ -1,0 +1,408 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <title>@ViewBag.Title</title>
+    <link rel="shortcut icon" href="../Content/assets/img/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../Content/assets/plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/simple-calendar/simple-calendar.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/datatables/datatables.min.css">
+    <link rel="stylesheet" href="../Content/assets/css/bootstrap-datetimepicker.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fullcalendar/fullcalendar.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/summernote/dist/summernote-bs4.css">
+    <link rel="stylesheet" href="../Content/assets/css/style.css">
+    @RenderSection("head", required: false)
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="header">
+            <div class="header-left">
+                <a href="" class="logo">
+                    <img src="../Content/assets/img/logo.png" alt="Logo">
+                </a>
+                <a href="" class="logo logo-small">
+                    <img src="../Content/assets/img/logo-small.png" alt="Logo" width="30" height="30">
+                </a>
+            </div>
+            <a href="javascript:void(0);" id="toggle_btn">
+                <i class="fas fa-align-left"></i>
+            </a>
+            <div class="top-nav-search">
+                <form>
+                    <input type="text" class="form-control" placeholder="Search here">
+                    <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <a class="mobile_btn" id="mobile_btn">
+                <i class="fas fa-bars"></i>
+            </a>
+            <ul class="nav user-menu">
+
+
+                <li class="nav-item dropdown">
+                    <a href="#" class="dropdown-toggle nav-link d-flex align-items-center" data-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-th-large mr-1"></i>
+                        <span class="font-weight-semibold">Dashboards</span>
+                        <i class="fas ml-1 small text-muted"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in rounded border-0 p-2" style="min-width: 250px;">
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Admin")">
+                            <i class="fas fa-chart-line text-primary mr-2"></i> Admin Dashboard
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Timetable")">
+                            <i class="fas fa-calendar-alt text-success mr-2"></i> TimeTable
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Stock")">
+                            <i class="fas fa-boxes text-warning mr-2"></i> Stock
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","AdmissionManager")">
+                            <i class="fas fa-user-plus text-info mr-2"></i> Admission Manager
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded py-2 px-3 hover-bg" href="@Url.Action("Dashboard","FeeManagement")">
+                            <i class="fas fa-money-bill-wave text-danger mr-2"></i> Travel Management
+                        </a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown noti-dropdown">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <i class="far fa-bell"></i> <span class="badge badge-pill">3</span>
+                    </a>
+                    <div class="dropdown-menu notifications">
+                        <div class="topnav-dropdown-header">
+                            <span class="notification-title">Notifications</span>
+                            <a href="javascript:void(0)" class="clear-noti"> Clear All </a>
+                        </div>
+                        <div class="noti-content">
+                            <ul class="notification-list">
+                                <li class="notification-message">
+                                    <a href="#">
+                                        <div class="media">
+                                            <span class="avatar avatar-sm">
+                                                <img class="avatar-img rounded-circle" alt="User Image" src="../Content/assets/img/profiles/avatar-02.jpg">
+                                            </span>
+                                            <div class="media-body">
+                                                <p class="noti-details"><span class="noti-title">Carlson Tech</span> has approved <span class="noti-title">your estimate</span></p>
+                                                <p class="noti-time"><span class="notification-time">4 mins ago</span></p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="notification-message">
+                                    <a href="#">
+                                        <div class="media">
+                                            <span class="avatar avatar-sm">
+                                                <img class="avatar-img rounded-circle" alt="User Image" src="../Content/assets/img/profiles/avatar-11.jpg">
+                                            </span>
+                                            <div class="media-body">
+                                                <p class="noti-details"><span class="noti-title">International Software Inc</span> has sent you a invoice in the amount of <span class="noti-title">$218</span></p>
+                                                <p class="noti-time"><span class="notification-time">6 mins ago</span></p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="notification-message">
+                                    <a href="#">
+                                        <div class="media">
+                                            <span class="avatar avatar-sm">
+                                                <img class="avatar-img rounded-circle" alt="User Image" src="../Content/assets/img/profiles/avatar-17.jpg">
+                                            </span>
+                                            <div class="media-body">
+                                                <p class="noti-details"><span class="noti-title">John Hendry</span> sent a cancellation request <span class="noti-title">Apple iPhone XR</span></p>
+                                                <p class="noti-time"><span class="notification-time">8 mins ago</span></p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="notification-message">
+                                    <a href="#">
+                                        <div class="media">
+                                            <span class="avatar avatar-sm">
+                                                <img class="avatar-img rounded-circle" alt="User Image" src="../Content/assets/img/profiles/avatar-13.jpg">
+                                            </span>
+                                            <div class="media-body">
+                                                <p class="noti-details"><span class="noti-title">Mercury Software Inc</span> added a new product <span class="noti-title">Apple MacBook Pro</span></p>
+                                                <p class="noti-time"><span class="notification-time">12 mins ago</span></p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="topnav-dropdown-footer">
+                            <a href="#">View all Notifications</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item dropdown has-arrow">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <span class="user-img"><img class="rounded-circle" src="../Content/assets/img/profiles/avatar-01.jpg" width="31" alt="Ryan Taylor"></span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="user-header">
+                            <div class="avatar avatar-sm">
+                                <img src="../Content/assets/img/profiles/avatar-01.jpg" alt="User Image" class="avatar-img rounded-circle">
+                            </div>
+                            <div class="user-text">
+                                <h6>@Session["UserName"]</h6>
+                                <p class="text-muted mb-0">@Session["UserRole"]</p>
+                            </div>
+                        </div>
+                        <a class="dropdown-item">My Profile</a>
+                        @*<a class="dropdown-item" href="inbox.html">Inbox</a>*@
+                        <a class="dropdown-item" href="@Url.Action("Logout","Home")">Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-inner slimscroll">
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul class="sidebar-menu">
+                       
+                        <li class="menu-title">
+                            <span>TimeTable Menu</span>
+                        </li>
+
+
+
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-project-diagram"></i>  <span>Relation Master</span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("TeacherAssign","TimeTable")"><i class="fas fa-user-check"></i> Assign Teacher</a></li>
+                                <li><a href="@Url.Action("AddSubject","TimeTable")"><i class="fas fa-book"></i> Add Subject</a></li>
+
+                                <li><a href="@Url.Action("DefinePeriod","TimeTable")"><i class="fas fa-clock"></i> Period Setting</a></li>
+
+
+                                <li><a href="@Url.Action("ClassSetting","TimeTable")"><i class="fas fa-school"></i> Class Setting</a></li>
+                                <li><a href="@Url.Action("TeacherSetting","TimeTable")"><i class="fas fa-cogs"></i> Teacher Setting</a></li>
+
+
+                                <li><a href="@Url.Action("DefineResource","TimeTable")"><i class="fas fa-box-open"></i> Add Resource</a></li>
+                                <li><a href="@Url.Action("RelateResourceToSub","TimeTable")"><i class="fas fa-link"></i> Relate Resource To Sub</a></li>
+
+                                <li>
+                                    <a href="@Url.Action("AddWing","TimeTable")">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        Add New Wing
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-balance-scale"></i>  <span>Constraints Master</span> <span class="menu-arrow"></span></a>
+                            <ul>
+
+                                <li><a href="@Url.Action("ParallelAllocation","TimeTable")"><i class="fas fa-random"></i> Parallel Allocation</a></li>
+
+
+
+                            </ul>
+                        </li>
+
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-calendar-plus"></i> <span>Create TimeTable</span> <span class="menu-arrow"></span></a>
+                            <ul>
+
+
+                                <li><a href="@Url.Action("AddTimeTable","TimeTable")"><i class="fas fa-table"></i> Add TimeTable</a></li>
+                                <li><a href="@Url.Action("UpdateTimeTable","TimeTable")"><i class="fas fa-table"></i> Update TimeTable</a></li>
+
+
+                                <li><a href="@Url.Action("ReplaceTeacher","TimeTable")"> <i class="fas fa-exchange-alt"></i> Replace Teacher TimeTable</a></li>
+                                <li><a href="@Url.Action("ReplaceSubject","TimeTable")"> <i class="fas fa-exchange-alt"></i> Replace Subject</a></li>
+                                <li><a href="@Url.Action("TransferTimeTable","TimeTable")"> <i class="fas fa-exchange-alt"></i> Transfer TimeTable</a></li>
+
+
+
+                            </ul>
+                        </li>
+
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-file-alt"></i> <span>Report TimeTable</span> <span class="menu-arrow"></span></a>
+                            <ul>
+
+                                <li><a href="@Url.Action("TimeTableDetail","TimeTable")"><i class="fas fa-list"></i> TimeTable Detail</a></li>
+                                <li><a href="@Url.Action("TimeTables","TimeTable")"><i class="fas fa-list"></i> TimeTable List</a></li>
+
+
+
+
+
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="page-wrapper">
+            <div class="content container-fluid">
+
+                @RenderBody()
+
+            </div>
+            <footer>
+                <p>Copyright © 2025 TTSPL.</p>
+            </footer>
+        </div>
+    </div>
+    <script src="../Content/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="../Content/assets/js/popper.min.js"></script>
+    <script src="../Content/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="../Content/assets/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/apexcharts.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/chart-data.js"></script>
+    <script src="../Content/assets/plugins/simple-calendar/jquery.simple-calendar.js"></script>
+    <script src="../Content/assets/js/calander.js"></script>
+    <script src="../Content/assets/plugins/datatables/datatables.min.js"></script>
+    <script src="../Content/assets/js/circle-progress.min.js"></script>
+    <script src="../Content/assets/js/moment.min.js"></script>
+    <script src="../Content/assets/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="../Content/assets/js/jquery-ui.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/fullcalendar.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/jquery.fullcalendar.js"></script>
+    <script src="../Content/assets/plugins/summernote/dist/summernote-bs4.min.js"></script>
+    <script src="../Content/assets/js/script.js"></script>
+
+
+</body>
+</html>
+
+
+<style>
+    body {
+    
+        user-select: none;
+        cursor: default;
+    }
+
+    input, textarea, select {
+        user-select: auto;
+        cursor: text;
+    }
+    
+</style>
+<style>
+    body {
+        user-select: none;
+        cursor: default;
+    }
+
+    input, textarea, select {
+        user-select: auto;
+        cursor: text;
+    }
+
+    .sidebar-menu {
+        list-style: none;
+        padding: 0;
+    }
+
+        .sidebar-menu li {
+            margin: 8px 0;
+        }
+
+            .sidebar-menu li a {
+                display: flex;
+                align-items: center;
+                padding: 12px 18px;
+                font-size: 16px;
+                font-weight: 600;
+                color: #ffffff;
+                border-radius: 8px;
+                text-decoration: none;
+                background: linear-gradient(90deg, #1a1a2e, #16213e);
+                transition: all 0.3s ease-in-out;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+                position: relative;
+                overflow: hidden;
+            }
+
+                .sidebar-menu li a i {
+                    font-size: 20px;
+                    margin-right: 12px;
+                    color: #ffcc70;
+                    transition: transform 0.3s ease, color 0.3s;
+                }
+
+                .sidebar-menu li a:hover {
+                    background: linear-gradient(90deg, #0f3460, #533483);
+                    transform: translateX(5px);
+                    box-shadow: 0 4px 15px rgba(83, 52, 131, 0.4);
+                }
+
+                    .sidebar-menu li a:hover i {
+                        transform: scale(1.1);
+                        color: #ffcc70;
+                    }
+
+                .sidebar-menu li a.active {
+                    background: linear-gradient(90deg, #533483, #e94560);
+                    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.5);
+                }
+
+                .sidebar-menu li a::before {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 5px;
+                    bottom: 0;
+                    left: 0;
+                    background: linear-gradient(90deg, #ffcc70, #e94560);
+                    transform: scaleX(0);
+                    transition: transform 0.3s ease-in-out;
+                }
+
+                .sidebar-menu li a:hover::before {
+                    transform: scaleX(1);
+                }
+
+    .sidebar {
+        background-color: #f7f7fa;
+/*        border-right: 1px solid #ececf5;
+        bottom: 0;
+        left: 0;
+        margin-top: 0;
+        position: fixed;
+        top: 60px;
+        transition: all 0.2s ease-in-out 0s;
+        width: 250px;
+        z-index: 1001;*/
+    }
+
+/*    .header .header-left {
+        width: 250px;
+    }
+
+    .page-wrapper {
+        margin-left: 239px;
+        padding-bottom: 20px;
+    }*/
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .main-wrapper {
+        flex: 1;
+    }
+
+    footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+    }
+</style>

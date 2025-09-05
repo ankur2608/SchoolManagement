@@ -1,0 +1,195 @@
+﻿@model List<School_Management.Models.StuAdmission>
+
+
+<div id="contentSection" class="partial-container" data-url="../AdmissionManager/StudPromotion">
+
+    <div class="card shadow-lg">
+
+        @if (Model.Any())
+        {
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-users"></i> Manage Student Classes & Sections</h5>
+                <div class="d-flex">
+                    <label class="mr-2 font-weight-bold">Bulk Update:</label>
+                    <select id="bulkClassDropdown" class="form-control form-control-sm mx-2">
+                        <option value="">-- Select Class --</option>
+                        @foreach (var item in ViewBag.Classes)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                    <select id="bulkSectionDropdown" class="form-control form-control-sm">
+                        <option value="">-- Select Section --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered align-middle">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Adm No</th>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Father Name</th>
+                            <th>Assigned Class</th>
+                            <th>Assigned Section</th>
+                            <th>New Class</th>
+                            <th>New Section</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in Model.Select((value, index) => new { value, index }))
+                        {
+                            <tr data-id="@student.value.roll_no">
+                                <td class="text-center">@(student.index + 1)</td>
+                                <td class="text-center">@student.value.roll_no</td>
+                                <td class="text-center">@student.value.ClassRollNo</td>
+                                <td>@student.value.Name</td>
+                                <td>@student.value.father_name</td>
+                                <td class="text-center">@student.value.Class</td>
+                                <td class="text-center">@student.value.section</td>
+                                <td>
+                                    <select class="form-control class-dropdown">
+                                        <option value="">Select Class</option>
+                                        @foreach (var item in ViewBag.Classes)
+                                        {
+                                            <option value="@item.Value">@item.Text</option>
+                                        }
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-control section-dropdown">
+                                        <option value="">Select Section</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-4">
+                <button id="saveChangesBtn" class="btn btn-lg btn-success px-4">Save Changes</button>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning text-center">No students found.</div>
+        }
+    </div>
+    <script>
+        $(document).ready(function () {
+         $("#bulkClassDropdown").change(function () {
+        var selectedClass = $(this).val();
+        $(".class-dropdown").val(selectedClass).trigger("change");
+
+        $("#bulkSectionDropdown").html('<option value="">-- Loading Sections --</option>');
+
+        if (selectedClass) {
+            $.ajax({
+                url: '@Url.Action("GetSections")',
+                type: 'GET',
+                data: { classId: selectedClass },
+                success: function (data) {
+                    $("#bulkSectionDropdown").html('<option value="">-- Select Section --</option>');
+                    $.each(data, function (index, section) {
+                        $("#bulkSectionDropdown").append('<option value="' + section.SectionId + '">' + section.SectionName + '</option>');
+                    });
+                },
+                error: function () {
+                    alert("Error loading sections for selected class.");
+                }
+            });
+        }
+    });
+
+    $("#bulkSectionDropdown").change(function () {
+        var selectedSection = $(this).val();
+        $(".section-dropdown").val(selectedSection);
+    });
+    $("#bulkClassDropdown").change(function () {
+        var selectedClass = $(this).val();
+        $(".class-dropdown").val(selectedClass).trigger("change");
+    });
+
+
+
+
+
+
+    $(document).on("change", ".class-dropdown", function () {
+        var classId = $(this).val();
+        var row = $(this).closest("tr");
+        var sectionDropdown = row.find(".section-dropdown");
+
+        sectionDropdown.html('<option value="">-- Loading Sections --</option>');
+
+        if (classId) {
+            $.ajax({
+                url: '@Url.Action("GetSections", "AdmissionManager")',
+                type: 'GET',
+                data: { classId: classId },
+                success: function (data) {
+                    sectionDropdown.html('<option value="">-- Select Section --</option>');
+                    $.each(data, function (index, section) {
+                        sectionDropdown.append('<option value="' + section.SectionId + '">' + section.SectionName + '</option>');
+                    });
+                },
+                error: function () {
+                    alert("Error loading sections. Please try again.");
+                }
+            });
+        }
+    });
+
+ $("#saveChangesBtn").click(function () {
+    var students = [];
+
+    $("tbody tr").each(function () {
+        var admissionId = $(this).data("id");
+        var newClassId = $(this).find(".class-dropdown").val();
+        var newSectionId = $(this).find(".section-dropdown").val();
+
+        var newClassName = $(this).find(".class-dropdown option:selected").text();
+        var newSectionName = $(this).find(".section-dropdown option:selected").text();
+
+        if (newClassId && newSectionId) {
+            students.push({
+                roll_no: admissionId,
+                Class: newClassName,
+                section: newSectionName
+            });
+
+        }
+    });
+
+    if (students.length === 0) {
+        alert("No changes to save.");
+        return;
+    }
+
+    $.ajax({
+        url: '@Url.Action("UpdateStudentClassSectionPromotion")',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(students),
+        success: function (response) {
+            if (response.success) {
+                alert("Student class and section updated successfully!");
+                //location.reload();
+            } else {
+                alert("Error updating data: " + response.message);
+            }
+        },
+        error: function (xhr) {
+            console.error("Error:", xhr.responseText);
+            alert("An error occurred while saving.");
+        }
+    });
+});
+
+
+});
+    </script>
+    </div>

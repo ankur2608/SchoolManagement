@@ -1,0 +1,150 @@
+﻿@{
+    ViewBag.Title = "Replace Subject";
+    Layout = "~/Views/Shared/TimeTableDashboard.cshtml";
+}
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white text-center" style="background: teal;">
+            <h5 class="mb-0" style="font-weight: bold;"> <i class="fas fa-exchange-alt"></i> @ViewBag.Title</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <label>Select Teacher</label>
+                    @Html.DropDownList("selectedTeacher", ViewBag.TeachersList as SelectList, "Select Teacher", new { @class = "form-control", id = "selectedTeacher" })
+                </div>
+                <div class="col-md-4 text-center">
+                    <button class="btn btn btn-outline-danger mt-lg-4" id="btnReplace"><i class="fas fa-exchange-alt"></i> Replace</button>
+                </div>
+                <div class="col-md-4">
+                    <label>Replace With</label>
+                    @Html.DropDownList("replaceTeacher", ViewBag.TeachersList as SelectList, "Select Teacher", new { @class = "form-control", id = "replaceTeacher" })
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <hr />
+
+        <div class="card-header" style="text-align:center;background-color:teal;color:white;">
+            <h5><i class="fas fa-exchange-alt"></i> TimeTable List</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-container">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th>Class Name</th>
+                            <th>Section</th>
+                            <th>Subjects</th>
+                            <th>Period</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherSubjects">
+                        <tr>
+                            <td colspan="5" class="text-center">No data available in table</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .table-container {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    thead tr th {
+        position: sticky;
+        top: 0;
+        background-color: teal;
+        color: white;
+        z-index: 2;
+    }
+
+    .table-bordered th, .table-bordered td {
+        white-space: nowrap;
+    }
+</style>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+   $(document).ready(function () {
+    $("#selectedTeacher").change(function () {
+        var teacherId = $(this).val();
+        if (teacherId) {
+            $.ajax({
+                url: '@Url.Action("GetTeacherSubjects1", "TimeTable")',
+                type: 'GET',
+                data: { teacherId: teacherId },
+                dataType: 'json',
+                success: function (data) {
+                    var tableBody = $("#teacherSubjects");
+                    tableBody.empty();
+
+                    if (data.length > 0) {
+                        $.each(data, function (index, item) {
+                            var row = "<tr>";
+                            row += "<td><input type='checkbox' class='subjectCheckbox' value='" + item.TimeTableId + "'></td>";
+                            row += "<td>" + item.ClassId + "</td>";
+                            row += "<td>" + item.Section + "</td>";
+                            row += "<td>" + item.SubjectName + " (" + item.PType + ")</td>";
+                            row += "<td>" + item.Period + "</td>";
+                            row += "</tr>";
+                            tableBody.append(row);
+                        });
+                    } else {
+                        tableBody.append("<tr><td colspan='5' class='text-center'>No subjects assigned</td></tr>");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
+                }
+            });
+        }
+    });
+
+    $("#btnReplace").click(function () {
+        var selectedTeacher = $("#selectedTeacher").val();
+        var replaceTeacher = $("#replaceTeacher").val();
+        var selectedPeriods = [];
+
+        $(".subjectCheckbox:checked").each(function () {
+            selectedPeriods.push(parseInt($(this).val()));
+        });
+
+        if (selectedTeacher && replaceTeacher && selectedPeriods.length > 0) {
+            $.ajax({
+                url: '@Url.Action("ReplaceSubject", "TimeTable")',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                data: JSON.stringify({
+                    selectedTeacher: selectedTeacher,
+                    replaceTeacher: replaceTeacher,
+                    periodIds: selectedPeriods
+                }),
+                success: function (response) {
+                    alert(response.message);
+
+                    if (response.success) {
+                        $("#selectedTeacher").trigger("change"); 
+                    }
+                },
+                error: function (xhr, status, error) {
+                    alert("Failed to replace subject. Please try again.");
+                }
+            });
+        } else {
+            alert("Please select both teachers and at least one subject.");
+        }
+    });
+});
+</script>

@@ -1,0 +1,141 @@
+﻿@model List<School_Management.Models.StuAdmission>
+
+<div id="contentSection" class="partial-container" data-url="../AdmissionManager/ChngStuStatus">
+    <div class="container mt-2">
+        <div class="card shadow-lg border-0">
+            <div class="card-header text-white text-center" style="background: teal;">
+                <h5 class="mb-0" style="font-weight: bold;"> <i class="fas fa-car"></i>&nbsp; Change Student Status</h5>
+            </div>
+
+            <div class="card-body p-4">
+                @using (Html.BeginForm("ChngStuStatus", "AdmissionManager", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <div class="row g-4">
+                        <!-- Class Dropdown -->
+                        <div class="col-md-4">
+                            <label for="ClassID" class="form-label">Select Class</label>
+                            @Html.DropDownList("ClassID", new SelectList(ViewBag.Classes, "ID", "ClassName"), "-- Select Class --",
+                                new { @class = "form-select", @id = "ClassDropdown" })
+                        </div>
+
+                        <!-- Section Dropdown -->
+                        <div class="col-md-4">
+                            <label for="SectionID" class="form-label">Select Section</label>
+                            <select id="SectionDropdown" name="SectionID" class="form-select">
+                                <option value="">-- Select Section --</option>
+                            </select>
+                        </div>
+
+                        <!-- Fetch Button -->
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button type="button" id="fetchStudentsBtn" class="btn btn-outline-primary px-3">
+                                <i class="fas fa-search"></i> Fetch Students
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Student Data Table -->
+            <div class="table-responsive mt-4" id="studentsTableContainer">
+                <table class="table table-bordered table-striped text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Name</th>
+                            <th>Father's Name</th>
+                            <th>Address</th>
+                            <th>Select</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var student in Model)
+                            {
+                                <tr>
+                                    <td>@student.roll_no</td>
+                                    <td>@student.Name</td>
+                                    <td>@student.father_name</td>
+                                    <td>@student.CAdd</td>
+                                    <td><input type="checkbox" name="SelectedStudents" value="@student.sno"></td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5">No students found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for AJAX -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        // Load Sections based on Selected Class
+        $("#ClassDropdown").change(function () {
+            var classID = $(this).val();
+            $("#SectionDropdown").html('<option value="">Loading...</option>');
+
+            $.ajax({
+                url: '@Url.Action("GetSections", "AdmissionManager")',
+                type: "GET",
+                data: { classID: classID },
+                success: function (data) {
+                    var options = '<option value="">-- Select Section --</option>';
+                    $.each(data, function (index, section) {
+                        options += '<option value="' + section.ID + '">' + section.SectionName + '</option>';
+                    });
+                    $("#SectionDropdown").html(options);
+                }
+            });
+        });
+
+
+$("#fetchStudentsBtn").click(function () {
+    var classID = $("#ClassDropdown").val();
+    var sectionID = $("#SectionDropdown").val();
+
+    if (classID == "" || sectionID == "") {
+        alert("Please select both Class and Section.");
+        return;
+    }
+
+    $.ajax({
+        url: '@Url.Action("GetStudents", "AdmissionManager")',
+        type: "GET",
+        data: { classID: classID, sectionID: sectionID },
+        success: function (data) {
+            $("#contentSection").html(data);
+        }
+    });
+});
+
+    });
+</script>

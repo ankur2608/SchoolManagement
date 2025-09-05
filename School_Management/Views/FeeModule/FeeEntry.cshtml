@@ -1,0 +1,215 @@
+﻿@model School_Management.Models.FeeMaster
+@{
+    ViewBag.Title = "Fee Entry";
+    var classList = ViewBag.Classes as List<School_Management.Models.AddClass>;
+    var bankList = ViewBag.Banks as List<School_Management.Models.BankDetail>;
+    var installmentList = ViewBag.Installments as List<School_Management.Models.FeeInstallment>;
+    var feeTypes = ViewBag.FeeTypes as SelectList;
+}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<div class="container mt-4">
+    <h3 class="mb-4 text-primary">🎓 Fee Entry</h3>
+    @using (Html.BeginForm("FeeEntry", "FeeModule", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label>Class</label>
+                @Html.DropDownListFor(m => m.ClassId, new SelectList(classList, "ClassId", "ClassName"), "-- Select Class --", new { @class = "form-control", id = "classDropdown", required = "required" })
+            </div>
+            <div class="col-md-3">
+                <label>Section</label>
+                @Html.DropDownListFor(m => m.SectionId, Enumerable.Empty<SelectListItem>(), "-- Select Section --", new { @class = "form-control", id = "sectionDropdown", required = "required" })
+            </div>
+            <div class="col-md-3">
+                <label>Receipt Date</label>
+                @Html.TextBoxFor(m => m.ReceiptDate, new { @class = "form-control", type = "date" })
+            </div>
+            <div class="col-md-3">
+                <label>Fee Type</label>
+                @Html.DropDownListFor(m => m.FeeType, feeTypes, "-- Select Fee Type --", new { @class = "form-control", required = "required" })
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label>Pay Mode</label>
+                @Html.DropDownListFor(m => m.PayMode, new SelectList(new[] { "Cash", "UPI", "Cheque", "DD" }), new { @class = "form-control", id = "payModeDropdown" })
+            </div>
+            <div class="col-md-3" id="payReferenceContainer" style="display:none;">
+                <label id="payRefLabel">Reference No</label>
+                <input type="text" name="PayReference" class="form-control" placeholder="Enter Reference Number" />
+            </div>
+            <div class="col-md-3">
+                <label>Receipt No</label>
+                @Html.TextBoxFor(m => m.ReceiptNo, new { @class = "form-control", id = "receiptNo" })
+            </div>
+            <div class="col-md-3">
+                <label>Remarks</label>
+                @Html.TextBoxFor(m => m.Remarks, new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label>Deposit Bank</label>
+                @Html.DropDownListFor(m => m.BankId, new SelectList(bankList, "BankId", "BankName"), "-- Select Bank --", new { @class = "form-control" })
+            </div>
+            <div class="col-md-3">
+                <label>Installment</label>
+                @Html.DropDownListFor(m => m.InstallmentId, new SelectList(installmentList, "InstallmentId", "InstallmentName"), "-- Select Installment --", new { @class = "form-control" })
+            </div>
+            <div class="col-md-3">
+                <label>Discount</label>
+                @Html.TextBoxFor(m => m.Discount, new { @class = "form-control" })
+            </div>
+            <div class="col-md-3 form-check mt-4">
+                @*@Html.CheckBoxFor(m => m.AdjustAdvance, new { @class = "form-check-input" })*@
+                <label class="form-check-label">Adjust Advance</label>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label>Manual Late Fine</label>
+                @Html.TextBoxFor(m => m.ManualLateFine, new { @class = "form-control" })
+            </div>
+        </div>
+        <button type="submit" class="btn btn-success">💾 Save Fee</button>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <script>toastr.success('@TempData["Success"]');</script>
+    }
+
+    <div class="row mt-5">
+        <div class="col-md-8">
+            <h5 class="text-info">👨‍🎓 Students in Selected Class & Section</h5>
+            <table class="table table-bordered table-hover" id="studentTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>Admission No</th>
+                        <th>Name</th>
+                        <th>Father's Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6 class="mb-2">📋 Student Preview</h6>
+                <p><strong>Name:</strong> <span id="stuName"></span></p>
+                <p><strong>Admission No:</strong> <span id="stuAdm"></span></p>
+                <p><strong>Father:</strong> <span id="stuFather"></span></p>
+                <p><strong>Contact:</strong> <span id="stuContact"></span></p>
+                <p><strong>Route:</strong> <span id="stuRoute"></span></p>
+                <p><strong>Stop:</strong> <span id="stuStop"></span></p>
+                <p><strong>Balance:</strong> ₹<span id="feeBalance">0.00</span></p>
+                <button id="checkBalance" class="btn btn-outline-primary btn-sm mt-2">🔎 Check Balance</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedStudentId = 0;
+
+    $('#classDropdown').change(function () {
+        const classId = $(this).val();
+        $('#sectionDropdown').empty().append('<option value="">-- Select Section --</option>');
+        $.get('/FeeModule/GetSectionsByClass', { classId }, function (data) {
+            data.forEach(s => {
+                $('#sectionDropdown').append(`<option value="${s.SectionId}">${s.SectionName}</option>`);
+            });
+        });
+    });
+
+    $('#sectionDropdown').change(function () {
+        const classId = $('#classDropdown').val();
+        const sectionId = $(this).val();
+        $('#studentTable tbody').empty();
+
+        $.get('/FeeModule/GetStudentList', { classId, sectionId }, function (data) {
+            if (!data.length) {
+                $('#studentTable tbody').append('<tr><td colspan="4">No students found.</td></tr>');
+                return;
+            }
+            data.forEach(s => {
+                $('#studentTable tbody').append(`
+                    <tr>
+                        <td>${s.AdmissionNo}</td>
+                        <td>${s.Name}</td>
+                        <td>${s.FatherName}</td>
+                        <td><button class="btn btn-sm btn-info previewBtn" data-sno="${s.sno}">Preview</button></td>
+                    </tr>`);
+            });
+        });
+    });
+
+    $(document).on('click', '.previewBtn', function () {
+        const sno = $(this).data('sno');
+        selectedStudentId = sno;
+
+        $.get('/FeeModule/GetStudentDetails', { sno }, function (res) {
+            if (res.success) {
+                const s = res.data;
+                $('#stuName').text(s.Name);
+                $('#stuAdm').text(s.AdmissionNo);
+                $('#stuFather').text(s.Father_Name);
+                $('#stuContact').text(s.Contact_no || '');
+                $('#stuRoute').text(s.Route_Name || '');
+                $('#stuStop').text(s.Stop_Name || '');
+                $('#feeBalance').text('0.00');
+            }
+        });
+    });
+
+    $('#checkBalance').click(function () {
+        if (!selectedStudentId) return alert('Please preview a student first.');
+        $.get('/FeeModule/GetFeeBalance', { roll_no: $('#stuAdm').text() }, function (res) {
+            $('#feeBalance').text(res.balance.toFixed(2));
+        });
+    });
+
+    $('#payModeDropdown').change(function () {
+        const selected = $(this).val();
+        const label = $('#payRefLabel');
+        if (selected === 'UPI' || selected === 'Cheque' || selected === 'DD') {
+            $('#payReferenceContainer').show();
+            label.text(`${selected} No`);
+        } else {
+            $('#payReferenceContainer').hide();
+        }
+    });
+
+    $('#receiptNo').blur(function () {
+        const receipt = $(this).val();
+        if (receipt) {
+            $.get('/FeeModule/CheckDuplicateReceipt', { receipt }, function (res) {
+                if (!res.valid) {
+                    toastr.error('Duplicate receipt number!');
+                    $('#receiptNo').val('').focus();
+                }
+            });
+        }
+    });
+</script>
+
+<style>
+    label {
+        font-weight: 600;
+    }
+
+    .form-control {
+        border-radius: 6px;
+    }
+
+    .btn-success {
+        padding: 10px 24px;
+        font-weight: 600;
+    }
+</style>

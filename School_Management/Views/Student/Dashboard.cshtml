@@ -1,0 +1,606 @@
+﻿@{
+    ViewBag.Title = "Student Dashboard";
+    Layout = "~/Views/Shared/StudentDashboard.cshtml";
+    var student = ViewBag.Student;
+    var attendanceRecords = ViewBag.AttendanceRecords as List<School_Management.Models.StuAttendance>;
+    var selectedDate = ViewBag.SelectedDate ?? DateTime.Today.ToString("yyyy-MM-dd");
+    var today = DateTime.Today;
+}
+
+
+<div class="container mt-4">
+    <h3 class="text-center text-dark fw-bold">Welcome to the Student Dashboard</h3>
+
+    <br />
+    <div class="row g-4 mt-3">
+        <!-- Total Students -->
+        <div class="col-lg-3 col-md-6">
+            <a href="@Url.Action("StudentProfile", "Student")" class="card-link">
+                <div class="dashboard-card bg-orange">
+                    <div class="dashboard-icon">👩‍🎓</div>
+                    <h5>Profile</h5>
+                    @*@<p>@ViewBag.TotalStudents</p>@*@
+                </div>
+            </a>
+        </div>
+
+        <!-- Total Staff -->
+        <div class="col-lg-3 col-md-6">
+            <a href="@Url.Action("Attendance", "Student")" class="card-link">
+                <div class="dashboard-card bg-green">
+                    <div class="dashboard-icon">👨‍🏫</div>
+                    <h5>Attendance</h5>
+                    @*@<p>@ViewBag.TotalTeachers</p>@*@
+                </div>
+            </a>
+        </div>
+
+        <!-- New Admissions -->
+        <div class="col-lg-3 col-md-6">
+            <a href="@Url.Action("Assignment", "Student")" class="card-link">
+                <div class="dashboard-card bg-yellow">
+                    <div class="dashboard-icon">📚</div>
+                    <h5>Assignment</h5>
+                    @*@<p>229</p>@*@
+                </div>
+            </a>
+        </div>
+
+        <!-- Pending Leave (Students) -->
+        <div class="col-lg-3 col-md-6">
+            <a href="@Url.Action("TimeTable", "Student")" class="card-link">
+                <div class="dashboard-card bg-red">
+                    <div class="dashboard-icon">📅</div>
+                    <h5>Time Table</h5>
+                    @*@<p>0</p>@*@
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Second Row -->
+    <div class="row g-4 mt-3">
+        <!-- Staff's Pending Leave -->
+        <div class="col-lg-3 col-md-6">
+            <a href="@Url.Action("Syllabus", "Student")" class="card-link">
+                <div class="dashboard-card bg-blue">
+                    <div class="dashboard-icon">📕</div>
+                    <h5>Syllabus</h5>
+                    @*@<p>0</p>@*@
+                </div>
+            </a>
+        </div>
+
+        <!-- Messages -->
+        <div class="col-lg-3 col-md-6">
+            <a href="@Url.Action("FeeCollection", "Student")" class="card-link">
+                <div class="dashboard-card bg-purple">
+                    <div class="dashboard-icon">💰</div>
+                    <h5>Fee</h5>
+                    @*@<p>0</p>@*@
+                </div>
+            </a>
+        </div>
+
+        <!-- Notices -->
+        <div class="col-lg-3 col-md-6">
+            <div class="dashboard-card bg-gray">
+                <div class="dashboard-icon">📢</div>
+                <h5>Notices</h5>
+                @*/<p>0</p>@*@
+            </div>
+        </div>
+
+        <!-- Circulars -->
+        <div class="col-lg-3 col-md-6">
+            <a href="@Url.Action("", "")" class="card-link">
+                <div class="dashboard-card bg-secondary">
+                    <div class="dashboard-icon">📄</div>
+                    <h5>Circulars</h5>
+                    @*@<p>@ViewBag.totalCirculars</p>@*@
+                </div>
+            </a>
+        </div>
+    </div>
+    <br />
+    <div class="row g-4 mt-3">
+        <!-- Left Side: Pie Chart -->
+        <div class="col-md-6">
+            <div class="card">
+               
+            <div class="card-body">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side: Timetable -->
+    <div class="col-md-6">
+        <div class="card">
+            
+        <div class="card-body">
+            <table class="table table-bordered" style="font-size:12px;">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th>Months</th>
+                        <th>Working Days</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Late</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int totalWorkingDays = 0;
+                        int totalPresentDays = 0;
+                        int totalAbsentDays = 0;
+                        int totalLateDays = 0;
+                    }
+
+                    @foreach (var group in attendanceRecords.GroupBy(a => a.Month))
+                    {
+                        var monthName = new DateTime(2025, Convert.ToInt32(group.Key), 1).ToString("MMMM");
+                        var workingDays = group.Count();
+                        var presentDays = group.Count(a => a.Status == "P");
+                        var absentDays = group.Count(a => a.Status == "A");
+                        var lateDays = group.Count(a => a.Status == "L");
+
+                        // Accumulate totals
+                        totalWorkingDays += workingDays;
+                        totalPresentDays += presentDays;
+                        totalAbsentDays += absentDays;
+                        totalLateDays += lateDays;
+
+                        <tr>
+                            <td>@monthName</td>
+                            <td>@workingDays</td>
+                            <td>@presentDays</td>
+                            <td>@absentDays</td>
+                            <td>@lateDays</td>
+                        </tr>
+                    }
+
+                    <!-- Total Row -->
+                    <tr style="font-weight: bold; background-color: #f8f9fa;">
+                        <td>Total</td>
+                        <td>@totalWorkingDays</td>
+                        <td>@totalPresentDays</td>
+                        <td>@totalAbsentDays</td>
+                        <td>@totalLateDays</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+<script>
+    var totalDays = @totalWorkingDays;
+    var presentDays = @totalPresentDays;
+    var absentDays = @totalAbsentDays;
+    var lateDays = @totalLateDays;
+
+    // Calculate percentages
+    var presentPercentage = ((presentDays / totalDays) * 100).toFixed(2);
+    var absentPercentage = ((absentDays / totalDays) * 100).toFixed(2);
+    var latePercentage = ((lateDays / totalDays) * 100).toFixed(2);
+
+    var ctx = document.getElementById('attendanceChart').getContext('2d');
+    var attendanceChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Present', 'Absent', 'Late'],
+            datasets: [{
+                data: [presentPercentage, absentPercentage, latePercentage],
+                backgroundColor: ['#28a745', '#dc3545',  '#ffc107']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                datalabels: {
+                    color: '#fff',
+                    font: {
+                        weight: 'bold',
+                        size: 14
+                    },
+                    formatter: (value) => value + '%',
+                }
+            }
+        },
+        plugins: [ChartDataLabels]
+    });
+</script>
+
+
+<!-- Custom Styling -->
+<style>
+    .container {
+        max-width: 1200px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        color: white;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        position: relative;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            opacity: 0.9;
+        }
+
+    .dashboard-icon {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .card-link {
+        text-decoration: none;
+    }
+
+    .bg-orange {
+        background: linear-gradient(135deg, #ff9a8b, #ff6a88);
+    }
+
+    .bg-green {
+        background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+    }
+
+    .bg-yellow {
+        background: linear-gradient(135deg, #fbbf24, #ffed4a);
+    }
+
+    .bg-red {
+        background: linear-gradient(135deg, #f87171, #ef4444);
+    }
+
+    .bg-blue {
+        background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    }
+
+    .bg-purple {
+        background: linear-gradient(135deg, #c084fc, #9333ea);
+    }
+
+    .bg-gray {
+        background: linear-gradient(135deg, #d1d5db, #9ca3af);
+    }
+
+    .bg-secondary {
+        background: linear-gradient(135deg, #6b7280, #374151);
+    }
+</style>
+
+
+<style>
+    .news-wrapper {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        height: 100px;
+    }
+
+    #circular-slider {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        transition: transform 1s ease-in-out;
+    }
+
+    .circular-item {
+        display: none;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: transform 1s ease, opacity 1s ease;
+    }
+
+        .circular-item.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .circular-item h5 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .circular-item a {
+            color: #007bff;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+            .circular-item a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<!--<div class="container mt-3">
+    <div class="card shadow-lg">
+        <div class="card-header text-white text-center" style="background-color: #007bff; border-bottom: 2px solid #0056b3;">
+            <h3 class="mb-0">Student Dashboard</h3>
+        </div>
+        <div class="card-body">
+            <!-- Student Info Section -->
+<!--<div class="row">
+    <div class="col-md-6">-->
+@*@<h5 class="text-primary">Student Information</h5>@*@
+<!--<p><strong>Name:</strong> @student.Name</p>
+    <p><strong>Class:</strong> @student.Class</p>
+</div>
+<div class="col-md-6">-->
+@*@<h5 class="text-primary">&nbsp;</h5>@*@
+@*<p><strong>Roll Number:</strong> @student.roll_no</p>
+                        <p><strong>Section:</strong> @student.section</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>-->*@
+
+@*<div class="container mt-3">
+        <div class="card shadow-lg">
+            <div class="card-header text-white text-center" style="background-color: #007bff; border-bottom: 2px solid #0056b3;">
+                <h3 class="mb-0">Notice/Circular</h3>
+            </div>
+            <div class="card-body">
+                <div class="news-wrapper">
+                    <div id="circular-slider">
+                        @if (ViewBag.Circulars != null && ViewBag.Circulars.Count > 0)
+                        {
+                            foreach (var circular in ViewBag.Circulars)
+                            {
+                                <div class="circular-item">
+                                    <h5 class="text-dark">@circular.Title</h5>
+                                    @if (!string.IsNullOrEmpty(circular.Attachment))
+                                    {
+                                        <a href="@Url.Content("~/Attachments/" + circular.Attachment)" target="_blank" class="text-primary" style="text-decoration: underline;">
+                                            Uploaded on @(circular.date?.ToString("MMMM dd, yyyy"))
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <p class="text-muted">
+                                            Uploaded on @(circular.date?.ToString("MMMM dd, yyyy"))
+                                        </p>
+                                    }
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted">No circulars available for your class.</p>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>*@
+
+@*<div class="container mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-header text-white text-center" style="background-color: #007bff; border-bottom: 2px solid #0056b3;">
+                        <h3 class="mb-0">Attendance</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="calendar">
+                            @{
+                                var daysInMonth = DateTime.DaysInMonth(today.Year, today.Month);
+                                var firstDayOfMonth = new DateTime(today.Year, today.Month, 1);
+                                var startDayOfWeek = (int)firstDayOfMonth.DayOfWeek; // Sunday = 0, Monday = 1, ...
+                            }
+
+                            <table class="table table-bordered table-responsive">
+                                <thead>
+                                    <tr>
+                                        <th>Sun</th>
+                                        <th>Mon</th>
+                                        <th>Tue</th>
+                                        <th>Wed</th>
+                                        <th>Thu</th>
+                                        <th>Fri</th>
+                                        <th>Sat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (var week = 0; week < 6; week++)
+                                    {
+                                        <tr>
+                                            @for (var day = 0; day < 7; day++)
+                                            {
+                                                var currentDay = week * 7 + day - startDayOfWeek + 1;
+                                                if (currentDay > 0 && currentDay <= daysInMonth)
+                                                {
+                                                    var dateString = new DateTime(today.Year, today.Month, currentDay).ToString("yyyy-MM-dd");
+
+                                                    // Check attendance status for the current day
+                                                    var attendance = attendanceRecords.FirstOrDefault(a =>
+                                                        a.Day == currentDay.ToString() &&
+                                                        a.Month == today.Month.ToString() &&
+                                                        a.Year == today.Year.ToString());
+
+                                                    var statusClass = "";
+                                                    var statusText = "";
+
+                                                    // Set the appropriate badge class and text
+                                                    if (attendance != null)
+                                                    {
+                                                        statusClass = attendance.Status == "Present" ? "bg-success text-white" : "bg-danger text-white";
+                                                        statusText = attendance.Status;
+                                                    }
+
+                                                    <td class="@(selectedDate == dateString ? "bg-primary text-white" : "")">
+                                                        <a href="@Url.Action("Dashboard", new { selectedDate = dateString })" class="d-block text-center">
+                                                            @currentDay <br />
+                                                            @if (!string.IsNullOrEmpty(statusClass))
+                                                            {
+                                                                <span class="badge @(statusClass)">@statusText</span>
+                                                            }
+                                                        </a>
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td></td>
+                                                }
+                                            }
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-header text-white text-center" style="background-color: #007bff; border-bottom: 2px solid #0056b3;">
+                        <h3 class="mb-0">Time Table</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            @if (ViewBag.TimeTable != null && ((List<School_Management.Models.TimeTable>)ViewBag.TimeTable).Count > 0)
+                            {
+                                <table class="table table-bordered table-responsive">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th>Subject</th>
+                                            <th>Teacher</th>
+                                            <th>Start Time</th>
+                                            <th>End Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in (List<School_Management.Models.TimeTable>)ViewBag.TimeTable)
+                                        {
+                                            <tr>
+                                                <td>@item.SubjectId</td>
+                                                <td>@item.TeacherId</td>
+                                                <td>@(item.StartTime.HasValue ? item.StartTime.Value.ToString("hh:mm tt") : "-")</td>
+                                                <td>@(item.EndTime.HasValue ? item.EndTime.Value.ToString("hh:mm tt") : "-")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                            else
+                            {
+                                <p>No timetable available for today.</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-header text-white text-center" style="background-color: #007bff; border-bottom: 2px solid #0056b3;">
+                        <h3 class="mb-0">Notice/Circular</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="news-wrapper">
+                            <div id="circular-slider">
+                                @if (ViewBag.Circulars != null && ViewBag.Circulars.Count > 0)
+                                {
+                                    foreach (var circular in ViewBag.Circulars)
+                                    {
+                                        <div class="circular-item">
+                                            <h5 class="text-dark">@circular.Title</h5>
+                                            @if (!string.IsNullOrEmpty(circular.Attachment))
+                                            {
+                                                <a href="@Url.Content("~/Attachments/" + circular.Attachment)" target="_blank" class="text-primary" style="text-decoration: underline;">
+                                                    Uploaded on @(circular.date?.ToString("MMMM dd, yyyy"))
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <p class="text-muted">
+                                                    Uploaded on @(circular.date?.ToString("MMMM dd, yyyy"))
+                                                </p>
+                                            }
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <p class="text-center text-muted">No circulars available for your class.</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-3">
+        <div class="card shadow-lg">
+            <div class="card-header text-white text-center" style="background-color: #007bff; border-bottom: 2px solid #0056b3;">
+                <h3 class="mb-0">Academic Calendar</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <h5 class="text-primary">Calendar</h5>
+                    <div id="calendar" class="text-center">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var items = $(".circular-item");
+            var index = 0;
+
+            function showNextCircular() {
+                items.removeClass('show');
+
+                items.eq(index).addClass('show');
+
+                index = (index + 1) % items.length;
+            }
+
+            showNextCircular();
+
+            setInterval(showNextCircular, 2000);
+        });
+    </script>*@
+
+<script type="text/javascript">window.history.forward();
+    function noBack() {
+        window.history.forward();
+    }</script>

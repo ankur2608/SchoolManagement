@@ -1,0 +1,59 @@
+﻿@model School_Management.Models.AcademicYearSetting
+
+<div class="container py-4">
+    <h3 class="text-danger mb-4">Change Academic Year</h3>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <form id="academicYearForm" method="post" action="@Url.Action("ChangeAcademicYear", "AdmissionManager")" class="shadow-lg p-4 bg-white rounded">
+
+        <!-- Academic Year Dropdown -->
+        <div class="mb-3">
+            <div class="form-group">
+                <label class="form-label fw-bold">Academic Year</label>
+                <select class="form-control" name="AcademicYear">
+                    <option value="2024-2025">2024-2025</option>
+                    <option value="2025-2026">2025-2026</option>
+                    <option value="2026-2027">2026-2027</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Financial Year Dropdown -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">Financial Year</label>
+            <select class="form-control" name="FinancialYear">
+                <option value="2024-2025">2024-2025</option>
+                <option value="2025-2026">2025-2026</option>
+                <option value="2026-2027">2026-2027</option>
+            </select>
+        </div>
+
+        <!-- School Name Dropdown -->
+        <div class="mb-3">
+            <label class="form-label fw-bold">School</label>
+            <select class="form-control" name="SchoolName">
+                <option value="LUCKNOW INTERNATIONAL PUBLIC SCHOOL">LUCKNOW INTERNATIONAL PUBLIC SCHOOL</option>
+                <option value="DELHI PUBLIC SCHOOL">DELHI PUBLIC SCHOOL</option>
+                <option value="ST. XAVIER'S SCHOOL">ST. XAVIER'S SCHOOL</option>
+            </select>
+        </div>
+
+        <!-- Change Button -->
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary px-4"><i class="fas fa-sync-alt"></i> Change</button>
+        </div>
+    </form>
+</div>
+
+<!-- Bootstrap & FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+

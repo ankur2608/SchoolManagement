@@ -1,0 +1,102 @@
+﻿@model List<School_Management.Models.TchngStfDetail>
+
+@{
+    ViewBag.Title = "Teacher Setting";
+    Layout = "~/Views/Shared/TimeTableDashboard.cshtml";
+}
+
+<style>
+    /* Table body scrolling */
+    .table-container {
+        max-height: 400px;
+        overflow-y: auto;
+        display: block;
+    }
+
+    .table thead, .table tbody tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .table thead {
+        width: calc(100% - 1em);
+    }
+
+    .table tbody {
+        display: block;
+        overflow-y: auto;
+        max-height: 350px; /* Adjust height as needed */
+    }
+</style>
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white text-center" style="background: teal;">
+            <h5 class="mb-0" style="font-weight: bold;"> @ViewBag.Title</h5>
+        </div>
+        <div class="card-body">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @using (Html.BeginForm("SaveTeacherSettings", "TimeTable", FormMethod.Post))
+            {
+                <div class="table-container">
+                    <table class="table table-bordered">
+                        <thead class="bg-dark text-white">
+                            <tr>
+                                <th>S.No.</th>
+                                <th>Teacher's Name</th>
+                                <th>Gender</th>
+                                <th>Max Period</th>
+                                <th>Can Substitute</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null)
+                            {
+                                int count = 0;
+                                foreach (var teacher in Model)
+                                {
+                                    <tr>
+                                        <td>@(count + 1)</td>
+                                        <td>
+                                            @Html.HiddenFor(m => m[count].idKey)
+                                            @Html.DisplayFor(m => m[count].name)
+                                        </td>
+                                        <td>@Html.DisplayFor(m => m[count].gender)</td>
+
+                                        <td>
+                                            <input type="number" name="Model[@count].MaxPeriod" class="form-control" value="48" />
+                                        </td>
+                                        <td>
+                                            @Html.Hidden("Model[" + count + "].idKey", teacher.idKey)
+                                            @Html.CheckBox("Model[" + count + "].CanSubstitute", teacher.CanSubstitute)
+                                        </td>
+
+                                    </tr>
+                                    count++;
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="form-group text-center card-footer">
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

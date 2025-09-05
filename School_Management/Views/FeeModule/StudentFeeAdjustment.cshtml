@@ -1,0 +1,155 @@
+﻿@{
+    ViewBag.Title = "Student Fee Adjustment";
+    var classList = ViewBag.Classes as List<School_Management.Models.AddClass>;
+    var concessionList = ViewBag.Concessions as List<School_Management.Models.FeeConcession>;
+}
+
+<div class="container">
+    <h3>Student Fee Adjustment</h3>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <select id="classDropdown" class="form-control">
+                <option value="">-- Select Class --</option>
+                @foreach (var item in classList)
+                {
+                    <option value="@item.ClassId">@item.ClassName</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select id="sectionDropdown" class="form-control">
+                <option value="">-- Select Section --</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button id="searchBtn" class="btn btn-primary">Search</button>
+        </div>
+        <div class="col-md-3 text-end">
+            <span id="totalStudents">Total Students: 0</span>
+        </div>
+    </div>
+
+    <table class="table table-bordered" id="studentTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Admission No</th>
+                <th>Father Name</th>
+                <th>Select</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card p-2">
+                <img src="~/images/avatar.png" class="img-thumbnail mb-2" width="100" />
+                <p><strong>Name:</strong> <span id="sName"></span></p>
+                <p><strong>Father:</strong> <span id="sFather"></span></p>
+                <p><strong>Adm No:</strong> <span id="sAdmNo"></span></p>
+                <p><strong>Class:</strong> <span id="sClass"></span></p>
+                <p><strong>Fee Group:</strong> <span id="sFeeGroup"></span></p>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <label>Apply Concession:</label>
+            <select id="concessionDropdown" class="form-control w-50">
+                <option value="">-- Select Concession --</option>
+                @foreach (var c in concessionList)
+                {
+                    <option value="@c.ConcessionId">@c.ConcessionName</option>
+                }
+            </select>
+            <button id="applyBtn" class="btn btn-success mt-2">Apply</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $('#classDropdown').change(function () {
+        const classId = $(this).val();
+        $('#sectionDropdown').empty();
+        $.get('/FeeModule/GetSections', { classId: classId }, function (data) {
+            $('#sectionDropdown').append('<option value="">-- Select Section --</option>');
+            data.forEach(s => {
+                $('#sectionDropdown').append(`<option value="${s.SectionName}">${s.SectionName}</option>`);
+            });
+        });
+    });
+
+    $('#searchBtn').click(function () {
+        const classId = $('#classDropdown').val();
+        const section = $('#sectionDropdown').val();
+        $.get('/FeeModule/GetStudents', { classId: classId, sectionName: section }, function (data) {
+            $('#studentTable tbody').empty();
+            $('#totalStudents').text("Total Students: " + data.length);
+            data.forEach(s => {
+                $('#studentTable tbody').append(`
+                    <tr>
+                        <td>${s.Name}</td>
+                        <td>${s.AdmissionNo}</td>
+                        <td>${s.FatherName}</td>
+                        <td><input type="checkbox" class="student-checkbox" value="${s.sno}" /></td>
+                    </tr>`);
+            });
+        });
+    });
+
+    function loadSelectedStudentPreview() {
+        const firstSno = $('.student-checkbox:checked').first().val();
+        if (!firstSno) {
+            $('#sName, #sFather, #sAdmNo, #sClass, #sFeeGroup').text('');
+            return;
+        }
+
+        $.get('/FeeModule/GetStudentDetails', { sno: firstSno }, function (res) {
+            if (res.success) {
+                const s = res.data;
+                $('#sName').text(s.Name);
+                $('#sFather').text(s.Father_Name);
+                $('#sAdmNo').text(s.AdmissionNo);
+                $('#sClass').text(s.ClassId);
+                $('#sFeeGroup').text(s.FeesGroup || '');
+            }
+        });
+    }
+
+    $(document).on('change', '.student-checkbox', loadSelectedStudentPreview);
+
+    $('#applyBtn').click(function () {
+        const concessionId = $('#concessionDropdown').val();
+        const selectedStudents = $('.student-checkbox:checked').map(function () {
+            return parseInt($(this).val());
+        }).get();
+
+        if (selectedStudents.length === 0 || !concessionId) {
+            alert("Please select at least one student and a concession.");
+            return;
+        }
+
+        const payload = {
+            ConcessionId: parseInt(concessionId),
+            StudentIds: selectedStudents
+        };
+
+        $.ajax({
+            url: '/FeeModule/ApplyConcessionBulk',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify(payload),
+            success: function (res) {
+                alert(res.message);
+            },
+            error: function (xhr) {
+                alert("Error applying concession.");
+                console.error(xhr.responseText);
+            }
+        });
+    });
+
+</script>

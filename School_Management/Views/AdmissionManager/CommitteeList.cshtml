@@ -1,0 +1,43 @@
+﻿@model IEnumerable<School_Management.Models.Committee>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Committee Type</th>
+                <th>Designation</th>
+                <th>Member Type</th>
+                <th>Active Status</th>
+                <th>Staff Name</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                @*<th>Created Date</th>
+                <th>Modified Date</th>*@
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@item.CommitteeType</td>
+                    <td>@item.Designation</td>
+                    <td>@item.MemberType</td>
+                    <td>@(item.ActiveStatus ? "Active" : "Inactive")</td>
+                    <td>@item.StaffName</td>
+                    <td>@item.FromDate.ToString("dd-MMM-yyyy")</td>
+                    <td>@item.ToDate.ToString("dd-MMM-yyyy")</td>
+                    @*<td>@item.Createdate.ToString("dd-MMM-yyyy HH:mm")</td>
+                    <td>@(item.Moddate.HasValue ? item.Moddate.Value.ToString("dd-MMM-yyyy HH:mm") : "N/A")</td>*@
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">No committee records found.</div>
+}
+

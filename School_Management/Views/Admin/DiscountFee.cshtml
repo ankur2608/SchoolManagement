@@ -1,0 +1,181 @@
+﻿@model School_Management.Models.DiscountFee
+
+@{
+    ViewBag.Title = "DiscountFee";
+}
+
+
+<div class="container mt-3">
+    <!-- Card -->
+    <div class="card shadow-lg">
+        <div class="card-header bg-info text-white text-center">
+            <h5>Payment And Discount Fee </h5>
+        </div>
+        <div class="card-body">
+            <!-- Search Section -->
+            <div class="row mb-3">
+                <!-- Message Section -->
+                <div class="col-12 col-md-6">
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong>Error!</strong> @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>Success!</strong> @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+                </div>
+
+                <!-- Search Form -->
+                <div class="col-12 col-md-6 text-end">
+                    <form method="post" action="@Url.Action("SearchStudent", "Admin")" class="d-flex justify-content-end">
+                        <input type="text" id="roll_no" name="roll_no" class="form-control me-2" placeholder="Admission ID" style="max-width: 250px;" />
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Display Student Details -->
+            @if (ViewBag.Student != null)
+            {
+                var student = (School_Management.Models.StuAdmission)ViewBag.Student;
+
+                <div class="mb-4">
+                    @*<h6 class="text-secondary">Student Details</h6>*@
+                    <div class="row">
+                        <div class="col-12 col-md-3"><strong>Roll No.:</strong> @student.roll_no</div>
+                        <div class="col-12 col-md-3"><strong>Name:</strong> @student.Name</div>
+                        <div class="col-12 col-md-3"><strong>Class:</strong> @student.Class</div>
+                        <div class="col-12 col-md-3"><strong>Section:</strong> @student.section</div>
+                    </div>
+                </div>
+
+                <!-- Discount Form -->
+                <form method="post" action="@Url.Action("SaveDiscountFee", "Admin")">
+                    @Html.HiddenFor(model => model.roll_no, new { Value = student.roll_no })
+                    @Html.HiddenFor(model => model.Name, new { Value = student.Name })
+                    @Html.HiddenFor(model => model.Class, new { Value = student.Class })
+                    @Html.HiddenFor(model => model.Section, new { Value = student.section })
+
+                    <div class="row mb-3">
+                        <div class="col-12 col-md-5">
+                            @if (ViewBag.TransportFee > 0)
+                            {
+                                <div class="form-group row mb-1">
+                                    <label class="col-sm-4 col-form-label">Transport Fee:</label>
+                                    <div class="col-sm-8">
+                                        <input type="text" readonly class="form-control" value="@ViewBag.TransportFee" />
+                                    </div>
+                                </div>
+                            }
+                            @if (ViewBag.HostelFee > 0)
+                            {
+                                <div class="form-group row mb-1">
+                                    <label class="col-sm-4 col-form-label">Hostel Fee:</label>
+                                    <div class="col-sm-8">
+                                        <input type="text" readonly class="form-control" value="@ViewBag.HostelFee" />
+                                    </div>
+                                </div>
+                            }
+                            <div class="form-group row mb-1">
+                                <label class="col-sm-4 col-form-label">Tuition Fee:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" readonly class="form-control" value="@ViewBag.TuitionFee" />
+                                </div>
+                            </div>
+                            <div class="form-group row mb-1">
+                                <label class="col-sm-4 col-form-label font-weight-bold">Total Fee:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" readonly class="form-control font-weight-bold" value="@ViewBag.TotalFee" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-1" id="afterDiscountSection" style="display: none;">
+                                <label class="col-sm-4 col-form-label text-danger">AfterDiscount:</label>
+                                <div class="col-sm-8">
+                                    <input type="text" readonly class="form-control text-danger" id="afterDiscount" />
+                                </div>
+                            </div>
+                            <div class="form-group row mb-1">
+                                <label for="Month" class="col-sm-4 col-form-label">Month:</label>
+                                <div class="col-sm-8">
+                                    <select id="Month" name="Month" class="form-control" required>
+                                        <option value="" disabled selected>Select Month</option>
+                                        <option value="January">January</option>
+                                        <option value="February">February</option>
+                                        <option value="March">March</option>
+                                        <option value="April">April</option>
+                                        <option value="May">May</option>
+                                        <option value="June">June</option>
+                                        <option value="July">July</option>
+                                        <option value="August">August</option>
+                                        <option value="September">September</option>
+                                        <option value="October">October</option>
+                                        <option value="November">November</option>
+                                        <option value="December">December</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-1">
+                                <label class="col-sm-4 col-form-label">Amount to Pay:</label>
+                                <div class="col-sm-8">
+                                    <input type="number" name="paidAmount" class="form-control" placeholder="Enter Amount" required min="0" id="paidAmount" oninput="this.value = Math.min(this.value, document.getElementById('afterDiscount').value || @ViewBag.TotalFee)" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-1"></div>
+                        <div class="col-12 col-md-6">
+                            <label for="Discount" class="form-label">Discount Fee:</label>
+                            <input type="number" id="Discount" name="Discount" class="form-control mb-2" value="0" placeholder="Enter Discount Amount" oninput="updateAfterDiscount()" />
+
+                            <label for="Remark" class="form-label">Remark:</label>
+                            <textarea id="Remark" name="Remark" class="form-control" rows="1" placeholder="Enter Remarks"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success px-5">Submit</button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('click', function (e) {
+        if (e.target.classList.contains('btn-close')) {
+            const alert = e.target.closest('.alert');
+            if (alert) {
+                alert.remove(); // Removes the alert from DOM
+            }
+        }
+    });</script>
+
+<script>
+    function updateAfterDiscount() {
+        const discountField = document.getElementById('Discount'); // Discount input field
+        const afterDiscountSection = document.getElementById('afterDiscountSection'); // After Discount section
+        const afterDiscountField = document.getElementById('afterDiscount'); // After Discount field
+        const totalFee = parseFloat('@ViewBag.TotalFee') || 0; // Total Fee from Razor variable
+
+        const discountValue = parseFloat(discountField.value); // Get Discount value from input
+
+        if (!isNaN(discountValue) && discountValue > 0) {
+            const afterDiscountValue = totalFee - discountValue; // Calculate After Discount
+            afterDiscountField.value = afterDiscountValue.toFixed(2); // Update After Discount value
+            afterDiscountSection.style.display = 'block'; // Show After Discount section
+        } else {
+            afterDiscountSection.style.display = 'none'; // Hide After Discount section
+            afterDiscountField.value = ''; // Clear After Discount value
+        }
+    }
+</script>

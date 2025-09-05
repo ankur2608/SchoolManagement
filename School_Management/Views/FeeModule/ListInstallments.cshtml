@@ -1,0 +1,42 @@
+﻿@model List<School_Management.Models.FeeInstallment>
+@{
+    ViewBag.Title = "Fee Installment List";
+}
+
+<div class="container-fluid px-3">
+    <h3 class="mb-4">Fee Installment Records</h3>
+
+    @using (Html.BeginForm("ListInstallments", "FeeModule", FormMethod.Get))
+    {
+        <div class="row gy-2 gx-3 align-items-end mb-4">
+            <div class="col-12 col-md-4">
+                <label class="form-label">Installment Name</label>
+                <input type="text" name="searchName" value="@ViewBag.SearchName" class="form-control" placeholder="Search by name" />
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label class="form-label">Month</label>
+                <select name="searchMonth" class="form-select">
+                    <option value="">-- Select Month --</option>
+                    <option value="Jan" @(ViewBag.SearchMonth == "Jan" ? "selected" : "")>Jan</option>
+                    <option value="Feb" @(ViewBag.SearchMonth == "Feb" ? "selected" : "")>Feb</option>
+                    <option value="Mar" @(ViewBag.SearchMonth == "Mar" ? "selected" : "")>Mar</option>
+                    <option value="Apr" @(ViewBag.SearchMonth == "Apr" ? "selected" : "")>Apr</option>
+                    <option value="May" @(ViewBag.SearchMonth == "May" ? "selected" : "")>May</option>
+                    <option value="Jun" @(ViewBag.SearchMonth == "Jun" ? "selected" : "")>Jun</option>
+                    <option value="Jul" @(ViewBag.SearchMonth == "Jul" ? "selected" : "")>Jul</option>
+                    <option value="Aug" @(ViewBag.SearchMonth == "Aug" ? "selected" : "")>Aug</option>
+                    <option value="Sep" @(ViewBag.SearchMonth == "Sep" ? "selected" : "")>Sep</option>
+                    <option value="Oct" @(ViewBag.SearchMonth == "Oct" ? "selected" : "")>Oct</option>
+                    <option value="Nov" @(ViewBag.SearchMonth == "Nov" ? "selected" : "")>Nov</option>
+                    <option value="Dec" @(ViewBag.SearchMonth == "Dec" ? "selected" : "")>Dec</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-4 d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a href="@Url.Action("ListInstallments", "FeeModule")" class="btn btn-secondary">Reset</a>
+            </div>
+        </div>
+    }
+</div>

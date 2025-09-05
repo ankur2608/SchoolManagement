@@ -1,0 +1,151 @@
+﻿@model List<School_Management.Models.StuAttendance>
+@{
+    ViewBag.Title = "Attendance";
+    Layout = "~/Views/Shared/StudentDashboard.cshtml";
+}
+
+<style>
+    .circle {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .bg-light {
+        background-color: #f2f2f2 !important;
+    }
+</style>
+
+
+<div class="container">
+    <div class="card p-2">
+        <h4 class="mb-4 pro-bg-primary text-white p-2">Attendance</h4>
+
+        <div class="row mb-3 d-flex justify-content-between align-items-center">
+
+
+            <!-- Right Side: Legend Section with Colored Circles -->
+            <div class="col-md-6 d-flex justify-content-lg-evenly">
+                <div class="d-flex align-items-center mr-3">
+                    <div class="circle bg-success"></div>
+                    <span class="ml-2">Present</span>
+                </div>
+                <div class="d-flex align-items-center mr-3">
+                    <div class="circle bg-danger"></div>
+                    <span class="ml-2">Absent</span>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="circle bg-warning"></div>
+                    <span class="ml-2">Late</span>
+                </div>
+            </div>
+            <!-- Left Side: Dropdown -->
+            <div class="col-md-4">
+                <form method="get">
+                    <select name="month" class="form-control" onchange="this.form.submit();">
+                        @for (int i = 1; i <= 12; i++)
+                        {
+                            <option value="@i" @(ViewBag.SelectedMonth == i ? "selected" : "")>
+                                @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)
+                            </option>
+                        }
+                    </select>
+                    <input type="hidden" name="year" value="@ViewBag.SelectedYear" />
+                </form>
+            </div>
+        </div>
+        <table class="table table-bordered text-center">
+            <thead class="bg-dark text-white">
+                <tr>
+                    <th>Sun</th>
+                    <th>Mon</th>
+                    <th>Tue</th>
+                    <th>Wed</th>
+                    <th>Thu</th>
+                    <th>Fri</th>
+                    <th>Sat</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int daysInMonth = DateTime.DaysInMonth(ViewBag.SelectedYear, ViewBag.SelectedMonth);
+                    DateTime firstDayOfMonth = new DateTime(ViewBag.SelectedYear, ViewBag.SelectedMonth, 1);
+                    int startDay = (int)firstDayOfMonth.DayOfWeek;
+                    int totalCells = startDay + daysInMonth;
+                    int rows = (int)Math.Ceiling(totalCells / 7.0);
+                    int currentDay = 1;
+
+                    for (int i = 0; i < rows; i++)
+                    {
+                        <tr>
+                            @for (int j = 0; j < 7; j++)
+                            {
+                                if (i == 0 && j < startDay)
+                                {
+                                    <td></td>
+                                    <!-- Empty cells before first day -->
+                                }
+                                else if (currentDay <= daysInMonth)
+                                {
+                                    var attendance = Model.FirstOrDefault(a =>
+                                        a.Day == currentDay.ToString() &&
+                                        a.Month == ViewBag.SelectedMonth.ToString() &&
+                                        a.Year == ViewBag.SelectedYear.ToString());
+
+                                    string status = attendance != null ? attendance.Status : "";
+                                    string color = status == "Present" ? "bg-success text-white" :
+                                                   status == "Absent" ? "bg-danger text-white" :
+                                                   "bg-light";
+
+                                    <td class="@color">
+                                        <b>@currentDay</b>
+                                        <br />
+                                        <small>
+                                            <span class="circle @(status == "P" ? "bg-success" : status == "A" ? "bg-danger" : status == "L" ? "bg-warning" : "bg-light")"></span>
+                                        </small>
+                                    </td>
+
+                                    currentDay++;
+                                }
+                                else
+                                {
+                                    <td></td>
+                                    <!-- Empty cells after last day -->
+                                }
+                            }
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+    </div>
+
+
+<!-- Legend -->
+@*<div class="row mt-4">
+        <div class="col-md-4">
+            <div class="alert bg-success text-white">Present</div>
+        </div>
+        <div class="col-md-4">
+            <div class="alert bg-danger text-white">Absent</div>
+        </div>
+        <div class="col-md-4">
+            <div class="alert bg-light">No Data</div>
+        </div>
+    </div>*@
+
+<script>
+    function showAttendanceDetails(day, status) {
+        let selectedMonth = document.querySelector("select[name='month']").value;
+        let selectedYear = @ViewBag.SelectedYear;
+        let monthName = new Date(selectedYear, selectedMonth - 1, 1).toLocaleString('default', { month: 'long' });
+
+        document.getElementById("attendanceDate").innerText = ${day} ${monthName} ${selectedYear};
+        document.getElementById("attendanceStatus").innerText = status;
+
+        $("#attendanceModal").modal("show");
+    }
+</script>

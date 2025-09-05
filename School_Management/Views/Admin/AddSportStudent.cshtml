@@ -1,0 +1,146 @@
+﻿@model School_Management.Models.StuAdmission
+
+@{
+    ViewBag.Title = "AddSportStudent";
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Add Sport Student</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="sports.html">Add Students</a></li>
+                <li class="breadcrumb-item active">Add Sport Student</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" action="AddSportStudent">
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Students Information</span></h5>
+                        </div>
+                        <div class="col-12 col-sm-5">
+                            <div class="form-group">
+                                <label for="ClassDropdown">Class</label>
+                                <select id="ClassDropdown" name="Class" class="form-control" required>
+                                    <option value="" disabled selected>Select Class</option>
+                                    <option value="LKG">LKG</option>
+                                    <option value="UKG">UKG</option>
+                                    @for (int i = 1; i <= 12; i++)
+                                    {
+                                        <option value="@i" @(ViewBag.SelectedClass == i.ToString() ? "selected" : "")>@i</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-5">
+                            <div class="form-group">
+                                <label for="SectionDropdown">Section</label>
+                                <select id="SectionDropdown" name="Section" class="form-control" required>
+                                    <option value="" disabled selected>Select Section</option>
+                                    @foreach (var sec in new[] { "A", "B", "C", "D", "E", "F" })
+                                    {
+                                        <option value="@sec" @(ViewBag.SelectedSection == sec ? "selected" : "")>@sec</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-2 mt-4">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                </form>
+
+                @if (ViewBag.Students != null)
+                {
+                    var students = ViewBag.Students as List<School_Management.Models.StuAdmission>;
+                    if (students != null && students.Count > 0)
+                    {
+                        <form method="post" action="SaveStudentData">
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>Age</th>
+                                                <th>Height</th>
+                                                <th>Weight</th>
+                                                <th>BMI</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var student in students)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        @student.roll_no
+                                                        <input type="hidden" name="students[@student.roll_no].roll_no" value="@student.roll_no" />
+                                                    </td>
+                                                    <td>@student.Name</td>
+                                                    <td>@student.age</td>
+                                                    <td>
+                                                        <input type="text" class="form-control height-input" name="students[@student.roll_no].height" value="@student.height" placeholder="height in cm"/>
+                                                    </td>
+                                                    <td>
+                                                        <input type="text" class="form-control weight-input" name="students[@student.roll_no].weight" value="@student.weight" placeholder="weight in kg"/>
+                                                    </td>
+                                                    <td>
+                                                        <input type="text" class="form-control bmi-output" name="students[@student.roll_no].BMI" value="@student.BMI" readonly />
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                    <div class="col-12 text-right mt-1">
+                                        <button type="submit" class="btn btn-primary">Save All</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                    }
+                    else
+                    {
+                        <p>No students found for the selected class and section.</p>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>// JavaScript to update BMI in real-time
+    document.querySelectorAll('.height-input').forEach(input => {
+        input.addEventListener('input', updateBMI);
+    });
+
+    document.querySelectorAll('.weight-input').forEach(input => {
+        input.addEventListener('input', updateBMI);
+    });
+
+    function updateBMI() {
+        const heightInputs = document.querySelectorAll('.height-input');
+        const weightInputs = document.querySelectorAll('.weight-input');
+        const bmiOutputs = document.querySelectorAll('.bmi-output');
+
+        heightInputs.forEach((heightInput, index) => {
+            const height = parseFloat(heightInput.value);
+            const weight = parseFloat(weightInputs[index].value);
+            const bmiOutput = bmiOutputs[index];
+
+            if (!isNaN(height) && !isNaN(weight) && height > 0 && weight > 0) {
+                const bmi = (weight / ((height / 100) ** 2)).toFixed(2); // BMI formula
+                bmiOutput.value = bmi;
+            } else {
+                bmiOutput.value = ''; // Clear if inputs are invalid
+            }
+        });
+    }</script>

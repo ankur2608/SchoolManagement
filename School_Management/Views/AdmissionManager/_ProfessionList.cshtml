@@ -1,0 +1,27 @@
+﻿@model List<School_Management.Models.Profession>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">No professions available.</div>
+}
+else
+{
+    <table class="table table-bordered mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Profession Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@item.ProfessionName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

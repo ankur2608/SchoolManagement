@@ -1,0 +1,118 @@
+﻿@model School_Management.Models.AddClass
+@{
+    ViewBag.Title = "AddClass";
+}
+
+
+<div class="container-fluid ">
+    <div class="card shadow-lg">
+        <!-- Card Header -->
+        <div class="card-header bg-gradient text-light text-center py-2" style="background: linear-gradient(135deg, #4e73df, #224abe);">
+            <h2 class="mb-0" style="font-family: 'Roboto', sans-serif; font-size: 32px; font-weight: 500; letter-spacing: 1px;">
+                Add Class
+            </h2>
+        </div>
+
+
+        <div class="card-body p-4">
+            <form method="post" action="@Url.Action("AddClass", "Admin")" class="w-100">
+                @Html.AntiForgeryToken()
+
+                <div class="row g-3 align-items-end">
+                    <div class="col-12 col-md-4">
+
+                        @Html.EditorFor(model => model.ClassName, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter class name" } })
+                        @Html.ValidationMessageFor(model => model.ClassName, "", new { @class = "text-danger" })  <!-- ✅ Validation Message -->
+                    </div>
+
+                    <div class="col-12 col-md-2 mt-1">
+                        <button type="submit" class="btn btn-primary w-100">Add Class</button>
+                    </div>
+
+                    <div class="col-12 col-md-4 mt-3 mt-md-0">
+                        <input type="text" name="searchTerm" class="form-control" placeholder="Search Class" value="@ViewBag.SearchTerm" />
+                    </div>
+
+                    <div class="col-12 col-md-2 mt-3 mt-md-0">
+                        <button type="submit" formaction="@Url.Action("SearchClass", "Admin")" class="btn btn-primary w-100">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="card-footer text-center">
+            @if (!string.IsNullOrEmpty(ViewBag.Message))
+            {
+                <div class="font-weight-bold text-danger">@ViewBag.Message</div>
+            }
+        </div>
+    </div>
+</div>
+<div class="container-fluid mt-4">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>ClassId</th>
+                    <th>Class Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.ClassList != null && ViewBag.ClassList.Count > 0)
+                {
+                    foreach (var item in ViewBag.ClassList)
+                    {
+                        <tr>
+                            <td>@item.ClassId</td>
+                            <td>@item.ClassName</td>
+                            <td>
+                                <form method="post" action="@Url.Action("DeleteClass", "Admin")" onsubmit="return confirm('Are you sure you want to delete this class?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@item.ClassId" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center">No classes available</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="pagination-container text-center">
+    @{
+        int currentPage = ViewBag.CurrentPage;
+        int totalPages = ViewBag.TotalPages;
+        string searchTerm = ViewBag.SearchTerm as string;
+
+        if (currentPage > 1)
+        {
+            <a href="@Url.Action("AddClass", new { page = currentPage - 1, searchTerm })" class="btn btn-secondary">Previous</a>
+        }
+
+        for (int i = 1; i <= totalPages; i++)
+        {
+            if (i == currentPage)
+            {
+                <span class="btn btn-primary">@i</span>
+            }
+            else
+            {
+                <a href="@Url.Action("AddClass", new { page = i, searchTerm })" class="btn btn-light">@i</a>
+            }
+        }
+
+        if (currentPage < totalPages)
+        {
+            <a href="@Url.Action("AddClass", new { page = currentPage + 1, searchTerm })" class="btn btn-secondary">Next</a>
+        }
+    }
+</div>

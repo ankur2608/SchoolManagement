@@ -1,0 +1,91 @@
+﻿@model School_Management.Models.Circular
+
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Circular</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("CircularList","Admin")">Circular</a></li>
+                <li class="breadcrumb-item active">Add Circular</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                @using (Html.BeginForm("AddCircular", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Add Circular</span></h5>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label>Select Classes</label>
+                                <div class="row">
+                                    @if (ViewBag.Classes != null)
+                                    {
+                                        foreach (var cls in ViewBag.Classes as List<string>)
+                                        {
+                                            <div class="col-3">
+                                                <label class="checkbox-inline">
+                                                    <input type="checkbox" name="SelectedClasses" value="@cls" /> @cls
+                                                </label>
+                                            </div>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Attachment</label>
+                            <input type="file" name="attachment" class="form-control" />
+                        </div>
+
+                        <!-- Date of Uploading -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Date Of Uploading</label>
+                                @Html.TextBoxFor(m => m.date, new { @class = "form-control", @type = "date" })
+                            </div>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Title</label>
+                                @Html.TextAreaFor(m => m.Title, new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <!-- Attachment -->
+
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Send</button>
+                        </div>
+                    </div>
+                }
+
+               
+            </div>
+        </div>
+    </div>
+</div>

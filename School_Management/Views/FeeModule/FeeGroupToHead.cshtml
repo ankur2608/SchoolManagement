@@ -1,0 +1,207 @@
+﻿@model School_Management.Models.FeeGroupMappingViewModel
+@{
+    ViewBag.Title = "Fee Group to Fee Head Mapping";
+}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+@if (TempData["Message"] != null)
+{
+    string toastClass = TempData["MessageType"]?.ToString() == "success" ? "bg-success" : "bg-danger";
+    <div class="toast show text-white @toastClass position-fixed top-0 end-0 m-3" role="alert" data-bs-delay="5000">
+        <div class="toast-header text-white @toastClass">
+            <strong class="me-auto">@TempData["MessageType"]?.ToString().ToUpper()</strong>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            @TempData["Message"]
+            <div class="toast-progress mt-2">
+                <div class="toast-progress-bar"></div>
+            </div>
+
+        </div>
+    </div>
+}
+
+
+<h3 class="mb-4">Fee Group to Fee Head Mapping</h3>
+
+@using (Html.BeginForm("FeeGroupToHead", "FeeModule", FormMethod.Post, new { id = "feeGroupForm" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group mb-3">
+        @Html.DropDownListFor(m => m.SelectedFeeGroup, Model.FeeGroups, "Select Fee Group", new
+        {
+            @class = "form-select",
+            id = "SelectedFeeGroup",
+            onchange = "this.form.submit();"
+        })
+    </div>
+
+    if (Model.FeeHeads?.Any() == true)
+    {
+        <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light sticky-top">
+                    <tr>
+                        <th style="width: 60px;">
+                            <div class="form-check text-center">
+                                <input type="checkbox" class="form-check-input" id="selectAll" />
+                            </div>
+                        </th>
+                        <th>Sr. No.</th>
+                        <th>Fee Type</th>
+                        <th>Fee Head</th>
+                        <th>Installment</th>
+                        <th>Fee Account</th>
+                        <th>Fee Post Account</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.FeeHeads.Count; i++)
+                     {
+                        <tr class="@(Model.FeeHeads[i].Selected ? "row-selected" : "")">
+                            <td class="text-center">
+                                @Html.HiddenFor(m => m.FeeHeads[i].HeadId)
+                                <div class="form-check d-flex justify-content-center">
+                                    @Html.CheckBoxFor(m => m.FeeHeads[i].Selected, new { @class = "form-check-input fee-checkbox" })
+                                </div>
+                            </td>
+                            <td>@(i + 1)</td>
+                            <td>@Model.FeeHeads[i].DefFeeType</td>
+                            <td>@Model.FeeHeads[i].FeeHead</td>
+                            <td>@Html.DropDownListFor(m => m.FeeHeads[i].Installment, Model.Installments, "Select Installment", new { @class = "form-select select2" })</td>
+                            <td>@Html.DropDownListFor(m => m.FeeHeads[i].FeeAccount, Model.FeeAccounts, "Select Account", new { @class = "form-select select2" })</td>
+                            <td>@Html.DropDownListFor(m => m.FeeHeads[i].FeePostAccount, Model.FeePostAccounts, "Select Post Account", new { @class = "form-select select2" })</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}
+
+<style>
+    .row-selected {
+        background-color: #e0f3ff !important;
+    }
+
+    .table-danger {
+        background-color: #f8d7da !important;
+    }
+
+    .toast-progress {
+        height: 4px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        overflow: hidden;
+    }
+
+    .toast-progress-bar {
+        height: 100%;
+        width: 0;
+        background-color: #fff;
+        animation: progressBar 5s linear forwards;
+    }
+
+    @@keyframes progressBar {
+        from {
+            width: 0%;
+        }
+
+        to {
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+    $(function () {
+        // --- Bootstrap Toast Init (on TempData render) ---
+        const staticToast = document.querySelector('.toast:not(.dynamic-toast)');
+        if (staticToast) {
+            const bsToast = new bootstrap.Toast(staticToast, { autohide: true, delay: 5000 });
+            bsToast.show();
+        }
+
+        // --- Initialize Select2 dropdowns ---
+        $('.select2').select2({ width: '100%' });
+
+        // --- "Select All" Checkbox Sync ---
+        $('#selectAll').on('change', function () {
+            $('.fee-checkbox').prop('checked', this.checked).trigger('change');
+        });
+
+        // --- Individual Checkbox Toggle Handler ---
+        $('.fee-checkbox').on('change', function () {
+            const row = $(this).closest('tr');
+            const isChecked = $(this).is(':checked');
+            const feeGroup = $('#SelectedFeeGroup').val();
+
+            const data = {
+                HeadId: row.find('input[name$=".HeadId"]').val(),
+                DefFeeType: row.find('select[name$=".DefFeeType"]').val(),
+                Installment: row.find('select[name$=".Installment"]').val(),
+                FeeAccount: row.find('select[name$=".FeeAccount"]').val(),
+                FeePostAccount: row.find('select[name$=".FeePostAccount"]').val(),
+                ScheduleType: "Installment"
+            };
+
+            if (!isChecked) {
+                $.post('/FeeModule/DeleteMapping', { headId: data.HeadId, feeGroup: feeGroup }, function (res) {
+                    if (res.success) {
+                        row.removeClass('row-selected');
+                    } else {
+                        showToast(res.message || 'Error removing mapping.', 'danger');
+                    }
+                });
+            } else {
+                // Validation
+                if (!data.DefFeeType || !data.Installment || !data.FeeAccount || !data.FeePostAccount) {
+                    showToast("Please fill all fields before mapping.", "danger");
+                    $(this).prop('checked', false);
+                    return;
+                }
+
+                $.post('/FeeModule/SaveMapping', { item: data, feeGroup: feeGroup }, function (res) {
+                    if (res.success) {
+                        row.addClass('row-selected');
+                    } else {
+                        showToast(res.message || 'Error saving mapping.', 'danger');
+                    }
+                });
+            }
+        });
+
+        // --- Toast Generator ---
+        function showToast(msg, type) {
+            const toastClass = type === 'success' ? 'bg-success' : type === 'warning' ? 'bg-warning' : 'bg-danger';
+
+        
+            $('.dynamic-toast').remove();
+
+            const toastHtml = `
+                <div class="toast dynamic-toast text-white ${toastClass} border-0 show position-fixed top-0 end-0 p-3 z-3" role="alert" aria-live="assertive" aria-atomic="true" style="z-index: 1060;">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            ${msg}
+                            <div class="toast-progress mt-2">
+                                <div class="toast-progress-bar"></div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>`;
+
+            $('body').append(toastHtml);
+
+            const newToast = document.querySelector('.dynamic-toast');
+            new bootstrap.Toast(newToast, { autohide: true, delay: 5000 }).show();
+        }
+    });
+</script>
+

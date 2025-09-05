@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <title>@ViewBag.Title</title>
+    <link rel="shortcut icon" href="../Content/assets/img/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../Content/assets/plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/simple-calendar/simple-calendar.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/datatables/datatables.min.css">
+    <link rel="stylesheet" href="../Content/assets/css/bootstrap-datetimepicker.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fullcalendar/fullcalendar.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/summernote/dist/summernote-bs4.css">
+    <link rel="stylesheet" href="../Content/assets/css/style.css">
+    @RenderSection("head", required: false)
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="header">
+            <div class="header-left">
+                <a href="" class="logo">
+                    <img src="../Content/assets/img/logo.png" alt="Logo">
+                </a>
+                <a href="" class="logo logo-small">
+                    <img src="../Content/assets/img/logo-small.png" alt="Logo" width="30" height="30">
+                </a>
+            </div>
+            <a href="javascript:void(0);" id="toggle_btn">
+                <i class="fas fa-align-left"></i>
+            </a>
+            <div class="top-nav-search">
+                <form>
+                    <input type="text" class="form-control" placeholder="Search here">
+                    <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <a class="mobile_btn" id="mobile_btn">
+                <i class="fas fa-bars"></i>
+            </a>
+            <ul class="nav user-menu">
+
+
+                <li class="nav-item dropdown noti-dropdown">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <i class="far fa-bell"></i> <span class="badge badge-pill">3</span>
+                    </a>
+
+                </li>
+                <li class="nav-item dropdown has-arrow">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <span class="user-img"><img class="rounded-circle" src="../Content/assets/img/profiles/avatar-01.jpg" width="31" alt=""></span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="user-header">
+                            @*<div class="avatar avatar-sm">
+                                    <img src="../Content/assets/img/profiles/avatar-01.jpg" alt="User Image" class="avatar-img rounded-circle">
+                                </div>*@
+                            <div class="user-text">
+                                <h6>@Session["UserName"]</h6>
+                                <p class="text-muted mb-0">@Session["UserRole"]</p>
+                            </div>
+                        </div>
+                        <a class="dropdown-item">My Profile</a>
+                        @*<a class="dropdown-item" href="inbox.html">Inbox</a>*@
+                        <a href="@Url.Action("ChangePassword", "Teacher")">
+                            <i class="fas fa-key"></i> Change Password
+                        </a>
+                        <a class="dropdown-item" href="@Url.Action("Logout","Home")">Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-inner">
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul class="sidebar-menu list-unstyled mb-0">
+                        @if (ViewBag.AssignedMenus != null)
+                        {
+                            foreach (var item in ViewBag.AssignedMenus)
+                            {
+                                <li class="nav-item">
+                                    <a href="@item.Url" class="nav-link">
+                                        <i class="fa-solid fa-circle-dot me-2 sidebar-icon"></i>
+                                        <span class="sidebar-text">@item.display_name</span>
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="page-wrapper">
+            <div class="content container-fluid">
+
+                @RenderBody()
+
+            </div>
+            @*<footer>
+                    <p>Copyright © 2025 TTSPL. All Rights Reserved.</p>
+                </footer>*@
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../Content/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="../Content/assets/js/popper.min.js"></script>
+    <script src="../Content/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="../Content/assets/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/apexcharts.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/chart-data.js"></script>
+    <script src="../Content/assets/plugins/simple-calendar/jquery.simple-calendar.js"></script>
+    <script src="../Content/assets/plugins/datatables/datatables.min.js"></script>
+    <script src="../Content/assets/js/circle-progress.min.js"></script>
+    <script src="../Content/assets/js/moment.min.js"></script>
+    <script src="../Content/assets/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="../Content/assets/js/jquery-ui.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/fullcalendar.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/jquery.fullcalendar.js"></script>
+    <script src="../Content/assets/plugins/summernote/dist/summernote-bs4.min.js"></script>
+    <script src="../Content/assets/js/script.js"></script>
+    <script src="~/Content/assets/js/calander.js"></script>
+    <script src="~/Content/assets/js/simple-calendar.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            let currentUrl = window.location.href.toLowerCase();
+
+            function activateCurrentSubmenu() {
+                $(".submenu ul li a").each(function () {
+                    let linkUrl = $(this).attr("href").toLowerCase();
+
+                    if (currentUrl.includes(linkUrl)) {
+                        $(this).parent().addClass("active");
+                        let parentMenu = $(this).closest(".submenu");
+
+                        parentMenu.addClass("active open");
+                        parentMenu.find("ul").stop(true, true).slideDown(300);
+                    }
+                });
+            }
+
+            activateCurrentSubmenu();
+
+            $(".submenu > a").on("click", function (e) {
+                e.preventDefault();
+
+                let $parentMenu = $(this).closest(".submenu");
+                let $submenuList = $parentMenu.find("ul");
+
+                if ($submenuList.is(":animated")) return;
+
+                if ($parentMenu.hasClass("open")) {
+                    $parentMenu.removeClass("open active");
+                    $submenuList.stop(true, true).slideUp(300);
+                } else {
+                    $(".submenu").removeClass("open active").find("ul").stop(true, true).slideUp(300);
+                    $parentMenu.addClass("open active");
+                    $submenuList.stop(true, true).slideDown(300);
+                }
+            });
+
+            setTimeout(function () {
+                let activeMenu = $(".submenu.open");
+                if (activeMenu.length) {
+                    let scrollPosition = activeMenu.offset().top - 80;
+                    $("html, body").animate({ scrollTop: scrollPosition }, 500, "easeInOutCubic");
+                }
+            }, 200);
+        });
+    </script>
+
+
+</body>
+
+
+</html>
+
+<style>
+    .hover-bg:hover {
+        background-color: #f5f5f5;
+        transition: background-color 0.3s ease;
+    }
+
+    .dropdown-menu .dropdown-item i {
+        min-width: 20px;
+        text-align: center;
+        font-size: 1rem;
+    }
+</style>

@@ -1,0 +1,115 @@
+﻿@{
+    ViewBag.Title = "Assign Roll Number";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4">
+        <!-- Title -->
+        <h4 class="text-primary mb-4"><i class="fas fa-user-graduate"></i> Assign Roll Number</h4>
+
+        <div class="row">
+            <div class="col-md-4">
+                <label class="font-weight-bold">Class:</label>
+                <select id="classDropdown" class="form-control">
+                    <option value="">-- Select Class --</option>
+                    @foreach (var item in ViewBag.Classes)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="font-weight-bold">Section:</label>
+                <select id="sectionDropdown" class="form-control">
+                    <option value="">-- Select Section --</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="font-weight-bold">Select Order:</label>
+                <select id="sortOrderDropdown" class="form-control">
+                    <option value="ASC">Roll Number (Asc)</option>
+                    <option value="DESC">Roll Number (Desc)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Checkbox and Button Row -->
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <input type="checkbox" id="autoAssignCheckbox" class="mr-2" />
+                <label for="autoAssignCheckbox">Auto Assign</label>
+            </div>
+
+            <div class="col-md-6 text-right">
+                <button id="loadStudents" class="btn btn-primary px-4">
+                    <i class="fas fa-sync-alt"></i> Update
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student List -->
+    <div class="mt-4">
+        <div id="studentList">
+            @Html.Partial("_StudentListPartial", new List<School_Management.Models.StuAdmission>())
+        </div>
+    </div>
+</div>
+
+<!-- Include FontAwesome & Bootstrap for icons and styles -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function(){
+        // Load Sections Based on Selected Class
+        $("#classDropdown").change(function(){
+            var classId = $(this).val();
+            $("#sectionDropdown").html('<option value="">-- Loading Sections --</option>');
+
+            if (classId) {
+                $.ajax({
+                    url: '@Url.Action("GetSections", "AdmissionManager")',
+                    type: 'GET',
+                    data: { classId: classId },
+                    success: function(data){
+                        $("#sectionDropdown").html('<option value="">-- Select Section --</option>');
+                        $.each(data, function(index, section){
+                            $("#sectionDropdown").append('<option value="' + section.SectionId + '">' + section.SectionName + '</option>');
+                        });
+                    }
+                });
+            } else {
+                $("#sectionDropdown").html('<option value="">-- Select Section --</option>');
+            }
+        });
+
+        // Load Student List on Button Click
+        $("#loadStudents").click(function(){
+            var classId = $("#classDropdown").val();
+            var sectionId = $("#sectionDropdown").val();
+            var sortOrder = $("#sortOrderDropdown").val();
+            var autoAssign = $("#autoAssignCheckbox").is(":checked") ? 1 : 0;
+
+            if (classId && sectionId) {
+                $.ajax({
+                    url: '@Url.Action("StudentListPartial", "AdmissionManager")',
+                    type: 'GET',
+                    data: { classId: classId, sectionId: sectionId, order: sortOrder, autoAssign: autoAssign },
+                    success: function(data){
+                        $("#studentList").html(data);
+                    },
+                    error: function(xhr, status, error){
+                        console.log("Error: " + error);
+                        alert("Failed to load students. Check console for details.");
+                    }
+                });
+            } else {
+                alert("Please select both Class and Section.");
+            }
+        });
+    });
+</script>

@@ -1,0 +1,148 @@
+﻿
+@{
+    ViewBag.Title = "Teacher Assign";
+    Layout = "~/Views/Shared/TimeTableDashboard.cshtml";
+}
+
+
+
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header text-white text-center" style="background: teal;">
+            <h5 class="mb-0" style="font-weight: bold;">@ViewBag.Title</h5>
+        </div>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success" role="alert">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+    <div class="card-body">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger" role="alert">
+                @TempData["ErrorMessage"]
+            </div>
+        }
+
+        @using (Html.BeginForm("AssignTeacher", "TimeTable", FormMethod.Post))
+        {
+            <div class="row mb-3">
+
+                <div class="col-md-6">
+                    <label for="ClassId" class="form-label">Select Class</label>
+                    @Html.DropDownList("ClassId", (SelectList)ViewBag.ClassList, "Select Class", new { @class = "form-control", required = "required", onchange = "getSections(this.value)" })
+                </div>
+                <div class="col-md-6">
+                    <label for="section" class="form-label">Select Section</label>
+                    <select class="form-control" id="section" name="section">
+                        <option value="">Select Section</option>
+                    </select>
+                </div>
+
+
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <input type="hidden" id="SubjectId" name="SubjectId" />
+                    <label>Subject</label>
+
+
+                    <select id="SubjectDropdown" name="Subject" class="form-control" required>
+                        <option value="">-- Select Subject --</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="TeacherId" class="form-label">Select Teacher</label>
+                    <select id="TeacherId" name="TeacherId" class="form-control" required>
+                        <option value="" disabled selected>-- Select Teacher --</option>
+                        @foreach (var teacher in (List<SelectListItem>)ViewData["TeacherList"])
+                        {
+                            <option value="@teacher.Value">@teacher.Text</option>
+                        }
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="IsClassTeacher" name="IsClassTeacher" value="true">
+                <label class="form-check-label" for="IsClassTeacher">Assign as Class Teacher</label>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Assign Teacher</button>
+            </div>
+        }
+    </div>
+    </div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+
+ $(document).ready(function () {
+    $("#ClassId").change(function () {
+        var classId = $(this).val(); 
+        var className = $("#ClassId option:selected").text(); 
+
+        $("#ClassName").val(className); 
+
+        if (className) {
+            $.ajax({
+                url: '@Url.Action("GetSubjectsByClass", "TimeTable")', 
+                type: "GET",
+                data: { className: className }, 
+                success: function (data) {
+                    console.log("Subjects Data: ", data);
+
+                    $("#SubjectDropdown").empty(); 
+                    $("#SubjectDropdown").append('<option value="">-- Select Subject --</option>'); 
+
+                    if (data.message) {
+                        console.warn(data.message); 
+                    } else {
+                        $.each(data, function (index, item) {
+                            var subjectText = item.subjectname + " (" + item.ptype + ")";
+                            $("#SubjectDropdown").append('<option value="' + item.SubjectID + '">' + subjectText + '</option>');
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching subjects: ", error);
+                }
+            });
+        } else {
+            $("#SubjectDropdown").empty();
+            $("#SubjectDropdown").append('<option value="">-- Select Subject --</option>');
+        }
+    });
+
+    $("#SubjectDropdown").change(function () {
+        var selectedSubjectID = $(this).val();
+        $("#SubjectId").val(selectedSubjectID);  
+    });
+});
+
+
+    </script>
+    <script>
+function getSections(classId) {
+    $.ajax({
+        url: '@Url.Action("GetSectionsByClassId2", "TimeTable")',
+        type: 'POST',
+        data: { classId: classId },
+        success: function (data) {
+            var sectionDropdown = $('#section');
+            sectionDropdown.empty();
+            sectionDropdown.append('<option value="">Select Section</option>');
+            $.each(data, function (index, section) {
+                sectionDropdown.append('<option value="' + section.SectionId + '">' + section.SectionName + '</option>');
+            });
+        }
+    });
+}
+    </script>

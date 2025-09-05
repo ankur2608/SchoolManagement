@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <title>@ViewBag.Title</title>
+    <link rel="shortcut icon" href="../Content/assets/img/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../Content/assets/plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/simple-calendar/simple-calendar.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/datatables/datatables.min.css">
+    <link rel="stylesheet" href="../Content/assets/css/bootstrap-datetimepicker.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fullcalendar/fullcalendar.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/summernote/dist/summernote-bs4.css">
+    <link rel="stylesheet" href="../Content/assets/css/style.css">
+    <script src="path/to/your/script.js" defer></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    @RenderSection("head", required: false)
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="header">
+            <div class="header-left">
+                <a href="" class="logo">
+                    <img src="~/Content/assets/img/lips2.png" alt="Logo" Style="width: 180px">
+                </a>
+                <a href="" class="logo logo-small">
+                    <img src="~/Content/assets/img/LIPS.png" alt="Logo" width="30" height="30">
+                </a>
+            </div>
+            <a href="javascript:void(0);" id="toggle_btn">
+                <i class="fas fa-align-left"></i>
+            </a>
+            <div class="top-nav-search">
+                <form>
+                    <input type="text" class="form-control" placeholder="Search here">
+                    <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <a class="mobile_btn" id="mobile_btn">
+                <i class="fas fa-bars"></i>
+            </a>
+            <ul class="nav user-menu">
+
+
+                @*<li class="nav-item dropdown">
+                        <a href="#" class="dropdown-toggle nav-link d-flex align-items-center" data-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-th-large mr-1"></i>
+                            <span class="font-weight-semibold">Dashboards</span>
+                            <i class="fas ml-1 small text-muted"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in rounded border-0 p-2" style="min-width: 250px;">
+                            <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Admin")">
+                                <i class="fas fa-chart-line text-primary mr-2"></i> Admin Dashboard
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Timetable")">
+                                <i class="fas fa-calendar-alt text-success mr-2"></i> TimeTable
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Stock")">
+                                <i class="fas fa-boxes text-warning mr-2"></i> Stock
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","AdmissionManager")">
+                                <i class="fas fa-user-plus text-info mr-2"></i> Admission Manager
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center rounded py-2 px-3 hover-bg" href="@Url.Action("Dashboard","FeeManagement")">
+                                <i class="fas fa-money-bill-wave text-danger mr-2"></i> Fee Management
+                            </a>
+                        </div>
+                    </li>*@
+                <li class="nav-item dropdown noti-dropdown">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <i class="far fa-bell"></i> <span class="badge badge-pill">3</span>
+                    </a>
+                    <div class="dropdown-menu notifications">
+                        <div class="topnav-dropdown-header">
+                            <span class="notification-title">Notifications</span>
+                            <a href="javascript:void(0)" class="clear-noti"> Clear All </a>
+                        </div>
+
+
+                    </div>
+                </li>
+                <li class="nav-item dropdown has-arrow user-info">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <span class="user-img">
+                            <img class="rounded-circle" src="@ViewBag.TeacherPhoto" width="31" alt="User Image">
+                        </span>
+                        <span class="user-name">
+                            @{
+                                string userName = Session["UserName"] != null ? Session["UserName"].ToString() : "Guest";
+                            }
+                            @userName
+                        </span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="user-text text-center">
+                            <p class="text-muted mb-0" style="font-size: 16px; font-weight: bold;">Role: @Session["UserRole"]</p>
+                        </div>
+                        <a class="dropdown-item" href="@Url.Action("LibrarianProfile","Library")">My Profile</a>
+                        <a class="dropdown-item" href="@Url.Action("Logout","Home")">Logout</a>
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+        <div class="sidebar" id="sidebar" style="background: linear-gradient(145deg, #1e3c72, #2a5298); color: white;">
+            <div class="sidebar-inner slimscroll">
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul class="pt-3">
+                        <li class="menu-title text-white" style="font-weight: bold;">
+                            <span><i class="fas fa-th-large me-2"></i> Main Menu</span>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("LibraryDashboard","Library")" class="active text-white">
+                                <i class="fas fa-home me-2"></i><span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <!-- Book Management -->
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-book me-2"></i> <span> Book Management </span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("AddNewBook","Library")"><i class="fas fa-plus-circle me-2 text-primary"></i>Add Books</a></li>
+                                <li><a href="@Url.Action("BookList","Library")"><i class="fas fa-book-open me-2 text-primary"></i>View Books</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Library Management -->
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-university me-2"></i> <span> Library Management </span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("SingleIssue","Library")"><i class="fas fa-arrow-right me-2 text-warning"></i>Single Book Issue</a></li>
+                                <li><a href="@Url.Action("SingleReturn","Library")"><i class="fas fa-undo-alt me-2 text-info"></i>Single Book Return</a></li>
+                                <li><a href="@Url.Action("BulkBookIssue","Library")"><i class="fas fa-tasks me-2 text-success"></i>Bulk Book Issue</a></li>
+                                <li><a href="@Url.Action("RapidReturn","Library")"><i class="fas fa-redo me-2 text-danger"></i>Bulk Return</a></li>
+                                <li><a href="@Url.Action("BookIssueMembers","Library")"><i class="fas fa-user-graduate me-2 text-light"></i>Issued Student List</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-wrapper">
+            <div class="content container-fluid">
+
+                @RenderBody()
+
+            </div>
+            <footer>
+                <p>Copyright © 2025 TTSPL.</p>
+            </footer>
+        </div>
+    </div>
+    @RenderSection("Scripts", required: false)
+    <script src="../Content/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="../Content/assets/js/popper.min.js"></script>
+    <script src="../Content/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="../Content/assets/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/apexcharts.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/chart-data.js"></script>
+    <script src="../Content/assets/plugins/simple-calendar/jquery.simple-calendar.js"></script>
+    <script src="../Content/assets/js/calander.js"></script>
+    <script src="../Content/assets/plugins/datatables/datatables.min.js"></script>
+    <script src="../Content/assets/js/circle-progress.min.js"></script>
+    <script src="../Content/assets/js/moment.min.js"></script>
+    <script src="../Content/assets/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="../Content/assets/js/jquery-ui.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/fullcalendar.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/jquery.fullcalendar.js"></script>
+    <script src="../Content/assets/plugins/summernote/dist/summernote-bs4.min.js"></script>
+    <script src="../Content/assets/js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+
+
+</body>
+</html>
+
+<style>
+
+
+    body {
+        user-select: none;
+        cursor: default;
+    }
+    .sidebar-menu ul li a {
+        color: white;
+        font-weight: 500;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        transition: all 0.3s ease;
+        text-decoration: none !important;
+    }
+
+        .sidebar-menu ul li a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            padding-left: 25px;
+        }
+
+    .sidebar-menu .submenu ul li a {
+        color: #f0f0f0;
+        padding: 8px 40px;
+        font-size: 14px;
+        text-decoration: none !important;
+    }
+
+        .sidebar-menu .submenu ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+
+</style>
+
+
+
+<style>
+    .hover-bg:hover {
+        background-color: #f5f5f5;
+        transition: background-color 0.3s ease;
+    }
+
+    .dropdown-menu .dropdown-item i {
+        min-width: 20px;
+        text-align: center;
+        font-size: 1rem;
+    }
+</style>

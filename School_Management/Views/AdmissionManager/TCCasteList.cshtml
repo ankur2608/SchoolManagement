@@ -1,0 +1,46 @@
+﻿@model IEnumerable<School_Management.Models.TCCaste>
+
+<div class="container py-4">
+    <h3 class="text-primary mb-4">TC Caste List</h3>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr class="bg-primary text-white">
+                <th>ID</th>
+                <th>Caste Name</th>
+                <th>Created Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@item.CasteName</td>
+                    @*<td>@item.CreatedDate.ToString("dd-MMM-yyyy")</td>*@
+                    <td>
+                        <a href="#" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                        <a href="#" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="@Url.Action("DefineTCCaste", "TCCaste")" class="btn btn-success px-4"><i class="fas fa-plus"></i> Add New</a>
+</div>
+
+<!-- Bootstrap & FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+

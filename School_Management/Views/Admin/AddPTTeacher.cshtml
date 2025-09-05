@@ -1,0 +1,213 @@
+﻿@model School_Management.Models.TchngStfDetail
+
+@{
+    ViewBag.Title = "AddPTTeacher";
+}
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Add PT Teachers</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Teachers","Teacher")"> Teachers</a></li>
+                <li class="breadcrumb-item active">Add PT Teachers</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+
+                @using (Html.BeginForm("AddPTTeacher", "Admin", FormMethod.Post))
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Basic Details</span></h5>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Name</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.name, new { @class = "form-control", @required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Email</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.email, new { @class = "form-control", @type = "email", @required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Father's Name</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.father_name, new { @class = "form-control", @required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Gender</label><span class="text-danger">*</span>
+                                @Html.DropDownListFor(m => m.gender, new SelectList(new[] { "Male", "Female", "Others" }), "Select Gender", new { @class = "form-control", @required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Date of Birth</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.dob, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", @required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Mobile</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.mobileno, new { @class = "form-control", @type = "tel", @maxlength = "10", @required = "required", @oninput = "this.value = this.value.replace(/[^0-9]/g, '')" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Aadhar</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.aadhar, new { @class = "form-control", @maxlength = "12", id = "aadhar", @required = "required" })
+                                <span class="text-danger" id="aadharError"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>PAN</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.pan, new { @class = "form-control", @maxlength = "10", id = "pan", @required = "required" })
+                                <span class="text-danger" id="panError"></span>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Joining Date</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.dateofappoint, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", @required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Qualification</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.qualification, new { @class = "form-control", @required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Experience</label>
+                                <div class="d-flex">
+                                    <input type="number" class="form-control" placeholder="Years" id="expYears" name="expYears" min="0" max="99" />
+                                    <input type="number" class="form-control ml-2" placeholder="Months" id="expMonths" name="expMonths" min="0" max="11" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="category">Category</label><span class="text-danger">*</span>
+                                <select class="form-control" id="category" name="category">
+                                    <option value="">Select Category</option>
+                                    <option value="General">General</option>
+                                    <option value="SC/ST">SC/ST</option>
+                                    <option value="OBC">OBC</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Address</span></h5>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label>Full Address</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.address, new { @class = "form-control", @required = "required" })
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>State</label><span class="text-danger"></span><span class="text-danger"></span>
+                                @Html.DropDownList("State", ViewBag.States as List<SelectListItem>, "Select State", new { @class = "form-control", @id = "stateDropdown", @required = "required" })
+                            </div>
+
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>District</label><span class="text-danger"></span><span class="text-danger"></span>
+                                <select id="districtDropdown" name="city" class="form-control" required>
+                                    <option value="">Select District</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Zip Code</label><span class="text-danger">*</span>
+                                @Html.TextBoxFor(m => m.pincode, new { @class = "form-control", @maxlength = "6", @oninput = "this.value = this.value.replace(/[^0-9]/g, '')", @required = "required" })
+
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label for="country">Country</label><span class="text-danger">*</span>
+                                <select class="form-control" id="country" name="country">
+                                    <option value="">Select Country</option>
+                                    <option value="India">India</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $("#stateDropdown").change(function () {
+            var StateName = $(this).val(); // Get the selected state name
+            if (StateName) {
+                $.ajax({
+                    url: '@Url.Action("GetDistricts", "Teacher")',
+                    type: "GET",
+                    data: { StateName: StateName },
+                    success: function (data) {
+                        var districtDropdown = $("#districtDropdown");
+                        districtDropdown.empty();
+                        districtDropdown.append('<option value="">Select District</option>');
+                        $.each(data, function (index, item) {
+                            districtDropdown.append($('<option></option>').val(item.Value).text(item.Text));
+                        });
+                    }
+                });
+            } else {
+                $("#districtDropdown").empty().append('<option value="">Select District</option>');
+            }
+        });
+    });
+</script>

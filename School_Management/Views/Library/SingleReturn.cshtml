@@ -1,0 +1,331 @@
+﻿@using School_Management.Models
+
+@{
+    ViewBag.Title = "SingleReturn";
+    Layout = "~/Views/Shared/LibraryDashboard.cshtml";
+}
+
+<div class="container mt-2">
+    <div class="card-header text-white text-center rounded-top" style="background: linear-gradient(145deg, #1e3c72, #2a5298); border-radius: 15px 15px 0 0; box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1); padding: 15px 15px;">
+        <h3 class="font-weight-bold display-4" style="text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5); letter-spacing: 2px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 30px;">
+            BOOK RETURN
+        </h3>
+    </div>
+    <div class="row">
+        <div class="col-md-3">
+            <br />
+            <div class="card p-3 shadow-lg text-center" style="display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 15px; height: auto; min-height: 300px;">
+                <!-- Profile Picture Section -->
+                <div class="card-body" style="padding: 0;">
+                    <img id="student-photo" src="@(ViewBag.StudentPhoto != null ? ViewBag.StudentPhoto : Url.Content("~/Content/assets/img/passport.png"))" class="img-fluid rounded-circle" alt="Profile Picture" style="width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 4px solid #f1f1f1;">
+                </div>
+
+                <!-- Student Information Section -->
+                <div class="card-body" style="text-align: left; width: auto; padding: 10px 0; color: #333;">
+                    <table class="table table-sm table-borderless" style="font-size: 16px; width: auto; margin: 0 auto;">
+                        <tbody>
+                            <tr>
+                                <td><strong>Name</strong></td>
+                                <td>@(ViewBag.StudentName ?? "Not Available")</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Class:</strong></td>
+                                <td>@(ViewBag.StudentClass ?? "Not Available")</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Section:</strong></td>
+                                <td>@(ViewBag.StudentSection ?? "Not Available")</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Address:</strong></td>
+                                <td>@(ViewBag.StudentAddress ?? "Not Available")</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Phone:</strong></td>
+                                <td>@(ViewBag.StudentPhone ?? "Not Available")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <br />
+            <div class="card p-3">
+                <div class="row">
+                    <div class="col-md-5">
+                        <label for="ClassName" class="form-label">Class</label>
+                        @Html.DropDownList("ClassName", (SelectList)ViewBag.ClassList, "Select Class",
+                                 new { @class = "form-control", required = "required" })
+                    </div>
+                    <div class="col-md-5">
+                        <label for="SearchStudent" class="form-label">Search Student</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Enter Name / RollNo " id="SearchStudent"
+                                   value="@ViewBag.SearchTerm" />
+                            <button type="button" class="btn btn-info" onclick="searchStudents()">Go</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-3 mt-3">
+                <h5>Issue Book Details</h5>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label for="ReturnedDate" class="form-label">Returned Date</label>
+                        <input type="date" class="form-control" id="ReturnedDate" />
+                    </div>
+                    <div class="col-md-3">
+                        <label for="ReissueDate" class="form-label">Reissue Date</label>
+                        <input type="date" class="form-control" id="ReissueDate" />
+                    </div>
+                    <div class="col-md-3">
+                        <label for="DueDate" class="form-label">Due Date</label>
+                        <input type="date" class="form-control" id="DueDate" />
+                    </div>
+                </div>
+
+                @if (ViewBag.PagedBooks != null && (ViewBag.PagedBooks as List<IssuedBookDTO>).Count > 0)
+                {
+                    <table class="table table-bordered mt-3" id="booksTable">
+                        <thead>
+                            <tr>
+                                <th>Book Name</th>
+                                <th>Issue Date</th>
+                                <th>Expected Return Date</th>
+                                <th>Select</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var book in ViewBag.PagedBooks as List<IssuedBookDTO>)
+                            {
+                                <tr>
+                                    <td>@book.BookName</td>
+                                    <td>
+                                        @(book.Issue_Date.HasValue ? book.Issue_Date.Value.ToString("yyyy-MM-dd") : "Not Available")
+                                    </td>
+                                    <td>
+                                        @(book.Due_Date.HasValue ? book.Due_Date.Value.ToString("yyyy-MM-dd") : "Not Available")
+                                    </td>
+                                    <td>
+                                        <input type="radio" class="book-radio" name="selectedBook" data-book-id="@book.BookId" />
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <!-- Pagination for Issued Books -->
+                    <div class="pagination-container">
+                        <ul class="pagination justify-content-center">
+                            @if (ViewBag.CurrentPage > 1)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" href="@Url.Action("SingleReturn", new { className = ViewBag.ClassName, searchTerm = ViewBag.SearchTerm, page = ViewBag.CurrentPage - 1 })">Previous</a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#">Previous</a>
+                                </li>
+                            }
+
+                            <li class="page-item disabled">
+                                <span class="page-link">Page @ViewBag.CurrentPage of @ViewBag.TotalPages</span>
+                            </li>
+
+                            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" href="@Url.Action("SingleReturn", new { className = ViewBag.ClassName, searchTerm = ViewBag.SearchTerm, page = ViewBag.CurrentPage + 1 })">Next</a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#">Next</a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center mt-3 p-4 bg-light rounded shadow-sm" style="border: 1px solid #dee2e6;">
+                        <h5 class="text-muted" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 18px;">
+                            📚 No Books Issued
+                        </h5>
+                        <p class="text-muted" style="font-size: 14px;">
+                            No issued books found for this student.
+                        </p>
+                    </div>
+                }
+
+                <div class="row mt-3">
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-info mt-3" type="button" onclick="returnBook()">Return Book</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-warning mt-3" type="button" onclick="reissueBook()">Reissue Book</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-secondary mt-3" onclick="resetForm()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .thead-custom {
+                    background-color: #4B0082;
+                    color: #fff;
+                    font-weight: bold;
+                }
+
+                .table thead th {
+                    border-top: 1px solid #dee2e6;
+                    border-bottom: 2px solid #007bff;
+                    background-color: #4B0082;
+                    color: #ffffff;
+                }
+
+                .table tbody tr:hover {
+                    background-color: #FFD700;
+                }
+
+                .table tbody tr {
+                    transition: background-color 0.3s ease;
+                }
+
+                .table th, .table td {
+                    vertical-align: middle;
+                    padding: 12px 15px;
+                }
+            </style>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = function () {
+        var today = new Date().toISOString().split('T')[0];
+        document.getElementById('ReturnedDate').value = today;
+        document.getElementById('ReissueDate').value = today;
+
+        var DueDate = new Date();
+        DueDate.setDate(DueDate.getDate() + 7);
+        document.getElementById('DueDate').value = DueDate.toISOString().split('T')[0];
+
+        document.getElementById('DueDate').readOnly = true;
+
+        // Show alert if no student is found
+        var errorMessage = '@ViewBag.ErrorMessage';
+        if (errorMessage) {
+            alert(errorMessage);
+        }
+    }
+</script>
+
+<script>
+    function resetForm() {
+        location.reload();
+    }
+
+    function searchStudents() {
+        var searchTerm = $("#SearchStudent").val();
+        var className = $('#ClassName option:selected').text();
+
+        // Check if a class is selected
+        if (!className || className === "Select Class") {
+            alert("Please select a class to search for a student.");
+            return;
+        }
+
+        if (searchTerm) {
+            window.location.href = 'SingleReturn?className=' + className + '&searchTerm=' + searchTerm;
+            var classDropdown = $("#ClassName");
+            var selectedClass = classDropdown.find("option:selected");
+            selectedClass.remove();
+        } else {
+            alert("Please enter a name or roll number to search.");
+        }
+    }
+
+    function reissueBook() {
+        var selectedBook = $("input[name='selectedBook']:checked");
+
+        if (selectedBook.length === 0) {
+            alert("Please select a book to reissue.");
+            return;
+        }
+
+        var bookId = selectedBook.data("book-id");
+        var rollNo = "@ViewBag.StudentId";
+
+        var newIssueDate = $("#ReissueDate").val();
+        var newDueDate = $("#DueDate").val();
+
+        if (!newIssueDate || !newDueDate) {
+            alert("Please provide both Issue Date and Due Date.");
+            return;
+        }
+
+        $.ajax({
+            url: 'ReissueBook',
+            type: 'POST',
+            data: {
+                bookId: bookId,
+                rollNo: rollNo,
+                newIssueDate: newIssueDate,
+                newDueDate: newDueDate
+            },
+            success: function (response) {
+                if (response.success) {
+                    alert(response.message);
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            },
+            error: function (error) {
+                console.log("Error reissuing book:", error);
+            }
+        });
+    }
+
+    function returnBook() {
+        var selectedBook = $("input[name='selectedBook']:checked");
+
+        if (selectedBook.length === 0) {
+            alert("Please select a book to return.");
+            return;
+        }
+
+        var bookId = selectedBook.data("book-id");
+        var rollNo = "@ViewBag.StudentId";
+        var returnedDate = $("#ReturnedDate").val();
+
+        $.ajax({
+            url: 'BookReturn',
+            type: 'POST',
+            data: {
+                bookId: bookId,
+                rollNo: rollNo,
+                returnedDate: returnedDate
+            },
+            success: function (response) {
+                if (response.success) {
+                    alert(response.message);
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            },
+            error: function (error) {
+                console.log("Error returning book:", error);
+            }
+        });
+    }
+</script>

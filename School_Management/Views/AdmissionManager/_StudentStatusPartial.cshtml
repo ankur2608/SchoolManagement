@@ -1,0 +1,73 @@
+﻿@model List<School_Management.Models.StuAdmission>
+
+<div id="studentListContainer">
+    @if (Model.Any())
+    {
+        <table class="table table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Section</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in Model)
+                {
+                    <tr data-id="@student.roll_no">
+                        <td>@student.ClassRollNo</td>
+                        <td>@student.Name</td>
+                        <td>@student.Class</td>
+                        <td>@student.section</td>
+                        <td>
+                            <select class="form-control status-dropdown">
+                                <option value="true" @(student.IsActiveStatus ? "selected" : "")>Active</option>
+                                <option value="false" @(!student.IsActiveStatus ? "selected" : "")>Inactive</option>
+                            </select>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <button id="saveStatusBtn" class="btn btn-primary">Save Changes</button>
+    }
+    else
+    {
+        <div class="alert alert-warning">No students found.</div>
+    }
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+   $(document).on("click", "#saveStatusBtn", function () {
+    var students = [];
+
+    $("#studentListContainer tbody tr").each(function () {
+        var rollNo = $(this).data("id");
+        var status = $(this).find(".status-dropdown").val();
+
+        students.push({ roll_no: rollNo, IsActiveStatus: status === "true" });
+    });
+
+    $.ajax({
+        url: '@Url.Action("UpdateStatus", "AdmissionManager")',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({ studentStatuses: students }),
+        success: function (response) {
+            if (response.success) {
+                alert("Student statuses updated successfully!");
+            } else {
+                alert("Error updating statuses.");
+            }
+        },
+        error: function () {
+            alert("Request failed. Please check the console for errors.");
+        }
+    });
+});
+</script>
+

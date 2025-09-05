@@ -1,0 +1,27 @@
+﻿@model List<School_Management.Models.Caste>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-warning">No castes available.</div>
+}
+else
+{
+    <table class="table table-bordered mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Caste Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@item.CasteName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

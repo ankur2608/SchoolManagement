@@ -1,0 +1,124 @@
+﻿@{
+    ViewBag.Title = "Assign Teacher";
+}
+
+<h2 class="text-center text-primary mt-4">Assign Teacher to Class</h2>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<div class="card shadow-lg p-4 mb-5" style="max-width: 600px; margin: 0 auto;">
+    <div class="card-body">
+        @using (Html.BeginForm("AssignTeacher", "Teacher", FormMethod.Post))
+        {
+            <div class="form-group mb-3">
+                <label for="TeacherId" class="form-label">Select Teacher</label>
+                <select id="TeacherId" name="TeacherId" class="form-control" required>
+                    <option value="" disabled selected>-- Select Teacher --</option>
+                    @foreach (var teacher in (List<SelectListItem>)ViewData["TeacherList"])
+                    {
+                        <option value="@teacher.Value">@teacher.Text</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="ClassId" class="form-label">Select Class</label>
+                <input type="hidden" name="ClassName" id="ClassName" />
+                <select id="ClassId" name="ClassId" class="form-control" required>
+                    <option value="" disabled selected>-- Select Class --</option>
+                    @foreach (var classItem in (List<SelectListItem>)ViewData["ClassList"])
+                    {
+                        <option value="@classItem.Value">@classItem.Text</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Subject Dropdown -->
+            <div class="form-group mb-3">
+                <input type="hidden" name="SubjectID" id="SubjectID" />
+                <label>Subject</label>
+
+                <select id="SubjectDropdown" name="Subject" class="form-control shadow-sm" required>
+                    <option value="">-- Select Subject --</option>
+                </select>
+            </div>
+
+
+            <!-- Section Dropdown -->
+            <div class="form-group mb-3">
+                <label for="Section" class="form-label">Select Section</label>
+                <select id="Section" name="Section" class="form-control" required>
+                    <option value="" disabled selected>-- Select Section --</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                    <option value="E">E</option>
+                </select>
+            </div>
+
+            <!-- Class Teacher Checkbox -->
+            <div class="form-check mb-4">
+                <input type="checkbox" class="form-check-input" id="IsClassTeacher" name="IsClassTeacher" value="true">
+                <label class="form-check-label" for="IsClassTeacher">Assign as Class Teacher</label>
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Assign Teacher</button>
+            </div>
+        }
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+   $(document).ready(function () {
+    $("#ClassId").change(function () {
+        var classId = $(this).val();
+        var className = $("#ClassId option:selected").text(); 
+
+        $("#ClassName").val(className);
+
+        if (className) {
+            $.ajax({
+                url: '@Url.Action("GetSubjectsByClass", "Admin")',
+                type: "GET",
+                data: { className: className }, 
+                success: function (data) {
+                    console.log("Subjects Data: ", data);
+
+                    $("#SubjectDropdown").empty(); 
+                    $("#SubjectDropdown").append('<option value="">-- Select Subject --</option>'); 
+
+                    if (data.message) {
+                        console.warn(data.message); 
+                    } else {
+                        $.each(data, function (index, item) {
+                            var subjectText = item.subjectname + " (" + item.ptype + ")";
+                            $("#SubjectDropdown").append('<option value="' + item.SubjectID + '">' + subjectText + '</option>');
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching subjects: ", error);
+                }
+            });
+        } else {
+            $("#SubjectDropdown").empty();
+            $("#SubjectDropdown").append('<option value="">-- Select Subject --</option>');
+        }
+    });
+
+    $("#SubjectDropdown").change(function () {
+        var selectedSubjectID = $(this).val();
+        $("#SubjectID").val(selectedSubjectID);
+    });
+});
+
+</script>

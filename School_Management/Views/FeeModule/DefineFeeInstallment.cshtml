@@ -1,0 +1,156 @@
+﻿@model School_Management.Models.FeeInstallment
+@{
+    ViewBag.Title = "Define Fee Installment";
+    var currentYear = DateTime.Now.Year;
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="container mt-4">
+    <h3 class="mb-4">🗓️ Define Fee Installment</h3>
+
+    <!-- Toast -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1060;">
+        @if (TempData["Message"] != null)
+        {
+            string toastClass = "bg-danger";
+            string icon = "❌";
+            if ((TempData["MessageType"] as string)?.ToLower() == "success")
+            {
+                toastClass = "bg-success";
+                icon = "✅";
+            }
+            <div class="toast align-items-center text-white @toastClass border-0 show" role="alert" id="toastMessage">
+                <div class="d-flex">
+                    <div class="toast-body">@icon @TempData["Message"]</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>
+        }
+    </div>
+
+    @using (Html.BeginForm("DefineFeeInstallment", "FeeModule", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.InstallmentName)
+                @Html.TextBoxFor(m => m.InstallmentName, new { @class = "form-control", placeholder = "e.g. April" })
+                @Html.ValidationMessageFor(m => m.InstallmentName, "", new { @class = "text-danger" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.InstallmentPrintName)
+                @Html.TextBoxFor(m => m.InstallmentPrintName, new { @class = "form-control", placeholder = "e.g. April" })
+                @Html.ValidationMessageFor(m => m.InstallmentPrintName, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.PreferenceNo)
+                @Html.TextBoxFor(m => m.PreferenceNo, new { @class = "form-control", type = "number", min = "1" })
+                @Html.ValidationMessageFor(m => m.PreferenceNo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Due On -->
+        <div class="mt-4">
+            <label class="form-label fw-bold">Due On Date</label>
+            <div class="row g-3">
+                <div class="col-md-2">
+                    @Html.DropDownListFor(m => m.DueOnYear, new SelectList(Enumerable.Range(currentYear, 10)), "-- Year --", new { @class = "form-control", id = "DueOnYear" })
+                </div>
+                <div class="col-md-3">
+                    @Html.DropDownListFor(m => m.DueOnMonth, new SelectList(System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.MonthNames.Where(m => !string.IsNullOrEmpty(m))), "-- Month --", new { @class = "form-control", id = "DueOnMonth" })
+                </div>
+                <div class="col-md-2">
+                    @Html.DropDownListFor(m => m.DueOnDay, new SelectList(Enumerable.Range(1, 31)), "-- Day --", new { @class = "form-control", id = "DueOnDay" })
+                </div>
+            </div>
+            @Html.HiddenFor(m => m.DueOnDate, new { @id = "DueOnDate" })
+        </div>
+
+        <!-- Due -->
+        <div class="mt-4">
+            <label class="form-label fw-bold">Due Date</label>
+            <div class="row g-3">
+                <div class="col-md-2">
+                    @Html.DropDownListFor(m => m.DueYear, new SelectList(Enumerable.Range(currentYear, 10)), "-- Year --", new { @class = "form-control", id = "DueYear" })
+                </div>
+                <div class="col-md-3">
+                    @Html.DropDownListFor(m => m.DueMonth, new SelectList(System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.MonthNames.Where(m => !string.IsNullOrEmpty(m))), "-- Month --", new { @class = "form-control", id = "DueMonth" })
+                </div>
+                <div class="col-md-2">
+                    @Html.DropDownListFor(m => m.DueDay, new SelectList(Enumerable.Range(1, 31)), "-- Day --", new { @class = "form-control", id = "DueDay" })
+                </div>
+            </div>
+            @Html.HiddenFor(m => m.DueDate, new { @id = "DueDate" })
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary me-2">💾 Save Installment</button>
+            <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#installmentModal" id="loadInstallmentsBtn">📄 Show Installments</button>
+        </div>
+    }
+
+    <!-- Modal -->
+    <div class="modal fade" id="installmentModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content shadow">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Defined Installments</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="installmentTableContainer">
+                    <div class="text-center text-muted">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateDueDateFields(prefix) {
+        const year = $(`#${prefix}Year`).val();
+        const monthName = $(`#${prefix}Month`).val();
+        const day = $(`#${prefix}Day`).val();
+
+        if (year && monthName && day) {
+            const monthIndex = new Date(`${monthName} 1, 2000`).getMonth() + 1;
+            const formattedDate = `${year}-${String(monthIndex).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            $(`#${prefix}Date`).val(formattedDate);
+        }
+    }
+
+    $(function () {
+        $('#DueYear, #DueMonth, #DueDay').on('change', () => updateDueDateFields('Due'));
+        $('#DueOnYear, #DueOnMonth, #DueOnDay').on('change', () => updateDueDateFields('DueOn'));
+
+        $('#loadInstallmentsBtn').click(() => {
+            $('#installmentTableContainer').html('<div class="text-center">🔄 Loading...</div>');
+            $.get('@Url.Action("GetFeeInstallments", "FeeModule")', data => {
+                $('#installmentTableContainer').html(data);
+            }).fail(() => {
+                $('#installmentTableContainer').html('<div class="text-danger">❌ Failed to load data.</div>');
+            });
+        });
+
+        const toast = document.getElementById('toastMessage');
+        if (toast) new bootstrap.Toast(toast, { delay: 3000 }).show();
+    });
+</script>
+
+<style>
+    label {
+        font-weight: 600;
+    }
+
+    .form-control {
+        border-radius: 0.375rem;
+    }
+
+    .btn {
+        font-weight: 600;
+    }
+</style>

@@ -1,0 +1,112 @@
+﻿@{
+    ViewBag.Title = "Assign Amount Group";
+}
+
+<h3 class="mb-4">Assign Amount to Fee Heads</h3>
+
+<div class="row mb-3">
+    <div class="col-md-4">
+        <label class="form-label">Fee Group</label>
+        <select id="feeGroup" class="form-select">
+            <option value="">-- Select Group --</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Installment</label>
+        <select id="installment" class="form-select">
+            <option value="">-- Select Installment --</option>
+        </select>
+    </div>
+</div>
+
+<div id="feeHeadsSection" class="mt-4 d-none">
+    <form id="amountForm">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>Fee Head</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody id="feeHeadsTableBody"></tbody>
+        </table>
+        <button type="submit" class="btn btn-success">Save</button>
+    </form>
+</div>
+
+<div id="statusMsg" class="mt-3"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(function () {
+        loadFeeGroups();
+
+        $('#feeGroup').change(function () {
+            const groupId = $(this).val();
+            $('#installment').html('<option value="">-- Select Installment --</option>');
+            $('#feeHeadsSection').addClass('d-none');
+            if (groupId) loadInstallments(groupId);
+        });
+
+        $('#installment').change(function () {
+            const groupId = $('#feeGroup').val();
+            const installmentId = $(this).val();
+            if (groupId && installmentId) loadFeeHeads(groupId, installmentId);
+        });
+
+        $('#amountForm').submit(function (e) {
+            e.preventDefault();
+            const groupId = $('#feeGroup').val();
+            const installmentId = $('#installment').val();
+
+            const amounts = [];
+            $('#feeHeadsTableBody tr').each(function () {
+                const headId = $(this).data('id');
+                const amount = parseFloat($(this).find('input').val()) || 0;
+                amounts.push({ FeeHeadId: headId, Amount: amount });
+            });
+
+            $.ajax({
+                type: 'POST',
+                url: '/FeeModule/SaveFeeAmounts',
+                data: JSON.stringify({ groupId, installmentId, amounts }),
+                contentType: 'application/json',
+                success: function (res) {
+                    $('#statusMsg').html(`<div class="alert alert-success">${res.message}</div>`);
+                },
+                error: function () {
+                    $('#statusMsg').html(`<div class="alert alert-danger">Error saving data.</div>`);
+                }
+            });
+        });
+
+        function loadFeeGroups() {
+            $.get('/FeeModule/GetFeeGroups', function (data) {
+                $('#feeGroup').append(data.map(g => `<option value="${g.GroupId}">${g.GroupName}</option>`));
+            });
+        }
+
+        function loadInstallments(groupId) {
+            $.get(`/FeeModule/GetInstallments?groupId=${groupId}`, function (data) {
+                $('#installment').append(data.map(i => `<option value="${i.InstallmentId}">${i.InstallmentName}</option>`));
+            });
+        }
+
+        function loadFeeHeads(groupId, installmentId) {
+            $.get(`/FeeModule/GetFeeHeads?groupId=${groupId}&installmentId=${installmentId}`, function (data) {
+                let rows = '';
+                data.forEach((item, index) => {
+                    rows += `
+                    <tr data-id="${item.FeeHeadId}">
+                        <td>${index + 1}</td>
+                        <td>${item.HeadName}</td>
+                        <td><input type="number" class="form-control" min="0" step="0.01" value="${item.Amount || 0}" /></td>
+                    </tr>`;
+                });
+                $('#feeHeadsTableBody').html(rows);
+                $('#feeHeadsSection').removeClass('d-none');
+            });
+        }
+    });
+</script>

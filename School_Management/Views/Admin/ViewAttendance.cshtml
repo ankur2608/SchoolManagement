@@ -1,0 +1,58 @@
+﻿@model List<School_Management.Models.StuAttendance>
+@{
+    ViewBag.Title = "View Attendance";
+}
+
+<div class="container my-2">
+    <div class="card shadow-lg p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-secondary">📋 View Attendance</h2>
+            <div class="d-flex align-items-center">
+                <input type="date" id="attendanceDate" name="attendanceDate" class="form-control me-2"
+                       value="@ViewBag.SelectedDate" min="@ViewBag.MinDate" max="@ViewBag.MaxDate" />
+                <button class="btn btn-secondary" onclick="filterAttendanceByDate()">
+                    <i class="bi bi-calendar"></i> Filter
+                </button>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+        {
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-circle"></i> @ViewBag.ErrorMessage
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive" id="attendanceTable">
+                <!-- Default attendance table loaded here -->
+                @Html.Partial("_AttendanceTable", Model)
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+   function filterAttendanceByDate() {
+        const selectedDate = document.getElementById("attendanceDate").value;
+
+        if (!selectedDate) {
+            alert("Please select a date!");
+            return;
+        }
+
+        // AJAX call to filter attendance
+        $.ajax({
+            url: '@Url.Action("FilterAttendance", "Admin")',
+            type: 'GET',
+            data: { date: selectedDate },
+            success: function (response) {
+                // Update the table content with the response
+                $('#attendanceTable').html(response);
+            },
+            //error: function () {
+            //    alert("An error occurred while fetching the data. Please try again.");
+            //}
+        });
+    }
+</script>

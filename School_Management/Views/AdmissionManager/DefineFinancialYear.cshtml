@@ -1,0 +1,138 @@
+﻿@model School_Management.Models.FinancialYear
+
+<div id="contentSection" class="container py-4">
+    <!-- Page Title -->
+    @*<h3 class="text-danger mb-4">Define Financial Year</h3>*@
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <!-- Form -->
+<form id="financialYearForm" method="post" action="@Url.Action("SaveFinancialYear", "AdmissionManager")" class="shadow-lg p-4 bg-white rounded">
+
+    <!-- Row 1: Academic Year Name -->
+    <div class="row justify-content-center  mb-3">
+        <div class="col-md-8">
+            <label for="FinancialYearName" class="form-label fw-bold">Financial Year Name</label>
+            <input type="text" class="form-control" id="FinancYearName" name="FinancialYearName" placeholder="Enter Financial Year">
+        </div>
+    </div>
+
+    <!-- Row 2: Start Date & End Date -->
+    <div class="row justify-content-center  mb-3">
+        <!-- Start Date -->
+        <div class="col-md-8">
+            <label class="form-label fw-bold">Start Date</label>
+            <div class="d-flex gap-2">
+                <select class="form-select" name="StartYear">
+                    <option value="">Year</option>
+                    @for (int i = DateTime.Now.Year; i >= 2000; i--)
+                    {
+                        <option value="@i">@i</option>
+                    }
+                </select>
+                <select class="form-select" name="StartMonth">
+                    <option value="">Month</option>
+                    @for (int i = 1; i <= 12; i++)
+                    {
+                        <option value="@i">@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)</option>
+                    }
+                </select>
+                <select class="form-select" name="StartDay">
+                    <option value="">Day</option>
+                    @for (int i = 1; i <= 31; i++)
+                    {
+                        <option value="@i">@i</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <!-- End Date -->
+        <div class="col-md-8">
+            <label class="form-label fw-bold">End Date</label>
+            <div class="d-flex gap-2">
+                <select class="form-select" name="EndYear">
+                    <option value="">Year</option>
+                    @for (int i = DateTime.Now.Year + 1; i >= 2000; i--)
+                    {
+                        <option value="@i">@i</option>
+                    }
+                </select>
+                <select class="form-select" name="EndMonth">
+                    <option value="">Month</option>
+                    @for (int i = 1; i <= 12; i++)
+                    {
+                        <option value="@i">@System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)</option>
+                    }
+                </select>
+                <select class="form-select" name="EndDay">
+                    <option value="">Day</option>
+                    @for (int i = 1; i <= 31; i++)
+                    {
+                        <option value="@i">@i</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 3: Is Active Checkbox -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+            <div class="form-check">
+                <!-- Hidden field to ensure false is sent when unchecked -->
+                <input type="hidden" name="IsActive" value="false" />
+                <input class="form-check-input" type="checkbox" id="IsActive" name="IsActive" value="true">
+                <label class="form-check-label fw-bold" for="IsActive">Is Active</label>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Row 4: Buttons (Centered) -->
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="btn btn-success px-4 mx-2"><i class="fas fa-save"></i> Save</button>
+            <button type="button" class="btn btn-info px-4 mx-2" id="btnView"><i class="fas fa-eye"></i> View</button>
+            <button type="button" class="btn btn-primary px-4 mx-2"><i class="fas fa-print"></i> Print</button>
+            <button type="reset" class="btn btn-warning px-4 mx-2"><i class="fas fa-redo"></i> Reset</button>
+        </div>
+    </div>
+
+</form>
+    <div id="academicYearList"></div>
+</div>
+
+<!-- Bootstrap & FontAwesome (for Icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#btnView").click(function () {
+            $.ajax({
+                url: '@Url.Action("GetFinancialYearList", "AdmissionManager")',
+                type: 'GET',
+                dataType: 'html', // Ensure correct content type
+                success: function (data) {
+                    $("#financialYearList").html(data);
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error: ", error);
+                    alert("Failed to load academic years. Error: " + error);
+                }
+            });
+        });
+    });
+</script>
+
+
+<!-- Display the fetched list here -->

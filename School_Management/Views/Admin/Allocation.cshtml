@@ -1,0 +1,116 @@
+﻿@model IEnumerable<School_Management.Models.Allocation>
+
+@{
+    ViewBag.Title = "Allocation";
+}
+
+
+<style>
+    .message-div {
+        margin-bottom: 10px;
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+<div class="container mt-2">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-info text-white text-center">
+            <h3 class="mb-0 fw-bold">Student Allocation</h3>
+        </div>
+        <div class="card-body">
+            <div class="form-row mb-2">
+                <div class="col-md-8 pt-2">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="message-div text-success">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="message-div text-danger">
+                            @TempData["ErrorMessage"]
+                        </div>
+                    }
+                </div>
+                <div class="col-sm-4 ">
+                    <form method="post" action="@Url.Action("Allocation")">
+                        <div class="input-group">
+                            <input type="number" name="roll_no" class="form-control" placeholder="Enter Admission ID" required />
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            @if (ViewBag.StudentDetails != null)
+            {
+                var student = (School_Management.Models.StuAdmission)ViewBag.StudentDetails;
+                <form method="post" action="@Url.Action("SaveAllocation")">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Name:</strong> @student.Name</p>
+                            <p><strong>Class:</strong> @student.Class</p>
+                            <p><strong>Mobile:</strong> @student.mobileno</p>
+                            <p><strong>Gender:</strong> @student.Gender</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5>Select Allocation</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="AllocationType" value="Hostel" id="hostelCheckbox" />
+                                <label class="form-check-label" for="hostelCheckbox">Hostel</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="AllocationType" value="Transport" id="transportCheckbox" />
+                                <label class="form-check-label" for="transportCheckbox">Transport</label>
+                            </div>
+                            <button type="submit" class="btn btn-success mt-3 w-100">Submit</button>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="roll_no" value="@student.roll_no" />
+                    <input type="hidden" name="Name" value="@student.Name" />
+                    <input type="hidden" name="Class" value="@student.Class" />
+                    <input type="hidden" name="MobileNumber" value="@student.mobileno" />
+                    <input type="hidden" name="Gender" value="@student.Gender" />
+                </form>
+            }
+
+            @if (ViewBag.AllocationList != null && ((List<School_Management.Models.Allocation>)ViewBag.AllocationList).Any())
+            {
+                <div class="table-responsive w-100">
+                    <table class="table table-bordered table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Admission ID</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Mobile</th>
+                                <th>Gender</th>
+                                <th>Allocation Type</th>
+                                <th>Created Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.AllocationList)
+                            {
+                                <tr>
+                                    <td>@item.roll_no</td>
+                                    <td>@item.Name</td>
+                                    <td>@item.Class</td>
+                                    <td>@item.MobileNumber</td>
+                                    <td>@item.Gender</td>
+                                    <td>@item.AllocationType</td>
+                                    <td>@item.CreateDate.ToString("yyyy-MM-dd")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

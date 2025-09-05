@@ -1,0 +1,115 @@
+﻿@model List<School_Management.Models.Allocation>
+
+@{
+    ViewBag.Title = "AllocationList";
+}
+
+<style>
+    .scrollable-gridview-container {
+        max-height: 300px;
+        overflow-y: auto;
+        margin-top: 20px;
+    }
+</style>
+
+@{
+    var selectedClassId = ViewBag.SelectedClassId as int?;
+    var selectedAllocationType = ViewBag.SelectedAllocationType as string;
+    var roll_no = ViewBag.roll_no as int?;
+}
+
+<div class="container-fluid">
+    <div class="card shadow mb-4">
+        <div class="card-header bg-info text-white text-center">
+            <h3 class="mb-0 fw-bold">Allocation List</h3>
+        </div>
+        <div class="card-body">
+            <form method="post" action="@Url.Action("AllocationList", "Admin")" class="mb-4">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="classDropdown" class="font-weight-bold">Class</label>
+                            <select id="classDropdown" name="classId" class="form-control">
+                                <option value="">-- Select Class --</option>
+                                @foreach (var item in ViewBag.ClassList)
+                                {
+                                    <option value="@item.Value" @(selectedClassId.HasValue && selectedClassId.Value.ToString() == item.Value ? "selected" : "")>
+                                        @item.Text
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="allocationTypeDropdown" class="font-weight-bold">Allocation Type</label>
+                            <select id="allocationTypeDropdown" name="allocationType" class="form-control">
+                                <option value="">-- Select Type --</option>
+                                @foreach (var item in ViewBag.AllocationTypes)
+                                {
+                                    <option value="@item.Value" @(selectedAllocationType == item.Value ? "selected" : "")>
+                                        @item.Text
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="admissionIdTextbox" class="font-weight-bold">Admission ID</label>
+                            <input type="text" id="admissionIdTextbox" name="roll_no" class="form-control"
+                                   value="@(roll_no.HasValue ? roll_no.ToString() : "")"
+                                   placeholder="Enter Admission ID" />
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-block">Filter</button>
+                </div>
+            </form>
+
+            <div id="allocationList" class="table-responsive scrollable-gridview-container">
+                <table class="table table-bordered table-hover">
+                    <thead class="thead-dark" style="position: sticky; top: 0;">
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Admission ID</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Mobile Number</th>
+                            <th>Gender</th>
+                            <th>Allocation Type</th>
+                            <th>Create Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int count = 1;
+                            foreach (var allocation in Model)
+                            {
+                                <tr>
+                                    <td>@count</td>
+                                    <td>@allocation.roll_no</td>
+                                    <td>@allocation.Name</td>
+                                    <td>@allocation.Class</td>
+                                    <td>@allocation.MobileNumber</td>
+                                    <td>@allocation.Gender</td>
+                                    <td>@allocation.AllocationType</td>
+                                    <td>@allocation.CreateDate.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                                count++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center">No records found</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

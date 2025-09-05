@@ -1,0 +1,185 @@
+﻿@{
+    ViewBag.Title = "Enquiry Follow-Up";
+}
+
+<!-- Styling for Better UI -->
+<style>
+    /* Styling for the container */
+    .card {
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    /* Custom Header Styling */
+    .card-header {
+        font-size: 1.3rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        padding: 15px;
+    }
+
+    /* Input fields styling */
+    .form-control {
+        border-radius: 5px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .form-control:focus {
+            transform: scale(1.02);
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+        }
+
+    /* Button styling */
+    .btn-custom {
+        font-size: 16px;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: 0.3s ease-in-out;
+    }
+
+        .btn-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+    /* Table Styling */
+    table {
+        transition: 0.3s ease-in-out;
+    }
+
+        table thead {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            text-transform: uppercase;
+        }
+
+        table tbody tr {
+            transition: all 0.3s ease-in-out;
+        }
+
+            table tbody tr:hover {
+                background-color: #f8f9fa;
+                transform: scale(1.02);
+            }
+
+    /* Loading Animation */
+    .loading {
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ff4b2b;
+        display: none;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-danger text-white text-center">
+            <h4>Enquiry Follow-Up</h4>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label>Session</label>
+                    <select class="form-control" id="session">
+                        <option>Select Session</option>
+                        <option>2024-2025</option>
+                        <option>2025-2026</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label>Follow-up Date</label>
+                    <input type="date" id="followUpDate" class="form-control">
+                </div>
+                <div class="col-md-4">
+                    <label>Enquiry Date</label>
+                    <input type="date" id="enquiryDate" class="form-control">
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label>Student Details</label>
+                    <input type="text" id="studentDetails" class="form-control" placeholder="Search by Student Name">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-primary btn-custom w-100" id="getDataBtn">
+                        <i class="fa fa-eye"></i> Get Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading Animation -->
+            <div class="loading" id="loadingText">Fetching Data...</div>
+
+            <table class="table table-bordered mt-4">
+                <thead>
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>Enquiry No.</th>
+                        <th>Student Name</th>
+                        <th>Class</th>
+                        <th>Father Name</th>
+                        <th>Contact No.</th>
+                        <th>Father Mobile</th>
+                        <th>Mother Mobile</th>
+                        <th>Source</th>
+                        <th>Reasons</th>
+                        <th>Counsellor</th>
+                        <th>Enquiry Type</th>
+                        <th>Follow-up Date</th>
+                        <th>Follow-up Remark</th>
+                        <th>Enquiry Status</th>
+                    </tr>
+                </thead>
+                <tbody id="followUpTable">
+                    <tr>
+                        <td colspan="15" class="text-center">No data available</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery and AJAX Script -->
+<script>
+    $(document).ready(function () {
+        $("#getDataBtn").click(function () {
+            var followUpDate = $("#followUpDate").val();
+            var enquiryDate = $("#enquiryDate").val();
+            var studentDetails = $("#studentDetails").val();
+
+            // Show Loading Animation
+            $("#loadingText").fadeIn();
+
+            $.ajax({
+                url: '@Url.Action("GetFollowUpData", "AdmissionManager")',
+                type: 'GET',
+                data: { followUpDate: followUpDate, enquiryDate: enquiryDate, studentDetails: studentDetails },
+                success: function (response) {
+                    var rows = "";
+
+                    if (response.length === 0) {
+                        rows = "<tr><td colspan='15' class='text-center'>No records found</td></tr>";
+                    } else {
+                        $.each(response, function (index, item) {
+                            rows += "<tr><td>" + (index + 1) + "</td><td>" + item.EnquiryNo + "</td><td>" + item.StudentName + "</td><td>" + item.Class + "</td><td>" + item.FatherName + "</td><td>" + item.ContactNo + "</td><td>" + item.FatherMobile + "</td><td>" + item.MotherMobile + "</td><td>" + item.Source + "</td><td>" + item.Reasons + "</td><td>" + item.Counsellor + "</td><td>" + item.EnquiryType + "</td><td>" + item.FollowUpDate + "</td><td>" + item.FollowUpRemark + "</td><td>" + item.EnquiryStatus + "</td></tr>";
+                        });
+                    }
+
+                    // Hide Loading Animation
+                    $("#loadingText").fadeOut();
+
+                    // Update Table Data
+                    $("#followUpTable").html(rows);
+                },
+                error: function () {
+                    $("#loadingText").fadeOut();
+                    alert("Error fetching data. Please try again.");
+                }
+            });
+        });
+    });
+</script>
+

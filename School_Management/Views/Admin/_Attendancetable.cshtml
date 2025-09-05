@@ -1,0 +1,34 @@
+﻿@model List<School_Management.Models.StuAttendance>
+
+<table class="table table-bordered">
+    <thead class="table-light">
+        <tr>
+            <th>Serial No</th>
+            <th>Student Name</th>
+            <th>Student Roll No</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int serialNo = 1; 
+            foreach (var record in Model)
+            {
+                <tr>
+                    <td>@serialNo</td> 
+                    <td>@record.Name</td>
+                    <td>@record.RollNo</td>
+                    <td>@record.Status</td>
+                </tr>
+                serialNo++; 
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">No attendance records found for the selected date.</td>
+            </tr>
+        }
+    </tbody>
+</table>

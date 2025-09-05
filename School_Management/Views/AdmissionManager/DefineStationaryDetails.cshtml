@@ -1,0 +1,76 @@
+﻿@model School_Management.Models.StationaryDetail
+
+<div class="container py-4">
+    <h3 class="text-danger mb-4">Stationary Details</h3>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <form id="stationaryForm" method="post" action="@Url.Action("SaveStationaryDetails", "AdmissionManager")" class="shadow-lg p-4 bg-white rounded">
+
+        <!-- First Row: Stationary Name, Amount, Post Account -->
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Stationary Name</label>
+                <input type="text" class="form-control" name="StationaryName" placeholder="Enter Stationary Name" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Amount</label>
+                <input type="number" class="form-control" name="Amount" placeholder="Enter Amount" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Post Account Name</label>
+                <select class="form-select" name="PostAccountID">
+                    <option value="">Select Post Account</option>
+                    @foreach (var account in ViewBag.PostAccounts)
+                        {
+                            <option value="@account.Value">@account.Text</option>
+                        }
+                </select>
+            </div>
+        </div>
+
+        <!-- Second Row: School, Session -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label fw-bold">School</label>
+                <select class="form-select" name="SchoolID">
+                    <option value="">Select School</option>
+                    @foreach (var school in ViewBag.Schools)
+                    {
+                        <option value="@school.Value">@school.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-bold">Session</label>
+                <select class="form-select" name="SessionID">
+                    <option value="">Choose Session</option>
+                    @foreach (var session in ViewBag.session)
+                    {
+                        <option value="@session.Value">@session.Text</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success px-4 mx-2"><i class="fas fa-save"></i> Save</button>
+            <button type="button" class="btn btn-info px-4 mx-2"><i class="fas fa-eye"></i> View</button>
+            <button type="button" class="btn btn-primary px-4 mx-2"><i class="fas fa-print"></i> Print</button>
+            <button type="reset" class="btn btn-warning px-4 mx-2"><i class="fas fa-redo"></i> Reset</button>
+        </div>
+    </form>
+</div>
+
+<!-- Bootstrap & FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+

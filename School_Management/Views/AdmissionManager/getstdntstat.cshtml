@@ -1,0 +1,104 @@
+﻿@{
+    ViewBag.Title = "Student Status Update";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4">
+        <!-- Title -->
+        <h4 class="text-primary mb-4"><i class="fas fa-user-graduate"></i> Student Status Update</h4>
+
+        <!-- Form Row -->
+        <div class="row">
+            <div class="col-md-4">
+                <label class="font-weight-bold">Class:</label>
+                <select id="classDropdown" class="form-control">
+                    <option value="">-- Select Class --</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="font-weight-bold">Section:</label>
+                <select id="sectionDropdown" class="form-control">
+                    <option value="">-- Select Section --</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Button Row -->
+        <div class="row mt-3">
+            <div class="col-md-12 text-right">
+                <button id="fetchStudentsBtn" class="btn btn-success px-4">
+                    <i class="fas fa-sync-alt"></i> Load Students
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student List -->
+    <div class="mt-4">
+        <h4>Student List</h4>
+        <div id="studentListContainer"></div>
+    </div>
+</div>
+
+<!-- Include FontAwesome & Bootstrap for icons and styles -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: '/AdmissionManager/GetClasses',
+            type: 'GET',
+            success: function (data) {
+                $.each(data, function (index, item) {
+                    $("#classDropdown").append(new Option(item.ClassName, item.ID));
+                });
+            }
+        });
+
+        $("#classDropdown").change(function () {
+            var classId = $(this).val();
+            $("#sectionDropdown").html('<option value="">-- Select Section --</option>');
+
+            if (classId) {
+                $.ajax({
+                    url: '/AdmissionManager/GetSectionsByClassId',
+                    type: 'GET',
+                    data: { classId: classId },
+                    success: function (data) {
+                        $.each(data, function (index, item) {
+                            $("#sectionDropdown").append(new Option(item.SectionName, item.ID));
+                        });
+                    }
+                });
+            }
+        });
+
+        // Fetch Students on Button Click
+        $("#fetchStudentsBtn").click(function () {
+            var className = $("#classDropdown option:selected").text();
+            var section = $("#sectionDropdown option:selected").text();
+
+            if (className && section) {
+                console.log("Sending Data - Class:", className, "Section:", section);
+
+                $.ajax({
+                    url: '@Url.Action("_StudentList", "AdmissionManager")',
+                    type: 'GET',
+                    data: { className: className, section: section },
+                    success: function (data) {
+                        $("#studentListContainer").html(data);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("AJAX Error:", status, error);
+                        alert("Error loading students.");
+                    }
+                });
+            } else {
+                alert("Please select both Class and Section.");
+            }
+        });
+    });
+</script>

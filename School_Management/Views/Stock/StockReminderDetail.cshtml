@@ -1,0 +1,113 @@
+﻿
+
+<div id="contentSection" class="partial-container" data-url="../StockManager/StockReminderDetail">
+
+    <div class="container mt-2">
+        <div class="card shadow-lg border-0">
+            <div class="card-header text-white text-center" style="background: teal;">
+                <h5 class="mb-0" style="font-weight: bold;"> <i class="fas fa-clipboard-list"></i>&nbsp; Set Stock Reminder Details</h5>
+            </div>
+            <div class="card-body p-4">
+
+
+                @using (Html.BeginForm("StockReminderDetail", "Stock", FormMethod.Post))
+                {
+                    if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["ErrorMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @Html.AntiForgeryToken()
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="CategoryId" class="form-label" style="font-weight: 600;">Item Category</label>
+                        @Html.DropDownList("CategoryId", ViewBag.Categories as SelectList, "-- Select Category --", new { @class = "form-control shadow-sm", id = "CategoryDropdown" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="SubCategoryId" class="form-label" style="font-weight: 600;">Item Sub Category</label>
+                        @Html.DropDownList("SubCategoryId", new SelectList(Enumerable.Empty<SelectListItem>()), "-- Select Sub Category --", new { @class = "form-control shadow-sm", id = "SubCategoryDropdown" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="ItemId" class="form-label" style="font-weight: 600;">Item</label>
+                        @Html.DropDownList("ItemId", new SelectList(Enumerable.Empty<SelectListItem>()), "-- Select Item --", new { @class = "form-control shadow-sm", id = "ItemDropdown" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="NotificationId" class="form-label" style="font-weight: 600;">Notification For</label>
+                        @Html.DropDownList("NotificationId", ViewBag.Notifications as SelectList, "-- Select Notification --", new { @class = "form-control shadow-sm" })
+                    </div>
+                </div>
+
+
+                <div class="col-12 text-center">
+                    <br />
+
+                    <button type="button" class="btn btn-outline-info px-2 py-1 btn-sm" style="font-weight: bold;" onclick="viewSubCategories()">
+                        <i class="fas fa-eye"></i> View
+                    </button>
+
+                    <button type="reset" class="btn btn-outline-danger px-2 py-1 btn-sm" style="font-weight: bold;">
+                        <i class="fas fa-xmark"></i> Cencel
+                    </button>
+                </div>
+
+                <script>
+                    function viewItems() {
+                        window.location.href = '@Url.Action("ViewStockReminderDetail", "Stock")';
+                    }
+                </script>
+
+
+            </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#CategoryDropdown").change(function () {
+            var categoryId = $(this).val();
+            if (categoryId) {
+                $.getJSON('@Url.Action("GetSubCategories", "Stock")', { categoryId: categoryId }, function (data) {
+                    var subCategoryDropdown = $("#SubCategoryDropdown");
+                    subCategoryDropdown.empty();
+                    subCategoryDropdown.append($('<option>', { value: '', text: '-- Select Sub Category --' }));
+                    $.each(data, function (index, item) {
+                        subCategoryDropdown.append($('<option>', { value: item.Value, text: item.Text }));
+                    });
+                });
+            }
+        });
+
+        $("#SubCategoryDropdown").change(function () {
+            var subCategoryId = $(this).val();
+            if (subCategoryId) {
+                $.getJSON('@Url.Action("GetItems", "Stock")', { subCategoryId: subCategoryId }, function (data) {
+                    var itemDropdown = $("#ItemDropdown");
+                    itemDropdown.empty().append($('<option>', { value: '', text: '-- Select Item --' }));
+                    $.each(data, function (index, item) {
+                        itemDropdown.append($('<option>', { value: item.Value, text: item.Text }));
+                    });
+                });
+            }
+        });
+    });
+</script>

@@ -1,0 +1,435 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <title>@ViewBag.Title</title>
+    <link rel="shortcut icon" href="../Content/assets/img/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+    <link rel="stylesheet" href="../Content/assets/plugins/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/simple-calendar/simple-calendar.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/datatables/datatables.min.css">
+    <link rel="stylesheet" href="../Content/assets/css/bootstrap-datetimepicker.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/fullcalendar/fullcalendar.min.css">
+    <link rel="stylesheet" href="../Content/assets/plugins/summernote/dist/summernote-bs4.css">
+    <link rel="stylesheet" href="../Content/assets/css/style.css">
+    @RenderSection("head", required: false)
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="header">
+            <div class="header-left">
+                <a href="" class="logo">
+                    <img src="../Content/assets/img/logo.png" alt="Logo">
+                </a>
+                <a href="" class="logo logo-small">
+                    <img src="../Content/assets/img/logo-small.png" alt="Logo" width="30" height="30">
+                </a>
+            </div>
+            <a href="javascript:void(0);" id="toggle_btn">
+                <i class="fas fa-align-left"></i>
+            </a>
+            <div class="top-nav-search">
+                <form>
+                    <input type="text" class="form-control" placeholder="Search here">
+                    <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+            <a class="mobile_btn" id="mobile_btn">
+                <i class="fas fa-bars"></i>
+            </a>
+            <ul class="nav user-menu">
+
+                <li class="nav-item dropdown">
+                    <a href="#" class="dropdown-toggle nav-link d-flex align-items-center" data-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-th-large mr-1"></i>
+                        <span class="font-weight-semibold">Dashboards</span>
+                        <i class="fas ml-1 small text-muted"></i>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-right shadow animated--fade-in rounded border-0 p-2" style="min-width: 250px;">
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Admin")">
+                            <i class="fas fa-chart-line text-primary mr-2"></i> Admin Dashboard
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Timetable")">
+                            <i class="fas fa-calendar-alt text-success mr-2"></i> TimeTable
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","Stock")">
+                            <i class="fas fa-boxes text-warning mr-2"></i> Stock
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded mb-1 py-2 px-3 hover-bg" href="@Url.Action("Dashboard","AdmissionManager")">
+                            <i class="fas fa-user-plus text-info mr-2"></i> Admission Manager
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center rounded py-2 px-3 hover-bg" href="@Url.Action("Dashboard","FeeManagement")">
+                            <i class="fas fa-money-bill-wave text-danger mr-2"></i> Transport Management
+                        </a>
+                    </div>
+                </li>
+
+
+                <li class="nav-item dropdown noti-dropdown">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <i class="far fa-bell"></i> <span class="badge badge-pill">3</span>
+                    </a>
+
+                </li>
+                <li class="nav-item dropdown has-arrow">
+                    <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                        <span class="user-img"><img class="rounded-circle" src="../Content/assets/img/profiles/avatar-01.jpg" width="31" alt=""></span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <div class="user-header">
+                            @*<div class="avatar avatar-sm">
+                                    <img src="../Content/assets/img/profiles/avatar-01.jpg" alt="User Image" class="avatar-img rounded-circle">
+                                </div>*@
+                            <div class="user-text">
+                                <h6>@Session["UserName"]</h6>
+                                <p class="text-muted mb-0">@Session["UserRole"]</p>
+                            </div>
+                        </div>
+                        <a class="dropdown-item">My Profile</a>
+                        @*<a class="dropdown-item" href="inbox.html">Inbox</a>*@
+
+                        <a class="dropdown-item" href="@Url.Action("Logout","Home")">Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-inner slimscroll">
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul class="sidebar-menu">
+
+
+                        <li class="menu-title">
+                            <span>Admin DashBoard</span>
+                        </li>
+
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-user-graduate"></i> <span> Students</span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("Students","Student")">Student List</a></li>
+                                <li><a href="@Url.Action("UpdateStudentDetails","Admin")">Update Details </a></li>
+                                <li><a href="@Url.Action("StudentAdmission","Admin")">Add Student</a></li>
+                                <li><a href="@Url.Action("AddCircular","Admin")">Add Circular</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-scroll"></i> <span>Syllabus</span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("Syllabus","Admin")">Add Syllabus</a></li>
+
+
+                                <li><a href="@Url.Action("SyllabusList","Admin")">Syllabus</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-chalkboard-teacher"></i> <span> Teachers</span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("AddTeacher","Teacher")">Add Teacher </a></li>
+                                <li><a href="@Url.Action("AddPTTeacher","Admin")"> Add PT Teacher </a></li>
+                                <li><a href="@Url.Action("Teachers","Teacher")">Teacher List</a></li>
+
+
+
+                                <li><a href="@Url.Action("AddLibrarian","Teacher")"> Add Librarian</a></li>
+                                <li><a href="@Url.Action("NonTeachingStaffs","Teacher")">Non Teaching List</a></li>
+                                <li><a href="@Url.Action("AddNonTeachingStaff","Teacher")">Add Non Teaching Staff</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-file-import"></i> <span> Import </span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("StuAdmissionBulk","Admin")">Student Admission</a></li>
+                                <li><a href="@Url.Action("SubjectBulk","Admin")">Subject</a></li>
+                                <li><a href="@Url.Action("TimeTableBulk","Admin")">Time Table</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-file-export"></i> <span> Export </span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("StuAdmissionExport","Admin")">Student Admission</a></li>
+                                <li><a href="@Url.Action("SubjectExport","Admin")">Subject</a></li>
+                                <li><a href="@Url.Action("TimeTableExport","Admin")">Time Table</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-book-reader"></i> <span> Subjects</span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("Subjects","Admin")">Subject List</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-file-medical"></i> <span> Add</span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("AddClass","Admin")">Class</a></li>
+                                <li><a href="@Url.Action("AddSection","Admin")">Add Section</a></li>
+                                <li><a href="@Url.Action("AddTotalFee","Admin")">Total Fee</a></li>
+                                <li><a href="@Url.Action("AddTransport","Admin")">Add Transport</a></li>
+                                <li><a href="@Url.Action("Transport","Admin")">Transports</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-file-invoice-dollar"></i> <span> Accounts</span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("DefineBank","FeeModule")">Define Bank</a></li>
+                                <li><a href="@Url.Action("DefineCategory","FeeModule")">Define Category</a></li>
+                                <li><a href="@Url.Action("DefineConcession","FeeModule")">Define Concession</a></li>
+                                <li><a href="@Url.Action("DefineConcessionType","FeeModule")">Define Concession Type</a></li>
+                                <li><a href="@Url.Action("DefineFeeHead","FeeModule")">Define FeeHead</a></li>
+                                <li><a href="@Url.Action("DefineFeeHeadConcession","FeeModule")">Define FeeHead Concession</a></li>
+                                <li><a href="@Url.Action("DefineFeeInstallment","FeeModule")">Define FeeInstallment</a></li>
+                                <li><a href="@Url.Action("DefineFeeType","FeeModule")">Define FeeType</a></li>
+                                <li><a href="@Url.Action("FeeEntry","FeeModule")"> Fee- Entry</a></li>
+                                <li><a href="@Url.Action("FeeGroupToHead","FeeModule")"> FeeGroupToHead </a></li>
+                                <li><a href="@Url.Action("ListsBanks","FeeModule")"> Bank List</a></li>
+                                <li><a href="@Url.Action("ListInstallments","FeeModule")"> Installment Lists</a></li>
+                                <li><a href="@Url.Action("StuDentFeeAdjustment","FeeModule")"> StuDentFeeAdjustment</a></li>
+                            </ul>
+                        </li>
+
+
+
+                        <li class="submenu">
+                            <a href="#"><i class="fas fa-file"></i> <span>Assign menu</span> <span class="menu-arrow"></span></a>
+                            <ul>
+                                <li><a href="@Url.Action("AddMenu","Admin")">Add Pages</a></li>
+                                <li><a href="@Url.Action("AssignMenu","Admin")">Assign page to faculty</a></li>
+                                <li>
+                                    <a href="@Url.Action("ManagePageMenus", "Admin")">
+                                        <i class="fas fa-sliders-h"></i> Manage Page Menus
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+
+                    </ul>
+
+
+                </div>
+            </div>
+        </div>
+        <div class="page-wrapper">
+            <div class="content container-fluid">
+
+                @RenderBody()
+
+            </div>
+            @*<footer>
+                    <p>Copyright © 2025 TTSPL. All Rights Reserved.</p>
+                </footer>*@
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../Content/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="../Content/assets/js/popper.min.js"></script>
+    <script src="../Content/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script src="../Content/assets/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/apexcharts.min.js"></script>
+    <script src="../Content/assets/plugins/apexchart/chart-data.js"></script>
+    <script src="../Content/assets/plugins/simple-calendar/jquery.simple-calendar.js"></script>
+    <script src="../Content/assets/plugins/datatables/datatables.min.js"></script>
+    <script src="../Content/assets/js/circle-progress.min.js"></script>
+    <script src="../Content/assets/js/moment.min.js"></script>
+    <script src="../Content/assets/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="../Content/assets/js/jquery-ui.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/fullcalendar.min.js"></script>
+    <script src="../Content/assets/plugins/fullcalendar/jquery.fullcalendar.js"></script>
+    <script src="../Content/assets/plugins/summernote/dist/summernote-bs4.min.js"></script>
+    <script src="../Content/assets/js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            let currentUrl = window.location.href.toLowerCase();
+
+            function activateCurrentSubmenu() {
+                $(".submenu ul li a").each(function () {
+                    let linkUrl = $(this).attr("href").toLowerCase();
+
+                    if (currentUrl.includes(linkUrl)) {
+                        $(this).parent().addClass("active");
+                        let parentMenu = $(this).closest(".submenu");
+
+                        parentMenu.addClass("active open");
+                        parentMenu.find("ul").stop(true, true).slideDown(300);
+                    }
+                });
+            }
+
+            activateCurrentSubmenu();
+
+            $(".submenu > a").on("click", function (e) {
+                e.preventDefault();
+
+                let $parentMenu = $(this).closest(".submenu");
+                let $submenuList = $parentMenu.find("ul");
+
+                if ($submenuList.is(":animated")) return;
+
+                if ($parentMenu.hasClass("open")) {
+                    $parentMenu.removeClass("open active");
+                    $submenuList.stop(true, true).slideUp(300);
+                } else {
+                    $(".submenu").removeClass("open active").find("ul").stop(true, true).slideUp(300);
+                    $parentMenu.addClass("open active");
+                    $submenuList.stop(true, true).slideDown(300);
+                }
+            });
+
+            setTimeout(function () {
+                let activeMenu = $(".submenu.open");
+                if (activeMenu.length) {
+                    let scrollPosition = activeMenu.offset().top - 80;
+                    $("html, body").animate({ scrollTop: scrollPosition }, 500, "easeInOutCubic");
+                }
+            }, 200);
+        });
+    </script>
+
+
+</body>
+
+
+</html>
+
+<style>
+    .hover-bg:hover {
+        background-color: #f5f5f5;
+        transition: background-color 0.3s ease;
+    }
+
+    .dropdown-menu .dropdown-item i {
+        min-width: 20px;
+        text-align: center;
+        font-size: 1rem;
+    }
+
+</style>
+
+@*<style>
+    body {
+        user-select: none; 
+/*        cursor: default; */
+    }
+
+    input, textarea, select {
+/*        user-select: auto; */
+        cursor: text; 
+    }
+
+    .sidebar-menu {
+        list-style: none;
+        padding: 0;
+    }
+
+        .sidebar-menu li {
+            margin: 8px 0;
+        }
+
+            .sidebar-menu li a {
+                display: flex;
+                align-items: center;
+                padding: 12px 18px;
+                font-size: 16px;
+                font-weight: 600;
+                color: #ffffff;
+                border-radius: 8px;
+                text-decoration: none;
+                background: linear-gradient(90deg, #1a1a2e, #16213e);
+                transition: all 0.3s ease-in-out;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+                position: relative;
+                overflow: hidden;
+            }
+
+                .sidebar-menu li a i {
+                    font-size: 18px;
+                    margin-right: 10px;
+                    color: #ffcc70;
+                    transition: transform 0.3s ease, color 0.3s;
+                }
+
+                .sidebar-menu li a:hover {
+                    background: linear-gradient(90deg, #0f3460, #533483);
+                    transform: translateX(5px);
+                    box-shadow: 0 4px 15px rgba(83, 52, 131, 0.4);
+                }
+
+                    .sidebar-menu li a:hover i {
+                        transform: scale(1.1);
+                        color: #ffcc70;
+                    }
+
+                .sidebar-menu li a.active {
+                    background: linear-gradient(90deg, #533483, #e94560);
+                    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.5);
+                }
+
+                .sidebar-menu li a::before {
+                    content: "";
+                    position: absolute;
+                    width: 100%;
+                    height: 5px;
+                    bottom: 0;
+                    left: 0;
+                    background: linear-gradient(90deg, #ffcc70, #e94560);
+                    transform: scaleX(0);
+                    transition: transform 0.3s ease-in-out;
+                }
+
+                .sidebar-menu li a:hover::before {
+                    transform: scaleX(1);
+                }
+
+    .sidebar {
+        background-color: #f7f7fa;
+        border-right: 1px solid #ececf5;
+        bottom: 0;
+        left: 0;
+        margin-top: 0;
+        position: fixed;
+        top: 60px;
+        transition: all 0.2s ease-in-out 0s;
+/*        width: 250px;*/
+        z-index: 1001;
+    }
+
+/*    .header .header-left {
+        width: 250px;
+    }*/
+
+
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .main-wrapper {
+        flex: 1;
+    }
+
+    footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+    }
+
+</style>*@
+
+
+

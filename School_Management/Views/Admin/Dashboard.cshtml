@@ -1,0 +1,296 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="container mt-1">
+    <h4 class="text-dark mb-4 text-center text-md-start">Welcome Mr.  @ViewBag.UserName</h4>
+    <div class="row g-3">
+        <!-- Total Students -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <a href="@Url.Action("Students", "Student")" class="text-decoration-none">
+                <div class="custom-card bg-light-orange">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title">Total Students</h6>
+                            <h5>@ViewBag.TotalStudents</h5>
+                            <h6 style="font-size: 12px;">Male: @ViewBag.MaleStudents</h6>
+                            <h6 style="font-size: 12px;">Female: @ViewBag.FemaleStudents</h6>
+
+                        </div>
+                        <div class="sticker bg-orange text-white">💡</div>
+                    </div>
+                    <p class="small text-muted">Engaged students make a vibrant school!</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Total Staff -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <a href="@Url.Action("Teachers", "Teacher")" class="text-decoration-none">
+                <div class="custom-card bg-light-green">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title">Total Staff</h6>
+                            <h5>@(ViewBag.TotalTeachers ?? 0)</h5>
+                            <h6 style="font-size: 12px;">Male: @ViewBag.MaleTeachers</h6>
+                            <h6 style="font-size: 12px;">Female: @ViewBag.FemaleTeachers</h6>
+                        </div>
+                        <div class="sticker bg-green text-white">👨‍🏫</div>
+                    </div>
+                    <p class="small text-muted">Dedicated teachers drive excellence!</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Progress Stats -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <div class="custom-card bg-light-yellow">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">Progress Stats</h6>
+                        <p class="small mb-0">New Admissions: 229</p>
+                    </div>
+                    <div class="sticker bg-yellow text-white">📈</div>
+
+                </div>
+                <p class="small text-muted">Growth is the cornerstone of progress; every new face adds to the journey.</p>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <a href="@Url.Action("ManageStudentLeaveRequests", "Admin")" class="text-decoration-none">
+                <div class="custom-card bg-light-red">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title">Students' Pending Leave</h6>
+                            <h5>@(ViewBag.stuLeavereq ?? 0)</h5>
+                        </div>
+                        <div class="sticker bg-red text-white">📅</div>
+                    </div>
+                    <p class="small text-muted">Balancing life and academics is key to holistic development.</p>
+                </div>
+                </a>
+        </div>
+    </div>
+
+        <div class="row g-3 mt-3">
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <a href="@Url.Action("ManageLeaveRequests", "Admin")" class="text-decoration-none">
+                <div class="custom-card bg-light-blue">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title">Staff's Pending Leave</h6>
+                            <h5>@ViewBag.leaverequests</h5>
+                        </div>
+                        <div class="sticker bg-blue text-white">📄</div>
+                    </div>
+                    <p class="small text-muted">A rested teacher is an inspired teacher, ready to create magic in the classroom.</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Messages -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <div class="custom-card bg-light-purple">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">New Messages</h6>
+                        <h5>0</h5>
+                    </div>
+                    <div class="sticker bg-purple text-white">📬</div>
+                </div>
+                <p class="small text-muted">Communication builds bridges; every message strengthens the connection.</p>
+                @*@<a href="#" class="btn btn-sm btn-outline-dark mt-2">Visit</a>@*@
+            </div>
+        </div>
+
+        <!-- Notices -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <div class="custom-card bg-light-gray">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title">New Notices</h6>
+                        <h5>0</h5>
+                    </div>
+                    <div class="sticker bg-gray text-white">📜</div>
+                </div>
+                <p class="small text-muted">Information is the lifeblood of a thriving organization.</p>
+                @*@<a href="#" class="btn btn-sm btn-outline-dark mt-2">Visit</a>@*@
+            </div>
+        </div>
+
+        <!-- Circulars -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+            <a href="@Url.Action("CircularList", "Admin")" class="text-decoration-none">
+                <div class="custom-card bg-light-green">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title">New Circulars</h6>
+                            <h5>@ViewBag.totalCirculars</h5>
+                        </div>
+                        <div class="sticker bg-secondary text-white">📄</div>
+                    </div>
+                    <p class="small text-muted">Stay informed, stay ahead circulars keep the school community united.</p>
+                    @*@<a href="@Url.Action("CircularList", "Admin")" class="btn btn-sm btn-outline-dark mt-2">Visit</a>@*@
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .custom-card {
+        border-radius: 20px 0 20px 0;
+        padding: 13px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+        height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+    .sticker {
+        font-size: 1.3rem;
+        text-align: center;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        padding-right : 6px;
+    }
+
+    h6.card-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    h5 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .btn-sm {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+    }
+
+    /* Colors */
+    .bg-light-orange {
+        background-color: #ffe5d9;
+    }
+
+    .bg-orange {
+        background-color: #ff5722;
+    }
+
+    .bg-light-green {
+        background-color: #e8f5e9;
+    }
+
+    .bg-green {
+        background-color: #4caf50;
+    }
+
+    .bg-light-yellow {
+        background-color: #fffde7;
+    }
+
+    .bg-yellow {
+        background-color: #ffeb3b;
+    }
+
+    .bg-light-red {
+        background-color: #ffebee;
+    }
+
+    .bg-red {
+        background-color: #f44336;
+    }
+
+    .bg-light-blue {
+        background-color: #e3f2fd;
+    }
+
+    .bg-blue {
+        background-color: #2196f3;
+    }
+
+    .bg-light-purple {
+        background-color: #f3e5f5;
+    }
+
+    .bg-purple {
+        background-color: #9c27b0;
+    }
+
+    .bg-light-gray {
+        background-color: #f5f5f5;
+    }
+
+    .bg-gray {
+        background-color: #9e9e9e;
+    }
+
+    .bg-light-secondary {
+        background-color: #f8f9fa;
+    }
+
+    .bg-secondary {
+        background-color: #6c757d;
+    }
+
+
+/*    .container {
+        min-height: calc(100vh - 100px);
+        display: flex;
+        flex-direction: column;
+    }*/
+
+   
+
+    .sidebar {
+        background-color: #f7f7fa;
+        /*border-right: 1px solid #ececf5;
+        bottom: 0;
+        left: 0;
+        margin-top: 0;
+        position: fixed;
+        top: 60px;
+        transition: all 0.2s ease-in-out 0s;
+        width: 250px;
+        z-index: 1001;*/
+    }
+
+/*    .header .header-left {
+        width: 250px;
+    }*/
+
+    footer {
+        background-color: #f8f9fa;
+        text-align: center;
+        padding: 10px 0;
+        position: relative;
+        width: 100%;
+        bottom: 0;
+        box-shadow: 0px -2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Add padding at the bottom to prevent footer overlap */
+   
+
+    /*.page-wrapper {*/
+/*        margin-left: 239px;*/
+        /*padding-bottom: 20px;
+    }*/
+</style>

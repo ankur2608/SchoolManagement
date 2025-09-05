@@ -1,0 +1,229 @@
+﻿@model List<School_Management.Models.defineCategory>
+@{
+    ViewBag.Title = "Define Category";
+}
+
+<!-- ✅ STYLES -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+
+<style>
+    .form-box {
+        max-width: 600px;
+        margin: auto;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-radius: 16px;
+        box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+
+    .form-title {
+        text-align: center;
+        color: #0d6efd;
+        font-weight: bold;
+        margin-bottom: 1.5rem;
+    }
+
+    .toast-container {
+        z-index: 1080;
+    }
+
+    .text-danger {
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="form-box">
+        <h3 class="form-title">Add a New Category</h3>
+
+        @if (TempData["Message"] != null)
+        {
+            string msg = TempData["Message"].ToString();
+            string type = TempData["MessageType"]?.ToString()?.ToLower() ?? "info";
+            string toastClass = type == "success" ? "bg-success" : (type == "error" ? "bg-danger" : "bg-info");
+            <div class="toast show text-white @toastClass position-fixed top-0 end-0 m-3" role="alert">
+                <div class="toast-header @toastClass text-white">
+                    <strong class="me-auto">@type.ToUpper()</strong>
+                    <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">@msg</div>
+            </div>
+        }
+
+        @using (Html.BeginForm("DefineCategory", "FeeModule", FormMethod.Post, new { id = "categoryForm", autocomplete = "off" }))
+        {
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="__RequestVerificationToken" value="@HttpContext.Current.Request.Cookies["__RequestVerificationToken"]?.Value" />
+
+            <div class="mb-3">
+                @Html.Label("Name", new { @class = "form-label" })
+                @Html.TextBox("Name", null, new { @class = "form-control", placeholder = "Enter category name", maxlength = "50", id = "Name" })
+                <small id="charCount" class="text-muted">0 / 50</small>
+                <div id="nameValidation" class="text-danger mt-1"></div>
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-success">Save</button>
+                <button type="button" class="btn btn-info ms-2" data-bs-toggle="modal" data-bs-target="#categoryListModal">View All</button>
+            </div>
+        }
+    </div>
+
+    <!-- Hidden token for AJAX -->
+    <input type="hidden" id="antiForgeryToken" name="__RequestVerificationToken" value="@HttpContext.Current.Request.Cookies["__RequestVerificationToken"]?.Value" />
+
+    <!-- Data Table Modal -->
+    <div class="modal fade" id="categoryListModal" tabindex="-1" aria-labelledby="categoryListModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Category List</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered table-hover" id="categoryTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Created Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoryListBody">
+                            @if (Model != null && Model.Any())
+                            {
+                                int sno = 1; // ✅ Start S.No from 1
+                                foreach (var item in Model)
+                                {
+                                    <tr data-id="@item.Id">
+                                        <td>@sno</td> <!-- ✅ Serial Number instead of DB ID -->
+                                        <td>@item.Name</td>
+                                        <td>@item.CreatedDate.ToString("yyyy-MM-dd")</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-danger delete-category-btn">🗑️ Delete</button>
+                                        </td>
+                                    </tr>
+                                    sno++; 
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No categories available.</td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed top-0 end-0 p-3"></div>
+</div>
+
+<!-- ✅ SCRIPTS - Correct order -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        // ✅ Ensure table is present before initializing DataTables
+        if ($('#categoryTable').length) {
+            $('#categoryTable').DataTable();
+        }
+
+        $('#Name').on('input', function () {
+            const length = $(this).val().length;
+            $('#charCount').text(`${length} / 50`);
+        });
+
+        $('#categoryForm').on('submit', function (e) {
+            e.preventDefault();
+            const nameInput = $('#Name');
+            const name = nameInput.val().trim();
+            const validationMsg = $('#nameValidation');
+            validationMsg.text('');
+            nameInput.removeClass('is-invalid');
+
+            if (!name) {
+                validationMsg.text("Name is required.");
+                nameInput.addClass('is-invalid');
+                showToast("Please enter a name.", 'error');
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("IsCategoryNameExists", "FeeModule")',
+                method: 'GET',
+                data: { name: name },
+                success: function (exists) {
+                    if (exists) {
+                        validationMsg.text("This category already exists.");
+                        nameInput.addClass('is-invalid');
+                        showToast("Duplicate category name.", 'error');
+                    } else {
+                        $('#categoryForm')[0].submit();
+                    }
+                },
+                error: function () {
+                    showToast("Error checking name.", 'error');
+                }
+            });
+        });
+
+        $$(document).on('click', '.delete-category-btn', function () {
+    const row = $(this).closest('tr');
+    const id = row.data('id');
+    const token = $('#antiForgeryToken').val();
+
+    if (!confirm("Are you sure you want to delete this category?")) return;
+
+    $.ajax({
+        url: '@Url.Action("DeleteCategory", "FeeModule")',
+        method: 'POST',
+        data: {
+            __RequestVerificationToken: token,
+            id: id
+        },
+        success: function (res) {
+            if (res.success) {
+                row.remove();
+
+
+                $('#categoryListBody tr').each(function (index) {
+                    $(this).find('.sno').text(index + 1);
+                });
+
+                showToast(res.message || "Category deleted.");
+            } else {
+                showToast(res.message || "Could not delete category.", 'error');
+            }
+        },
+        error: function () {
+            showToast("Server error during deletion.", 'error');
+        }
+    });
+});
+
+
+        function showToast(message, type = 'success') {
+            const bg = type === 'error' ? 'bg-danger' : 'bg-success';
+            const icon = type === 'error' ? '❌' : '✅';
+            const toastHTML = `
+                <div class="toast align-items-center text-white ${bg} border-0 mb-2" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body">${icon} ${message}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>`;
+            const $container = $('.toast-container');
+            const $toast = $(toastHTML);
+            $container.append($toast);
+            new bootstrap.Toast($toast[0]).show();
+        }
+    });
+</script>

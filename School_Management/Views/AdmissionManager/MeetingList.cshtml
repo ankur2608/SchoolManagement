@@ -1,0 +1,37 @@
+﻿@model IEnumerable<School_Management.Models.MeetingDetail>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Committee Type</th>
+                <th>Meeting Date</th>
+                <th>No. of Members</th>
+                <th>Description</th>
+                <th>Created Date</th>
+                <th>Modified Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@item.CommitteeType</td>
+                    <td>@item.MeetingDate.ToString("dd-MMM-yyyy")</td>
+                    <td>@item.NumberOfMembers</td>
+                    <td>@item.Description</td>
+                    @*<td>@item.Createdate.ToString("dd-MMM-yyyy HH:mm")</td>
+                    <td>@(item.Moddate.HasValue ? item.Moddate.Value.ToString("dd-MMM-yyyy HH:mm") : "N/A")</td>*@
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">No meeting records found.</div>
+}
+

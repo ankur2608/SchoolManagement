@@ -1,0 +1,66 @@
+﻿@model School_Management.Models.TchngStfDetail
+
+@{
+    ViewBag.Title = "Principal";
+}
+
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h3 class="page-title">Principal</h3>
+            <ul class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Principal","Admin")">Principal</a></li>
+                <li class="breadcrumb-item active">Principal</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+else if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+else if (ViewBag.ExistingAdmin != null)
+{
+    <div class="alert alert-info">@ViewBag.ExistingAdmin</div>
+}
+
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                @using (Html.BeginForm("Principal", "Admin", FormMethod.Post))
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Principal</span></h5>
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Teachers</label>
+                                @Html.DropDownListFor(m => m.type, (IEnumerable<SelectListItem>)ViewBag.Teacher, "Select authteacher", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        @*<div class="col-12 col-sm-6">
+                                <div class="form-group">
+                                    <label>Amount</label>
+                                    @Html.TextBoxFor(m => m.amount, new { @class = "form-control" })
+                                </div>
+                            </div>*@
+                        <div class="col-12 col-sm-6 mt-4">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

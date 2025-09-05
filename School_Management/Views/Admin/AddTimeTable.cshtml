@@ -1,0 +1,160 @@
+﻿@{
+    ViewBag.Title = "AddTimeTable";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet" />
+
+<style>
+    .table th, .table td {
+        vertical-align: middle;
+    }
+
+    .table input[type="time"],
+    .table select {
+        width: 100%;
+    }
+
+    .card-header {
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+</style>
+
+
+@{
+    if (TempData["ErrorMessage"] != null)
+    {
+        string errorMessage = TempData["ErrorMessage"].ToString();
+    }
+}
+
+
+<script>
+        // Display the error message in a popup if it exists
+        var errorMessage = '@(TempData["ErrorMessage"] ?? string.Empty)';
+        if (errorMessage) {
+            alert(errorMessage);
+        }
+</script>
+
+
+
+<div class="container my-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            Add Timetable
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("AddTimeTable", "Admin", FormMethod.Post))
+            {
+                <!-- Class, Section, Day -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label for="class" class="form-label">Class</label>
+                        <select id="class" name="Class" class="form-select" required>
+                            <option value="" disabled selected>Select Class</option>
+                            <option value="LKG">LKG</option>
+                            <option value="UKG">UKG</option>
+                            @for (int i = 1; i <= 12; i++)
+                            {
+                                <option value="@i" @(ViewBag.SelectedClass == i.ToString() ? "selected" : "")>
+                                    @i
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="section" class="form-label">Section</label>
+                        <select id="section" name="Section" class="form-select" required>
+                            <option value="" disabled selected>Select Section</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="day" class="form-label">Day</label>
+                        <select id="day" name="Day" class="form-select" required>
+                            <option value="" disabled selected>Select Day</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 8x8 Timetable -->
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Period</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>Subject</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 1; i <= 8; i++)
+                            {
+                                <tr>
+                                    <td>Period @i</td>
+                                    <td>
+                                        <input type="time" class="form-control" name="StartTime_@i" required />
+                                    </td>
+                                    <td>
+                                        <input type="time" class="form-control" name="EndTime_@i" required />
+                                    </td>
+                                    @*<td>
+                                            <select class="form-select" name="Subject_@i" required>
+                                                <option value="" disabled selected>Select Subject</option>
+                                                @foreach (var subject in ViewBag.Subjects as List<SelectListItem>)
+                                                {
+                                                    <option value="@subject.Value">@subject.Text</option>
+                                                }
+                                            </select>
+                                        </td>*@
+                                    <td>
+                                        <select class="form-select" name="Teacher_@i" required>
+                                            <option value="" disabled selected>Select Teacher</option>
+                                            @if (ViewBag.TeachersBySubject != null)
+                                            {
+                                                foreach (var teacherGroup in ViewBag.TeachersBySubject)
+                                                {
+                                                    foreach (var teacher in teacherGroup.Value)
+                                                    {
+                                                        <option value="@teacherGroup.Key|@teacher.Value">
+                                                            @teacher.Text <!-- Displays "Subject - Teacher" -->
+                                                        </option>
+                                                    }
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-4 d-flex justify-content-between">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Timetable
+                    </button>
+                    <a href="time-table-list.html" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

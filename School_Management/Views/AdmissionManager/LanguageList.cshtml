@@ -1,0 +1,40 @@
+﻿@model IEnumerable<School_Management.Models.Language>
+
+<table class="table table-bordered table-striped shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Language Name</th>
+            <th>Created Date</th>
+            <th>Modified Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int index = 1;
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@index</td>
+                    <td>@item.LanguageName</td>
+                    @*<td>@item.Createdate.ToString("dd-MMM-yyyy")</td>*@
+                    @*<td>@(item.Moddate.HasValue ? item.Moddate.Value.ToString("dd-MMM-yyyy") : "-")</td>*@
+                    <td>
+                        <a href="@Url.Action("EditLanguage", "MasterSettings", new { id = item.ID })" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
+                        <a href="@Url.Action("DeleteLanguage", "MasterSettings", new { id = item.ID })" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')"><i class="fas fa-trash"></i></a>
+                    </td>
+                </tr>
+                index++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">No records found</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
