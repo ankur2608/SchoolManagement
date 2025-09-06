@@ -18,6 +18,12 @@ namespace School_Management
                 url: "{controller}/{action}/{id}",
                 defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional }
             );
+            routes.MapRoute(
+    name: "BuilderCatchAll",
+    url: "{*path}",
+    defaults: new { controller = "Builder", action = "Render" }
+);
+
         }
     }
 }

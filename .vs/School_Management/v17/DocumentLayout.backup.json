@@ -3,11 +3,23 @@
   "WorkspaceRootPath": "D:\\TTSPL\\Projects\\School_Management\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|d:\\ttspl\\projects\\school_management\\school_management\\views\\builder\\builderpage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|solutionrelative:school_management\\views\\builder\\builderpage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|d:\\ttspl\\projects\\school_management\\school_management\\controllers\\buildercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|solutionrelative:school_management\\controllers\\buildercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|d:\\ttspl\\projects\\school_management\\school_management\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|solutionrelative:school_management\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|d:\\ttspl\\projects\\school_management\\school_management\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|solutionrelative:school_management\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|d:\\ttspl\\projects\\school_management\\school_management\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "AbsoluteMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|D:\\TTSPL\\Projects\\School_Management\\school_management\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
       "RelativeMoniker": "D:0:0:{0194D2AD-0636-41B2-A5AE-B19896136AA9}|School_Management\\School_Management.csproj|solutionrelative:school_management\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     }
   ],
@@ -23,19 +35,58 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "BuilderPage.cshtml",
+              "DocumentMoniker": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Views\\Builder\\BuilderPage.cshtml",
+              "RelativeDocumentMoniker": "School_Management\\Views\\Builder\\BuilderPage.cshtml",
+              "ToolTip": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Views\\Builder\\BuilderPage.cshtml",
+              "RelativeToolTip": "School_Management\\Views\\Builder\\BuilderPage.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-05T19:47:11.079Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BuilderController.cs",
+              "DocumentMoniker": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Controllers\\BuilderController.cs",
+              "RelativeDocumentMoniker": "School_Management\\Controllers\\BuilderController.cs",
+              "ToolTip": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Controllers\\BuilderController.cs",
+              "RelativeToolTip": "School_Management\\Controllers\\BuilderController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-05T19:45:38.747Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "School_Management\\App_Start\\RouteConfig.cs",
+              "ToolTip": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "School_Management\\App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-05T19:41:32.463Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Login.cshtml",
               "DocumentMoniker": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Views\\Home\\Login.cshtml",
               "RelativeDocumentMoniker": "School_Management\\Views\\Home\\Login.cshtml",
               "ToolTip": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Views\\Home\\Login.cshtml",
               "RelativeToolTip": "School_Management\\Views\\Home\\Login.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-09-05T18:41:16.471Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Web.config",
               "DocumentMoniker": "D:\\TTSPL\\Projects\\School_Management\\School_Management\\Web.config",
               "RelativeDocumentMoniker": "School_Management\\Web.config",

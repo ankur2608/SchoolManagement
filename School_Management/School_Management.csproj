@@ -503,6 +503,7 @@
     <Compile Include="Controllers\AdminController.cs" />
     <Compile Include="Controllers\AdmissionManagerController.cs" />
     <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\BuilderController.cs" />
     <Compile Include="Controllers\FeeManagementController.cs" />
     <Compile Include="Controllers\FeeModuleController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -1578,6 +1579,7 @@
     <Content Include="Views\Shared\FeeManagementDash.cshtml" />
     <Content Include="Views\FeeModule\Dashboard.cshtml" />
     <Content Include="Views\FeeModule\_ConcessiontypeList.cshtml" />
+    <Content Include="Views\Builder\BuilderPage.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

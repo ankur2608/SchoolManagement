@@ -1,0 +1,10 @@
+﻿@if (ViewBag.Page != null)
+{
+    <div>
+        @Html.Raw(ViewBag.Page["data"]["html"].ToString())
+    </div>
+}
+else
+{
+    <p>No content found in Builder.io for this page.</p>
+}
